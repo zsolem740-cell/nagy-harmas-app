@@ -31,7 +31,7 @@ canvas{width:100%;display:block;touch-action:none;cursor:grab;max-width:640px;ma
 <script>
 const COL={b:'#7F77DD',a:'#BA7517',s:'#1D9E75',w:'#D85A30'};
 const GN={b:'Nagy Hármas',a:'Állami / szuverén',s:'Stratégiai',w:'Fegyveripar'};
-const N={
+let N={
 us:{n:'Nagy Hármas',g:'b',c:[-74,40.7],t:'BlackRock, Vanguard, State Street. A BlackRock legnagyobb tulajdonosai: Vanguard 9,02%, State Street 4,02% (aggregátor).'},
 oil:{n:'Exxon · Chevron',g:'s',c:[-95.4,29.8],t:'Olaj: az USA a világtermelés 15,8%-a.'},
 cam:{n:'Cameco',g:'s',c:[-106.6,52.1],t:'Urán: a világ második legnagyobb termelője.'},
@@ -74,7 +74,7 @@ usc:{n:'USC (hajógyártó)',g:'w',c:[30.3,59.9],t:'United Shipbuilding Corporat
 ru:{n:'Orosz tőzsdei állomány',g:'s',c:[34,53.6],t:'2022 februárjában a BlackRock-alapok orosz állománya 18,2 Mrd dollárról ~1 Mrd-ra esett, a vásárlást leállították. A Vanguard is kivezeti.'}
 };
 // [from,to,weight,group,official(0/1),source,label]
-const E=[
+let E=[
 ['us','usdef',26.6,'w',1,'Northrop proxy 2026: SS 9,8 + Vanguard 9,3 + BlackRock 7,5. Lockheed ~30%, GD ~20%, RTX ~22% (aggregátor)','26,6% (Northrop)'],
 ['us','bae',15,'w',0,'BlackRock 9,19 + Vanguard 3,34 + SS 1,7','~15%'],
 ['us','rhm',7.33,'w',1,'BlackRock, WpHG-közlemény 2026-03-04','7,33%'],
@@ -172,7 +172,8 @@ const s=document.createElement('div');s.className='s';s.textContent=e[5];
 box.appendChild(d);box.appendChild(s)})}
 function pick(id,fly){sel=id;document.getElementById('sel').value=id;if(fly){tgt=[-N[id].c[0],-N[id].c[1]];spin=false;document.getElementById('sp').style.background=''}info()}
 const selEl=document.getElementById('sel');
-Object.keys(N).sort((a,b)=>N[a].g.localeCompare(N[b].g)||N[a].n.localeCompare(N[b].n)).forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=N[id].n;selEl.appendChild(o)});
+function fillSel(){selEl.textContent='';Object.keys(N).sort((a,b)=>N[a].g.localeCompare(N[b].g)||N[a].n.localeCompare(N[b].n)).forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=N[id].n;selEl.appendChild(o)});
+}
 selEl.onchange=()=>pick(selEl.value,true);
 const bar=document.getElementById('bar');
 [['all','Mind'],['a','Állami'],['s','Stratégiai'],['w','Fegyver']].forEach(f=>{const b=document.createElement('button');b.textContent=f[1];b.onclick=()=>{filt=f[0];[...bar.children].forEach(x=>{x.style.fontWeight=x===b?'700':'400';x.style.background=x===b?'#e9c46a':'';x.style.color=x===b?'#13203f':''})};bar.appendChild(b)});
@@ -185,6 +186,6 @@ cv.addEventListener('pointerup',e=>{drag=false;cv.style.cursor='grab';if(moved>6
 const lg=document.getElementById('lg');
 Object.keys(GN).forEach(g=>{const s=document.createElement('span');const d=document.createElement('i');d.style.background=COL[g];s.appendChild(d);s.appendChild(document.createTextNode(GN[g]));lg.appendChild(s)});
 const k=document.createElement('span');k.textContent='folytonos: hivatalos · szaggatott: aggregátor';lg.appendChild(k);
-pick('cnst',false);
-requestAnimationFrame(frame);
+function start(){fillSel();pick('cnst',false);requestAnimationFrame(frame)}
+fetch('extra.json').then(r=>r.json()).then(x=>{Object.assign(N,x.nodes);E=E.concat(x.edges);start()}).catch(()=>{document.getElementById('err').textContent='Az új rétegek nem töltődtek be.';start()});
 </script></body></html>
