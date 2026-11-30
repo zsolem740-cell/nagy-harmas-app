@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagy Hármas – globális térkép</title>
+<style>
+:root{--bg:#0b1437;--pn:#12224a;--tx:#e8ecff;--mt:#9aa7cc;--gold:#e9c46a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:10px 12px 24px}
+h1{margin:0 0 6px;font-size:17px;color:var(--gold)}
+button,select{background:var(--pn);color:var(--tx);border:1px solid #2b407f;border-radius:16px;padding:6px 12px;font-size:13px}
+select{border-radius:8px}
+#bar,#ctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#ctl select{flex:1;min-width:0}
+canvas{width:100%;display:block;touch-action:none;cursor:grab;max-width:640px;margin:0 auto}
+#info{font-size:13px;margin-top:8px;min-height:90px}
+#info .e{margin-top:5px}
+#info .s{font-size:12px;color:#7d8bb3}
+#lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mt);margin-top:8px}
+#lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+#err{color:#ff7b8a;font-size:12px}
+</style></head><body>
+<h1>Globális térkép</h1>
+<div id="bar"></div>
+<div id="ctl"><select id="sel"></select><button id="zm">Nagyítás: ki</button><button id="sp">Forgás</button></div>
+<canvas id="cv"></canvas>
+<div id="info"></div>
+<div id="lg"></div>
+<div id="err"></div>
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script>
+const COL={b:'#7F77DD',a:'#BA7517',s:'#1D9E75',w:'#D85A30'};
+const GN={b:'Nagy Hármas',a:'Állami / szuverén',s:'Stratégiai',w:'Fegyveripar'};
+const N={
+us:{n:'Nagy Hármas',g:'b',c:[-74,40.7],t:'BlackRock, Vanguard, State Street. A BlackRock legnagyobb tulajdonosai: Vanguard 9,02%, State Street 4,02% (aggregátor).'},
+oil:{n:'Exxon · Chevron',g:'s',c:[-95.4,29.8],t:'Olaj: az USA a világtermelés 15,8%-a.'},
+cam:{n:'Cameco',g:'s',c:[-106.6,52.1],t:'Urán: a világ második legnagyobb termelője.'},
+usdef:{n:'USA fegyvergyártók',g:'w',c:[-77,38.9],t:'Lockheed, RTX, Northrop, General Dynamics.'},
+bae:{n:'BAE Systems',g:'w',c:[-0.1,51.5],t:'Capital Research 11,5%, BlackRock 9,19% (aggregátor).'},
+rhm:{n:'Rheinmetall',g:'w',c:[6.8,51.2],t:'A BlackRock a legnagyobb bejelentett tulajdonos.'},
+it:{n:'Olasz állam (MEF)',g:'a',c:[12.5,41.6],t:'A Leonardo ötödrészénél nagyobb tulajdonosa.'},
+ldo:{n:'Leonardo',g:'w',c:[13.8,43.4],t:'Az olasz állam 30,204%-os tulajdonában.'},
+fr:{n:'Francia állam',g:'a',c:[2.4,46.6],t:'A Thales részvényeinek 26,6%-a, a szavazatok 36,35%-a.'},
+tho:{n:'Thales',g:'w',c:[2.3,49.3],t:'Szabad forgalom 47%, dolgozók ~3%. A Nagy Hármasnak nincs bejelentett nagy részesedése.'},
+das:{n:'Dassault Aviation',g:'w',c:[5,48],t:'GIMD (család) 66,86%, Airbus 10,65% (2026. jún.). A Thalesben ~26,6%.'},
+no:{n:'Norges Bank (norvég alap)',g:'a',c:[10.7,59.9],t:'2025-ben kivonult 11 izraeli cégből, kizárta az öt nagy bankot; az izraeli cégek száma 61-ről 38-ra csökkent.'},
+sa:{n:'Szaúdi PIF',g:'a',c:[46.7,24.7],t:'Szuverén alap.'},
+ae:{n:'Mubadala',g:'a',c:[54.4,24.5],t:'Abu-dzabi szuverén alap.'},
+kw:{n:'Kuvaiti KIA',g:'a',c:[47.9,29.4],t:'Szuverén alap.'},
+qa:{n:'Katari QIA',g:'a',c:[51.5,25.3],t:'2020: 10% a Borsa Istanbulban. Hírek szerint BlackRock-részvényt is vett.'},
+il:{n:'Izrael állam (védelmi min.)',g:'a',c:[35.6,30.9],t:'Az IAI, a Rafael és az IMI tulajdonosa.'},
+iai:{n:'IAI · Rafael · IMI',g:'w',c:[36.3,32],t:'SIPRI 2024: IAI 5,2 Mrd, Rafael 4,7 Mrd dollár fegyverárbevétel.'},
+elbit:{n:'Elbit Systems',g:'w',c:[35,33.2],t:'SIPRI 2024: 6,3 Mrd dollár, a 25. a világon.'},
+fed:{n:'Federmann Enterprises',g:'w',c:[33.8,33.6],t:'Családi holding, az Elbit részvényeinek ~41,5%-a.'},
+tase:{n:'Tel-avivi tőzsde',g:'s',c:[33.8,32],t:'A külföldi tulajdon csúcsa 19,2 Mrd dollár volt.'},
+tskgv:{n:'TSKGV (fegyveres erők alapítványa)',g:'a',c:[31.6,38.6],t:'A török fegyveripar központja: az Aselsan, a TUSAŞ és a Roketsan többségi tulajdonosa.'},
+aselsan:{n:'Aselsan',g:'w',c:[33.2,40.1],t:'SIPRI 2024: 3,47 Mrd dollár, a 47. a világon. Szabad forgalom 25,8% (KAP).'},
+tusas:{n:'TUSAŞ (Turkish Aerospace)',g:'w',c:[36,39.6],t:'SIPRI 2024: 2,16 Mrd dollár. TSKGV 54,49%, védelmi ipari hivatal (SSB) 45,45% (török sajtó, Wikipedia; a cég a szerkezetet megerősíti).'},
+roket:{n:'Roketsan',g:'w',c:[34.6,38.4],t:'SIPRI 2024: 1,39 Mrd dollár. TSKGV 55,5% és az Aselsan ~15% (KAP: 14,9%) több forrásban egyezik; a kisebb tulajdonosoknál (MKE, Havelsan, İŞBİR) ellentmondás van.'},
+mke:{n:'MKE (állami)',g:'w',c:[37.2,38.8],t:'SIPRI 2024: 1,21 Mrd dollár, első alkalommal a Top 100-ban. Tulajdonosi %-ot nem ellenőriztem.'},
+twf:{n:'Türkiye Wealth Fund',g:'a',c:[31,41.2],t:'~360 Mrd dollár. Turkish Airlines 49,12% (IR), Ziraat 100%, BOTAŞ 100%.'},
+bist:{n:'Borsa Istanbul',g:'s',c:[29.2,41.3],t:'A TWF 80,6%-ban tulajdonolja.'},
+eti:{n:'Eti Maden (bór, ritkaföldfém)',g:'s',c:[29.5,39],t:'Bór: a világ készletének 73%-a, a piac több mint 60%-a. Beylikova: 694 Mt érc, de szétválasztó kapacitás nincs.'},
+bay:{n:'Baykar',g:'w',c:[27.3,40.2],t:'Magáncég (Bayraktar-család), 1,9 Mrd dollár, bevételének ~95%-a export.'},
+cnst:{n:'Kínai állam',g:'a',c:[116.4,39.9],t:'Nyolc kínai cég van a SIPRI Top 100-ban, együtt 88,3 Mrd dollár (−10%). Az AVIC, a NORINCO és a CASC állami.'},
+avic:{n:'AVIC',g:'w',c:[119.5,41.8],t:'Kína legnagyobb fegyvergyártója, ~20,3 Mrd dollár. A Nagy Hármasnak itt nincs bejelentett %-a; indexalapokon át kerülnek leányai a portfólióba.'},
+norinco:{n:'NORINCO',g:'w',c:[113,42],t:'Szárazföldi rendszerek, 14 Mrd dollár, −31% (korrupciós ügyek).'},
+casc:{n:'CASC',g:'w',c:[114.5,37.2],t:'Űr- és rakétaipar. A bevétele csökkent.'},
+baog:{n:'Baotou Steel (Baogang)',g:'s',c:[109.8,40.7],t:'Közvetett állami tulajdonú acél- és ritkaföldfém-csoport.'},
+nre:{n:'Northern Rare Earth',g:'s',c:[110.5,43],t:'Kína zászlóshajó ritkaföldfém-cége. Az intézményi befektetők együtt ~5,6%-ot tartanak; a Nagy Hármas tételét nem találtam.'},
+rus:{n:'Orosz állam',g:'a',c:[37.6,55.8],t:'A Rostec és az USC állami.'},
+rostec:{n:'Rostec',g:'w',c:[41,57.8],t:'SIPRI 2024: a Rostec és az USC együtt 31,2 Mrd dollár (+23%). Az adat becslés, a cégek nem publikálnak beszámolót.'},
+usc:{n:'USC (hajógyártó)',g:'w',c:[30.3,59.9],t:'United Shipbuilding Corporation, állami.'},
+ru:{n:'Orosz tőzsdei állomány',g:'s',c:[34,53.6],t:'2022 februárjában a BlackRock-alapok orosz állománya 18,2 Mrd dollárról ~1 Mrd-ra esett, a vásárlást leállították. A Vanguard is kivezeti.'}
+};
+// [from,to,weight,group,official(0/1),source,label]
+const E=[
+['us','usdef',26.6,'w',1,'Northrop proxy 2026: SS 9,8 + Vanguard 9,3 + BlackRock 7,5. Lockheed ~30%, GD ~20%, RTX ~22% (aggregátor)','26,6% (Northrop)'],
+['us','bae',15,'w',0,'BlackRock 9,19 + Vanguard 3,34 + SS 1,7','~15%'],
+['us','rhm',7.33,'w',1,'BlackRock, WpHG-közlemény 2026-03-04','7,33%'],
+['it','ldo',30.2,'w',1,'Leonardo IR','30,2%'],
+['fr','tho',26.6,'w',1,'Thales IR, 2025-12-31 (szavazat 36,35%)','26,6%'],
+['das','tho',26.59,'w',1,'Thales IR, 2025-12-31 (szavazat 29,91%)','26,59%'],
+['il','iai',100,'w',1,'Védelmi minisztérium tulajdona (NTI)','100%'],
+['fed','elbit',41.5,'w',1,'Elbit 20-F 2026: szavazati jog ~41,5%','41,5%'],
+['us','elbit',1.9,'w',0,'Vanguard ~1,9%','~1,9%'],
+['us','tase',46,'s',1,'Vanguard + BlackRock = a külföldi állomány 46%-a (TASE kutatási egység)','46% (külföldi)'],
+['no','tase',2,'a',1,'NBIM, 2025: kivonulás','kivonult'],
+['tskgv','aselsan',74.2,'w',1,'KAP: a legnagyobb részvényes 74,20%, szabad forgalom 25,8%','74,2%'],
+['tskgv','tusas',54.49,'w',0,'Török sajtó és Wikipedia; a cég: TSKGV leányvállalata, SSB érdekeltsége','54,49%'],
+['tskgv','roket',55.5,'w',0,'Régi forrás (Wikipedia)','55,5%'],
+['aselsan','roket',14.9,'w',1,'Aselsan KAP-jelentése: társult részesedés','14,9%'],
+['us','aselsan',2.1,'w',0,'BlackRock ~1,04 + Vanguard ~1,04','~2,1%'],
+['twf','bist',80.6,'a',0,'Wikipedia és sajtó','80,6%'],
+['qa','bist',10,'a',0,'A TWF 2020-as eladása (Wikipedia)','10%'],
+['twf','eti',100,'s',0,'Wikipedia','100%'],
+['us','oil',23,'s',0,'Exxon: Vanguard 10,2 + BlackRock 7,3 + SS 4,9; Chevron: 9,1 + 6,9 + 7,6','~22–24%'],
+['us','cam',5,'s',0,'Vanguard 3,9 + BlackRock 1,2–1,9','~5–6%'],
+['sa','us',3,'a',0,'Hírek (2020): nincs %','nincs %'],
+['ae','us',3,'a',0,'Hírek (2020): nincs %','nincs %'],
+['kw','us',3,'a',0,'Hírek (2020): nincs %','nincs %'],
+['qa','us',3,'a',0,'Hírek (2020): nincs %','nincs %'],
+['cnst','avic',100,'w',0,'SIPRI: állami tulajdonú','állami'],
+['cnst','norinco',100,'w',0,'SIPRI: állami tulajdonú','állami'],
+['cnst','casc',100,'w',0,'SIPRI: állami tulajdonú','állami'],
+['us','avic',3,'w',0,'Amerikai képviselőházi bizottság (2023–24): a BlackRock-alapok >429 M$-t fektettek feketelistás kínai cégekbe, köztük AVIC-leányokba (MSCI-indexen át). Nincs %.','nincs % (indexalapok)'],
+['cnst','baog',100,'s',0,'Közvetett állami tulajdon (Rare Earth Exchanges)','közvetett állami'],
+['baog','nre',36.8,'s',0,'Simply Wall St; 2025 márciusában 38%-ra emelte (FilingReader)','36,8% → 38%'],
+['rus','rostec',100,'w',0,'SIPRI: állami','állami'],
+['rus','usc',100,'w',0,'SIPRI: állami','állami'],
+['us','ru',1.5,'s',1,'BlackRock közlése (FT, 2022): 18,2 Mrd $ → ~1 Mrd $, vásárlás leállítva 2022-02-28','kivezetve']
+];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const W=Math.min(640,Math.max(300,Math.floor(document.body.clientWidth-24))),dpr=window.devicePixelRatio||1;
+cv.width=W*dpr;cv.height=W*dpr;cv.style.height=W+'px';ctx.scale(dpr,dpr);
+let rot=[-80,-38],zoomOn=false,spin=false,drag=false,tgt=null,sel='cnst',filt='all',last=[0,0],moved=0;
+const base=W*0.46,ZF=2.4;
+const proj=d3.geoOrthographic().clipAngle(90).translate([W/2,W/2]);
+const path=d3.geoPath(proj,ctx);
+const grat=d3.geoGraticule10();
+let land=null,pos={};
+fetch('lib/countries-110m.json').then(r=>r.json()).then(t=>{land=topojson.feature(t,t.objects.countries)}).catch(()=>{document.getElementById('err').textContent='Az országhatárok nem töltődtek be, a kapcsolatok így is működnek.'});
+const sk=Math.sqrt;
+function lift(q,a,b,t){const d=d3.geoDistance(a,b),f=1+Math.max(.16*d,.06)*Math.sin(Math.PI*t);return [W/2+(q[0]-W/2)*f,W/2+(q[1]-W/2)*f]}
+function halo(s,x,y,sz){ctx.font=sz+'px system-ui,sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#0b1437';ctx.strokeText(s,x,y);ctx.fillStyle='#e8ecff';ctx.fillText(s,x,y)}
+function draw(ts){
+const R=base*(zoomOn?ZF:1);proj.scale(R).rotate(rot);
+const cen=[-rot[0],-rot[1]];
+ctx.clearRect(0,0,W,W);
+ctx.beginPath();path({type:'Sphere'});ctx.fillStyle='#10204a';ctx.fill();ctx.strokeStyle='#2b3a6e';ctx.lineWidth=1;ctx.stroke();
+ctx.beginPath();path(grat);ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=.5;ctx.stroke();
+if(land){ctx.beginPath();path(land);ctx.fillStyle='#24366b';ctx.fill();ctx.strokeStyle='#3a4d86';ctx.lineWidth=.4;ctx.stroke()}
+const lbl=[];
+E.forEach((e,i)=>{
+if(filt!=='all'&&e[3]!==filt)return;
+const a=N[e[0]].c,b=N[e[1]].c,it=d3.geoInterpolate(a,b);
+const lw=Math.max(1,Math.min(4.5,sk(e[2])*.9)),on=(e[0]===sel||e[1]===sel);
+ctx.strokeStyle=COL[e[3]];ctx.lineWidth=lw;ctx.globalAlpha=on?1:(sel?.3:.7);ctx.setLineDash(e[4]?[]:[5,4]);
+ctx.beginPath();let pen=false,mid=null;
+for(let k=0;k<=40;k++){const t=k/40,p=it(t);
+if(d3.geoDistance(p,cen)>1.5){pen=false;continue}
+const q=lift(proj(p),a,b,t);
+if(k===20)mid=q;
+if(!pen){ctx.moveTo(q[0],q[1]);pen=true}else ctx.lineTo(q[0],q[1])}
+ctx.stroke();ctx.setLineDash([]);
+if(e[4]){const t=((ts||0)*.00025+i*.137)%1,p=it(t);if(d3.geoDistance(p,cen)<1.5){const q=lift(proj(p),a,b,t);ctx.globalAlpha=1;ctx.fillStyle=COL[e[3]];ctx.beginPath();ctx.arc(q[0],q[1],lw*.9+1.5,0,6.283);ctx.fill()}}
+if(on&&mid)lbl.push([e[6],mid]);
+});
+ctx.globalAlpha=1;
+pos={};
+for(const id in N){const n=N[id];if(d3.geoDistance(n.c,cen)>1.5)continue;const q=proj(n.c);pos[id]=q;
+const s=id===sel;const r=s?7+2*Math.sin((ts||0)/250):5;
+ctx.beginPath();ctx.arc(q[0],q[1],r,0,6.283);ctx.fillStyle=COL[n.g];ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#0b1437';ctx.stroke()}
+ctx.textAlign='center';
+lbl.forEach(l=>halo(l[0],l[1][0],l[1][1]-4,11));
+const nb=new Set([sel]);E.forEach(e=>{if(e[0]===sel)nb.add(e[1]);if(e[1]===sel)nb.add(e[0])});
+nb.forEach(id=>{if(pos[id])halo(N[id].n,pos[id][0],pos[id][1]+17,11)});
+}
+function frame(ts){
+if(tgt){let dl=tgt[0]-rot[0];dl=((dl+540)%360)-180;rot[0]+=dl*.12;rot[1]+=(tgt[1]-rot[1])*.12;if(Math.abs(dl)<.05&&Math.abs(tgt[1]-rot[1])<.05)tgt=null}
+else if(spin&&!drag)rot[0]+=.12;
+draw(ts);requestAnimationFrame(frame)}
+function info(){
+const n=N[sel],box=document.getElementById('info');box.textContent='';
+const h=document.createElement('div');h.style.fontWeight='600';h.textContent=n.n+' · '+GN[n.g];box.appendChild(h);
+const p=document.createElement('div');p.style.color='#9aa7cc';p.textContent=n.t;box.appendChild(p);
+E.forEach(e=>{if(e[0]!==sel&&e[1]!==sel)return;
+const d=document.createElement('div');d.className='e';
+const o=e[0]===sel?N[e[1]].n:N[e[0]].n;
+d.textContent=(e[0]===sel?'→ ':'← ')+o+' · '+e[6]+' · '+(e[4]?'hivatalos':'aggregátor');
+const s=document.createElement('div');s.className='s';s.textContent=e[5];
+box.appendChild(d);box.appendChild(s)})}
+function pick(id,fly){sel=id;document.getElementById('sel').value=id;if(fly){tgt=[-N[id].c[0],-N[id].c[1]];spin=false;document.getElementById('sp').style.background=''}info()}
+const selEl=document.getElementById('sel');
+Object.keys(N).sort((a,b)=>N[a].g.localeCompare(N[b].g)||N[a].n.localeCompare(N[b].n)).forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=N[id].n;selEl.appendChild(o)});
+selEl.onchange=()=>pick(selEl.value,true);
+const bar=document.getElementById('bar');
+[['all','Mind'],['a','Állami'],['s','Stratégiai'],['w','Fegyver']].forEach(f=>{const b=document.createElement('button');b.textContent=f[1];b.onclick=()=>{filt=f[0];[...bar.children].forEach(x=>{x.style.fontWeight=x===b?'700':'400';x.style.background=x===b?'#e9c46a':'';x.style.color=x===b?'#13203f':''})};bar.appendChild(b)});
+bar.children[0].click();
+document.getElementById('zm').onclick=e=>{zoomOn=!zoomOn;e.target.textContent='Nagyítás: '+(zoomOn?'be':'ki')};
+document.getElementById('sp').onclick=e=>{spin=!spin;e.target.style.background=spin?'#2b407f':''};
+cv.addEventListener('pointerdown',e=>{drag=true;moved=0;tgt=null;last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);const k=.35/(zoomOn?ZF:1);rot[0]+=dx*k;rot[1]=Math.max(-80,Math.min(80,rot[1]-dy*k))});
+cv.addEventListener('pointerup',e=>{drag=false;cv.style.cursor='grab';if(moved>6)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(W/r.height);let best=null,bd=18;for(const id in pos){const d=Math.hypot(pos[id][0]-x,pos[id][1]-y);if(d<bd){bd=d;best=id}}if(best)pick(best,false)});
+const lg=document.getElementById('lg');
+Object.keys(GN).forEach(g=>{const s=document.createElement('span');const d=document.createElement('i');d.style.background=COL[g];s.appendChild(d);s.appendChild(document.createTextNode(GN[g]));lg.appendChild(s)});
+const k=document.createElement('span');k.textContent='folytonos: hivatalos · szaggatott: aggregátor';lg.appendChild(k);
+pick('cnst',false);
+requestAnimationFrame(frame);
+</script></body></html>
