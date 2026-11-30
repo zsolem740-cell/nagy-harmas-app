@@ -1,7 +1,7 @@
 {
  "meta": {
-  "csomopont": 91,
-  "el": 109,
+  "csomopont": 87,
+  "el": 110,
   "hivatalos_el": 51,
   "megjegyzes": "B3 = us szuper-csomópont (BR+V+SS összege); minimum = hiányzó komponens; szamitott = a gráfból levezetett, nem forrásadat"
  },
@@ -58,16 +58,6 @@
   },
   {
    "rank": 6,
-   "id": "bae",
-   "nev": "BAE Systems",
-   "b3_pct": 15.0,
-   "komponensek": "BR 9,19 + V 3,34 + SS 1,7 = 14,23",
-   "tipus": "összeg (B+V+SS), kerekített",
-   "hivatalos": false,
-   "megjegyzes": "A térkép 15-öt mutat, a komponensek összege 14,23: 0,77 pp eltérés."
-  },
-  {
-   "rank": 7,
    "id": "oil_bp",
    "nev": "BP",
    "b3_pct": 14.46,
@@ -77,7 +67,7 @@
    "megjegyzes": "20-F 2025. A DTR5 szerint BR csak 7,37% (eltérő forrás)."
   },
   {
-   "rank": 8,
+   "rank": 7,
    "id": "oil_shell",
    "nev": "Shell",
    "b3_pct": 14.25,
@@ -85,6 +75,16 @@
    "tipus": "összeg (B+V+SS)",
    "hivatalos": false,
    "megjegyzes": "Aggregátor; hivatalos DTR5 bejelentés nem volt."
+  },
+  {
+   "rank": 8,
+   "id": "bae",
+   "nev": "BAE Systems",
+   "b3_pct": 14.23,
+   "komponensek": "BR 9,19 + V 3,34 + SS 1,7",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Javítva (korábban ~15): az érték most egyezik a komponensek összegével. Aggregátor."
   },
   {
    "rank": 9,
@@ -325,9 +325,9 @@
    },
    {
     "nev": "BAE Systems",
-    "reszletek": "B3 15 + Capital 10,97 + Fidelity 4,96",
-    "b3_plus_allam_pct": 30.93,
-    "statusz": "B3+Capital+Fidelity >30"
+    "reszletek": "B3 14,23 + Capital 10,97 + Fidelity 4,96",
+    "b3_plus_allam_pct": 30.16,
+    "statusz": "B3+Capital+Fidelity >30 (kis különbséggel)"
    }
   ],
   "teljesen_allami": [
@@ -410,7 +410,7 @@
    },
    {
     "orszag": "UK",
-    "b3_atlag": 14.6,
+    "b3_atlag": 14.3,
     "allam_atlag": 1.0,
     "b3_adatos_ceg": 3,
     "megj": "BAE, Shell, BP"
@@ -578,8 +578,8 @@
   "look_through": [
    {
     "mit": "MBDA: B3 (BAE+Airbus útján; Leonardón át nincs adat)",
-    "pp": 7.52,
-    "kepletek": "0,375x15 + 0,375x5,06; ALSÓ korlát",
+    "pp": 7.23,
+    "kepletek": "0,375x14,23 + 0,375x5,06; ALSÓ korlát",
     "szamitott": true
    },
    {
@@ -624,7 +624,7 @@
   {
    "tulajdonos": "Nagy Hármas",
    "fegyvergyartok_db": 13,
-   "reszesedesek": "Northrop 23,83; RTX 21,66; BAE 15; GD >=13,2; Rheinmetall >=7,33; Saab 7,0; Safran >=5,18; Hanwha 5,12; Airbus >=5,06; Renk >=4,05; Hensoldt 3,39; Aselsan 2,1; Elbit >=1,9"
+   "reszesedesek": "Northrop 23,83; RTX 21,66; BAE 14,23; GD >=13,2; Rheinmetall >=7,33; Saab 7,0; Safran >=5,18; Hanwha 5,12; Airbus >=5,06; Renk >=4,05; Hensoldt 3,39; Aselsan 2,1; Elbit >=1,9"
   },
   {
    "tulajdonos": "Capital Group",
@@ -689,6 +689,7 @@
   },
   {
    "tipus": "közös tulajdon (JV)",
+   "mbda_b3_pp": 7.23,
    "szereplok": [
     "bae",
     "w_airbus",
@@ -718,14 +719,15 @@
    "tenyleges_tskgv_pct": 66.6
   },
   {
-   "tipus": "hiányzó él (szövegben)",
+   "tipus": "feed-forward (új él)",
    "szereplok": [
+    "fr",
     "w_airbus",
     "das",
-    "tho",
-    "fr"
+    "tho"
    ],
-   "megj": "Airbus 10,65% Dassault"
+   "airbus_kozvetett_thales_pp": 2.83,
+   "megj": "Airbus->Dassault 10,65 nem hivatalos"
   },
   {
    "tipus": "hiányzó él (szövegben)",
@@ -745,29 +747,29 @@
   }
  ],
  "gaps": {
-  "hivatalos_el": "51/109",
+  "hivatalos_el": "51/110",
   "b3_valodi_el": "26, ebből 7 hivatalos",
   "nem_reszesedes_el": 11,
-  "aggregator_el": 28,
+  "aggregator_el": 29,
   "regi_adat_el": 5,
   "b3_nelkuli_ceg": "23/46",
-  "duplikalt_csomopontok": [
-   "cf_cap=oil_capital",
-   "cf_fid=hu_fmr",
-   "no=oil_norges",
-   "rhm=hu_rheinmetall",
+  "atfedo_csomopontok": [
    "usdef~cf_noc/gd/rtx",
    "oil~cf_xom"
   ],
+  "javitva": [
+   "4 duplikált csomópont összevonva",
+   "BAE 14,23",
+   "Thales szabad forgalom ~44%",
+   "Airbus->Dassault él"
+  ],
   "ellentmondasok": [
-   "BAE 15 vs 14,23",
    "Northrop 26,6 vs 23,83",
    "Exxon 22,4/23 vs 19,51",
    "GD ~20 vs >=13,2",
    "BP BR 7,37 vs 9,11",
    "Glencore-Capital 5,31 vs ~6,29",
    "Hensoldt-Leonardo 22,8 vs 25,1",
-   "Thales összeg 103,2",
    "MOL Maecenas 10,0 vs 12,83"
   ],
   "legnagyobb_bizonytalansag": [
@@ -782,17 +784,17 @@
   {
    "n": 1,
    "cim": "Az amerikai fegyveripar tulajdonosi köre azonos, és a B3 relatív többségű tulajdonos.",
-   "indoklas": "Northrop, GD, RTX, BAE mind: B3 13-27% + Capital + Fidelity. A B3 mellé Capitalt téve BAE 30,9, Northrop 30,3 (a B3 egyedül 15, ill. 23,8-26,6). A \"versenytársak\" tulajdonosa ugyanaz: a térkép cégenként, élenként mutatja, a közös tulajdonost nem."
+   "indoklas": "Northrop, GD, RTX, BAE mind: B3 13-27% + Capital + Fidelity. A B3 mellé Capitalt téve BAE 30,2, Northrop 30,3 (a B3 egyedül 14,2, ill. 23,8-26,6). A \"versenytársak\" tulajdonosa ugyanaz: a térkép cégenként, élenként mutatja, a közös tulajdonost nem."
   },
   {
    "n": 2,
    "cim": "A B3-részesedés fordítva arányos az állami kontrollal: ahol nincs állami blokk, a B3 a legnagyobb tulajdonos; ahol van, kisebbségi.",
-   "indoklas": "USA 19,6 átlag (állam 0), UK 14,6, Svájc 12,2, Franciaország/Svédország ~7, Németország/Magyarország ~5, Törökország/Izrael ~2, Kína/Oroszország/Szaúd: 0 vagy nincs adat. Korreláció r = -0,38 (számított, n=23). A kontroll tehát Európában az államnál van, a B3 szavazati-súlya ott csak a free float-ban számít."
+   "indoklas": "USA 19,6 átlag (állam 0), UK 14,3, Svájc 12,2, Franciaország/Svédország ~7, Németország/Magyarország ~5, Törökország/Izrael ~2, Kína/Oroszország/Szaúd: 0 vagy nincs adat. Korreláció r = -0,38 (számított, n=23). A kontroll tehát Európában az államnál van, a B3 szavazati-súlya ott csak a free float-ban számít."
   },
   {
    "n": 3,
    "cim": "Európai átlátás: az MBDA-n és a Hensoldton keresztül ugyanaz a tulajdonosi hálózat lép be, és az állam ott a nagyobb.",
-   "indoklas": "MBDA: B3 >=7,5 pp (BAE+Airbus útján, Leonardón át nincs adat), állam ~17,3 pp (IT 7,55 + FR 4,12 + DE 4,12 + ES 1,5), Capital ~4,1. Hensoldt: KfW 25,1 + Leonardo 22,8 = 47,9 két államhoz kötődő blokk. Franciaország 3 gyártóban (Thales, Safran, Airbus), + Dassault 26,59 a Thalesben. Az Airbus-Dassault él hiányzik."
+   "indoklas": "MBDA: B3 >=7,2 pp (BAE+Airbus útján, Leonardón át nincs adat), állam ~17,3 pp (IT 7,55 + FR 4,12 + DE 4,12 + ES 1,5), Capital ~4,1. Hensoldt: KfW 25,1 + Leonardo 22,8 = 47,9 két államhoz kötődő blokk. Franciaország 3 gyártóban (Thales, Safran, Airbus), + Dassault 26,59 a Thalesben; az újonnan berajzolt Airbus -> Dassault (10,65, nem hivatalos) él szerint az Airbus ~2,8 pp-pal közvetve a Thalesben is benne van (számított: 0,1065 x 0,2659)."
   },
   {
    "n": 4,
@@ -802,7 +804,7 @@
   {
    "n": 5,
    "cim": "A bizonytalanság éppen a stratégiai pontokon a legnagyobb, és a gráf jelentős része aggregátor-alapú.",
-   "indoklas": "Hivatalos él 47%; a B3 valódi élek 73%-a nem hivatalos. A B3-nak nincs adata Leonardóra, Thalesre, Dassaultra, Kongsbergre, Rosneftre, Gazpromra, az AVIC/NORINCO/CASC-ra: a legstratégiaibb cégeknél a \"nincs él\" ismeretlent jelent, nem nullát. A szuper-csomópont és a duplikált csomópontok (Capital, FMR, Norges, Rheinmetall) miatt a naiv összegzés félrevezet; a hiányzó belső B3-él (V 9,02 és SS 4,02 a BlackRockban) a legnagyobb ki nem rajzolt kereszttulajdon."
+   "indoklas": "Hivatalos él 47%; a B3 valódi élek 73%-a nem hivatalos. A B3-nak nincs adata Leonardóra, Thalesre, Dassaultra, Kongsbergre, Rosneftre, Gazpromra, az AVIC/NORINCO/CASC-ra: a legstratégiaibb cégeknél a \"nincs él\" ismeretlent jelent, nem nullát. A duplikált csomópontok már össze vannak vonva, de a szuper-csomópont és az átfedő csomópontok (usdef~Northrop/GD/RTX, oil~Exxon) miatt a naiv összegzés még mindig félrevezet; a hiányzó belső B3-él (V 9,02 és SS 4,02 a BlackRockban) a legnagyobb ki nem rajzolt kereszttulajdon."
   }
  ]
 }
