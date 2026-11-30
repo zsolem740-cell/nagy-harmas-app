@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagy Hármas – Mozgás (idővonal)</title>
+<style>
+:root{--bg:#0e1630;--card:#16254f;--ink:#e8ecf8;--mut:#9aa7cc;--gold:#e9c46a;--up:#76c893;--dn:#f28482;--line:#2b3a6e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;padding:10px 10px 40px;max-width:760px;margin:auto}
+h1{font-size:19px;margin:6px 0 2px}h3{margin:0 0 6px;font-size:15px}.sub{color:var(--mut);font-size:13px;margin-bottom:10px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:#1c2e63;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--gold);color:#1b1b1b;border-color:var(--gold);font-weight:600}
+.note{color:var(--mut);font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.up{color:var(--up)}.dn{color:var(--dn)}
+input[type=range]{width:100%;accent-color:#e9c46a}
+.sl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:-2px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap}.tile{flex:1;min-width:110px;background:#1c2e63;border-radius:10px;padding:8px 10px}.tile b{display:block;font-size:20px;color:var(--gold)}.tile span{font-size:12px;color:var(--mut)}
+svg{width:100%;height:auto;display:block}
+</style></head><body>
+<h1>Nagy Hármas – mozgás az időben</h1>
+<div class="sub">Vanguard, BlackRock és State Street részvényállománya az USA-óriásokban, negyedévenként (SEC 13F). Ki vett, ki adott el.</div>
+<div id="app"></div>
+<script>
+const DATA={
+ schema:1,
+ note:'Részvényszám a 13F szerint (db). Forrás: SEC 13F-HR, 13f.info oldalakon át. Vanguard: Vanguard Group Inc.; BlackRock: BlackRock, Inc.; State Street: State Street Corp.',
+ quarters:['2024 Q4','2025 Q1','2025 Q2','2025 Q3','2025 Q4','2026 Q1','2026 Q2','2026 Q3'],
+ managers:{V:'Vanguard',B:'BlackRock',S:'State Street'},
+ nodes:[{k:'AAPL',n:'Apple',t:['AAPL']},{k:'MSFT',n:'Microsoft',t:['MSFT']},{k:'NVDA',n:'NVIDIA',t:['NVDA']},{k:'AMZN',n:'Amazon',t:['AMZN']},{k:'GOOGL',n:'Alphabet (A+C)',t:['GOOGL','GOOG']},{k:'META',n:'Meta',t:['META']},{k:'AVGO',n:'Broadcom',t:['AVGO']},{k:'TSLA',n:'Tesla',t:['TSLA']}],
+ edges:[],
+ out:{AAPL:[15022073000,14935826000,14840390000,14776353000,14681140000,14687356000,14594180000,14532182000],MSFT:[7433982235,7432543865,7433166379,7432377655,7425629076,7428434704,7425545491,7426194552],NVDA:[24490000000,24400000000,24400000000,24300000000,24300000000,24300000000,24200000000,24100000000],AMZN:[10597729352,10616352407,10664912097,10690216011,10734920870,10757109436,10786313572,10813138306],GOOGL:[12211000000,12155000000,12104000000,12077000000,12088000000,12116000000,12230000000,12294000000],META:[2528000000,2527000000,2518000000,2517000000,2522000000,2534000000,2543000000,2552000000],AVGO:[4687356156,4701948717,4703470979,4722365022,4741273799,4734668184,4757580198,4773629865],TSLA:[null,3220956211,3225448889,3325819167,3752431984,3755723871,3949547394,3952757946]},
+ outNote:'Kibocsátott részvények (nevező): SEC XBRL, a negyedév végéhez legközelebbi dátumú érték. Alphabet: negyedév végi A+B+C együtt. Meta: súlyozott átlag (a Q4 érték számított). NVIDIA: a borítón 3 értékes jegyre kerekítve. Tesla: 2024 Q4 nincs meg.',
+ px:{AAPL:[250.42, 222.13, 205.17, 254.63, 271.86, 253.79, 289.36, 333.02],MSFT:[421.5, 375.39, 497.41, 517.95, 483.62, 370.17, 373.02, 512.9],NVDA:[134.29, 108.38, 157.99, 186.58, 186.5, 174.4, 200.09, 228.38],AMZN:[219.39, 190.26, 219.39, 219.57, 230.82, 208.27, 238.34, 249.15],GOOGL:[189.3, 154.64, 176.23, 243.1, 313, 287.56, 357.37, 344.08],META:[585.51, 576.36, 738.09, 734.38, 660.09, 572.13, 563.29, 725.18],AVGO:[231.84, 167.43, 275.65, 329.91, 346.1, 309.51, 377.75, 351.19],TSLA:[403.84, 259.16, 317.66, 444.72, 449.72, 371.75, 420.6, 354.81]},
+ pxNote:'Negyedév végi (hónap végi) záróár USD-ben, Yahoo Finance havi adat.',
+ shares:{
+  V:{AAPL:[1395785512,1400790809,1415932804,1399427162,1426283914,null,null,null],MSFT:[684071705,691386214,705077786,701986682,717942580,null,null,null],NVDA:[2179410685,2192979269,2232444958,2223533800,2266683275,null,null,null],AMZN:[823360597,832274556,849721601,850338457,845400528,null,null,null],GOOGL:[495518986,509826331,516559609,516437627,528969322,null,null,null],GOOG:[401883067,411570922,416753033,412885548,421013782,null,null,null],META:[191198005,191058533,192591101,192726351,199995630,null,null,null],AVGO:[475134603,477220137,483442939,478787587,482707302,null,null,null],TSLA:[243193181,246887705,251390681,252386304,258925024,null,null,null]},
+  B:{AAPL:[1123417607,1140202870,1148838990,1146332274,1154665731,1144695425,1162996939,1157077341],MSFT:[576226642,583284931,581577056,591860058,601897495,593328571,607367113,607119181],NVDA:[1889664799,1901848816,1909788972,1929259144,1943812884,1925533174,1941918386,1940885915],AMZN:[688589448,703411133,712821915,722344070,734375864,735564992,748403539,747880787],GOOGL:[430810376,439591457,430223692,428440195,441987843,446980992,460972803,459026815],GOOG:[357823951,364548445,361542043,358535293,361248457,364758302,369922502,366136908],META:[164634167,166370320,166335987,167495652,171505090,168843283,173396976,173634368],AVGO:[366247800,371578962,376617351,377927942,379894948,385944774,398213826,395562035],TSLA:[202186537,205668592,205962777,206739699,209563808,208095009,214123129,214215472]},
+  S:{AAPL:[595501507,596025766,601249995,597501113,604056505,602341409,615129929,622507478],MSFT:[295109622,296030244,299196519,299761678,306150608,306708289,315653206,320715997],NVDA:[967850472,968654005,978208862,980029103,991480489,993885601,1009783437,1025075347],AMZN:[364859027,368934077,374097285,381681441,388653121,390450321,397186958,400491637],GOOGL:[226007382,225945895,229954269,226337877,228296955,226259132,238977259,242259020],GOOG:[187425911,186485859,188914125,186149073,187102863,185714752,190923442,193557100],META:[86126470,85275239,86925674,86445582,90841345,88523840,92033963,93163430],AVGO:[186265471,184403024,185276987,185043550,190084351,191380232,196900541,201032203],TSLA:[112211396,113726971,113418687,113762849,114842934,114695458,117456756,118773869]}
+ }
+};
+const Q=DATA.quarters,C=DATA.nodes,MG=DATA.managers,COL=['#e9c46a','#5aa9e6','#76c893','#f28482','#b794f4','#4cc9f0','#ffb703','#adb5bd'];
+const st={q:Q.length-1,metric:'pct',mgr:'all',sel:new Set(C.map(c=>c.k)),play:null};
+const LASTV=4,AL=i=>i<=LASTV?'all':'bs';
+const sh=(m,c,i)=>{const ms=m==='all'?Object.keys(MG):m==='bs'?['B','S']:[m];let s=0;for(const mm of ms)for(const t of c.t){const v=DATA.shares[mm][t][i];if(v==null)return null;s+=v}return s};
+const f1=(x,d=1)=>x.toLocaleString('hu-HU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const OUT=(c,i)=>DATA.out[c.k][i];
+const PX=(c,i)=>DATA.px[c.k][i];
+const pchg=(c,i)=>i>0?(PX(c,i)/PX(c,i-1)-1)*100:null;
+const pct=(m,c,i)=>{const o=OUT(c,i),h=sh(m,c,i);return(o&&h!=null)?100*h/o:null};
+const mio=x=>x==null?'<span class="note">n.a.</span>':f1(x/1e6,1)+' M';
+const chg=(m,c,i)=>{if(i<=0)return null;const a=sh(m,c,i),b=sh(m,c,i-1);return(a==null||b==null)?null:(a/b-1)*100};
+const ser=(c)=>Q.map((_,i)=>st.metric==='px'?100*PX(c,i)/PX(c,0):st.metric==='idx'?(sh(st.mgr,c,i)==null?null:100*sh(st.mgr,c,i)/sh(st.mgr,c,0)):st.metric==='pct'?pct(st.mgr,c,i):chg(st.mgr,c,i));
+const arrow=v=>v==null?'<span class="note">–</span>':`<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${f1(Math.abs(v),1)}%</span>`;
+function chart(){
+ const W=360,H=230,l=34,r=60,t=14,b=26,n=Q.length;const x=i=>l+(W-l-r)*i/(n-1);
+ const act=C.filter(c=>st.sel.has(c.k));const S=act.map(c=>ser(c));
+ let vals=S.flat().filter(v=>v!=null);if(!vals.length)vals=[0,1];
+ let lo=Math.min(...vals),hi=Math.max(...vals);if(st.metric==='chg'){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+ const pad=(hi-lo)*0.1||1;lo-=pad;hi+=pad;const y=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo));
+ let g='';
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#2b3a6e" stroke-width=".6"/><text x="${l-4}" y="${y(v)+3}" fill="#9aa7cc" font-size="9" text-anchor="end">${f1(v,(st.metric==='idx'||st.metric==='px')?0:1)}</text>`}
+ if(st.metric==='chg')g+=`<line x1="${l}" x2="${W-r}" y1="${y(0)}" y2="${y(0)}" stroke="#9aa7cc" stroke-width=".9"/>`;
+ Q.forEach((q,i)=>{g+=`<text x="${x(i)}" y="${H-8}" fill="${i===st.q?'#e9c46a':'#9aa7cc'}" font-size="9" text-anchor="middle">${q.replace(' ',' ')}</text>`;g+=`<rect data-q="${i}" x="${x(i)-(W-l-r)/(n-1)/2}" y="${t}" width="${(W-l-r)/(n-1)}" height="${H-t-b}" fill="transparent" style="cursor:pointer"/>`});
+ g+=`<line x1="${x(st.q)}" x2="${x(st.q)}" y1="${t}" y2="${H-b}" stroke="#e9c46a" stroke-width="1" stroke-dasharray="3 3"/>`;
+ const ends=[];
+ act.forEach((c,j)=>{const s=S[j],col=COL[C.indexOf(c)];let d='';s.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+x(i)+' '+y(v)});g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.8"/>`;
+  s.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===st.q?3.6:2}" fill="${col}"/>`});
+  const lv=[...s].reverse().find(v=>v!=null);if(lv!=null)ends.push({y:y(lv),k:c.k,col})});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<10)ends[i].y=ends[i-1].y+10;
+ ends.forEach(e=>g+=`<text x="${W-r+5}" y="${e.y+3}" fill="${e.col}" font-size="9.5" font-weight="600">${e.k}</text>`);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A Nagy Hármas együttes részvényállománya idősorként">${g}</svg>`;
+}
+function table(){
+ const i=st.q;
+ const ppc=(m,c)=>{const p=pct(m,c,i),p0=i>0?pct(m,c,i-1):null;return p==null?'<span class="note">n.a.</span>':`<b>${f1(p,2)}%</b>${p0!=null?` <span class="note">(${p-p0>=0?'+':'−'}${f1(Math.abs(p-p0),2)} pp)</span>`:''}`};
+ const rows=C.map(c=>{const o=OUT(c,i),oc=(o&&i>0&&OUT(c,i-1))?(o/OUT(c,i-1)-1)*100:null;
+  return `<tr><td><b>${c.k}</b></td><td>$${f1(PX(c,i),2)}<br>${arrow(pchg(c,i))}</td><td>${o?mio(o):'<span class="note">n.a.</span>'}<br>${arrow(oc)}</td><td>${mio(sh(AL(i),c,i))}<br>${arrow(chg(AL(i),c,i))}<br>${ppc(AL(i),c)}</td>${MK.map(m=>`<td>${mio(sh(m,c,i))}<br>${arrow(chg(m,c,i))}<br>${ppc(m,c)}</td>`).join('')}</tr>`}).join('');
+ return `<div style="overflow-x:auto"><table style="min-width:640px"><tr><th>Cég</th><th>Árfolyam</th><th>Kibocsátott</th><th>${i>LASTV?'B+S (Vanguard nélkül)':'Együtt'}</th>${Object.values(MG).map(m=>`<th>${m}</th>`).join('')}</tr>${rows}</table></div><p class="note">Soronként: részvényszám, annak változása, tulajdonosi arány (és változása százalékpontban). A kibocsátott részvények változása (visszavásárlás, hígulás) is mozgatja az arányt.</p>`;
+}
+function turns(){
+ const out=[];
+ C.forEach(c=>Object.keys(MG).forEach(m=>{for(let i=2;i<Q.length;i++){const a=chg(m,c,i-1),b=chg(m,c,i);if(a==null||b==null)continue;
+  if(Math.sign(a)!==Math.sign(b)&&(Math.abs(a)>=0.4||Math.abs(b)>=0.4))out.push({c:c.k,m:MG[m],q:Q[i],a,b,w:Math.abs(a)+Math.abs(b),dir:b>0?'up':'dn'})}}));
+ out.sort((p,q)=>q.w-p.w);
+ return out.slice(0,8);
+}
+function movers(){
+ const i=st.q;if(i===0)return '<p class="note">Az első negyedévhez nincs előző időszak.</p>';
+ const a=C.map(c=>({c:c.k,v:chg(AL(i),c,i)})).sort((p,q)=>q.v-p.v);
+ const best=a[0],worst=a[a.length-1];
+ const bw=[];Object.keys(MG).forEach(m=>C.forEach(c=>{const v=chg(m,c,i);if(v!=null)bw.push({m:MG[m],c:c.k,v})}));bw.sort((p,q)=>q.v-p.v);
+ return `<div class="tiles"><div class="tile"><b class="up">${best.c}</b><span>legnagyobb együttes vétel (${f1(best.v,1)}%)</span></div><div class="tile"><b class="${worst.v<0?'dn':'up'}">${worst.c}</b><span>${worst.v<0?'legnagyobb együttes eladás':'a leggyengébb növekedés'} (${f1(worst.v,1)}%)</span></div><div class="tile"><b>${bw[0].m}</b><span>legnagyobb egyedi lépés: ${bw[0].c} ${f1(bw[0].v,1)}%</span></div></div>`;
+}
+const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
+const MK=Object.keys(MG);const RQ=Q.map((_,i)=>i).slice(1);
+const mmed=(m,i)=>med(C.map(c=>chg(m,c,i)));
+const MKi=i=>MK.filter(m=>chg(m,C[0],i)!=null);
+function agree(){
+ const cells=[];C.forEach(c=>{for(let i=1;i<Q.length;i++){const v=MK.map(m=>chg(m,c,i)).filter(x=>x!=null);const up=v.every(x=>x>0),dn=v.every(x=>x<0);cells.push({c:c.k,i,type:up?'up':dn?'dn':'mix',spread:Math.max(...v)-Math.min(...v)})}});
+ const tog=cells.filter(x=>x.type!=='mix').length;
+ const byQ=RQ.map(i=>({i,n:cells.filter(x=>x.i===i&&x.type!=='mix').length}));
+ const bestQ=byQ.sort((a,b)=>b.n-a.n)[0];
+ const wide=[...cells].sort((a,b)=>b.spread-a.spread)[0];
+ return{cells,tog,tot:cells.length,bestQ,wide};
+}
+const CM={Microsoft:'MSFT',Amazon:'AMZN',NVIDIA:'NVDA',Alphabet:'GOOGL',Meta:'META'};
+const SNAP={ASML:[12.17,0],Alibaba:[9.21,1],Tencent:[5.57,1],Meituan:[9.27,1],'SoftBank Group':[4.6,0],'Samsung Electronics':[8.4,1],'SK Hynix':[8.79,0],Micron:[23.6,0],Baidu:[6.96,1]};
+const LAB=[
+{n:'OpenAI',ch:[['Microsoft',27,'felső korlát: 2025. okt. adat, azóta hígult',4],['Amazon',null,''],['NVIDIA',null,''],['SoftBank Group',null,'',null,'S']]},
+{n:'Anthropic',ch:[['Amazon',null,''],['Alphabet',null,''],['Microsoft',null,''],['NVIDIA',null,''],['Samsung Electronics',null,'',null,'S'],['SK Hynix',null,'',null,'S'],['Micron',null,'',null,'S']],dir:'A BlackRock leányalapjai közvetlenül is befektettek (Series G), az összeg nem ismert.'},
+{n:'xAI',ch:[['NVIDIA',null,'']]},
+{n:'Google DeepMind',ch:[['Alphabet',100,'teljes tulajdon']]},
+{n:'Meta (AI)',ch:[['Meta',100,'belső fejlesztés']]},
+{n:'Amazon Nova',ch:[['Amazon',100,'belső fejlesztés']]},
+{n:'Mistral AI',ch:[['NVIDIA',null,''],['Microsoft',null,''],['ASML',11,'~11%, a Series C után',null,'S'],['Samsung Electronics',null,'',null,'S']]},
+{n:'Alibaba (Qwen)',ch:[['Alibaba',100,'belső fejlesztés',null,'S']]},
+{n:'Baidu (ERNIE)',ch:[['Baidu',100,'belső fejlesztés',null,'S']]},
+{n:'MiniMax',ch:[['Alibaba',12.7,'Simply Wall St',null,'S'],['Tencent',2.37,'IPO-adat, 2026. jan.',null,'S']],dirv:0.47,dir:'Közvetlenül: BlackRock 0,47% (a Vanguard és a State Street nincs a top 25-ben).'},
+{n:'Zhipu AI',ch:[['Meituan',3.53,'Simply Wall St, 2026. nov. 27.',null,'S'],['Tencent',1.43,'a Guangxi Tencent VC leányon át',null,'S']],dirv:0,dir:'Közvetlenül: a Nagy Hármas egyike sem szerepel a top 25-ben (egyenként <1%).'},
+{n:'DeepSeek',ch:[['Tencent',null,'',null,'S']]}
+];
+function spark(node){const v=Q.map((_,i)=>pct('all',node,i));const ok=v.filter(x=>x!=null);if(ok.length<2)return '';const lo=Math.min(...ok),hi=Math.max(...ok),W=64,H=18;const y=x=>H-2-(H-4)*((x-lo)/((hi-lo)||1));let d='';v.forEach((x,i)=>{if(x==null)return;d+=(d?'L':'M')+(2+(W-4)*i/(Q.length-1))+' '+y(x)});return `<svg viewBox="0 0 ${W} ${H}" style="width:64px;height:18px;display:inline-block"><path d="${d}" fill="none" stroke="#e9c46a" stroke-width="1.5"/></svg>`}
+function labHTML(){
+ const i=st.q;
+ const blocks=LAB.map(L=>{
+  let sum=L.dirv||0,known=L.dirv!=null,ge=false,hasUp=false;
+  const rows=L.ch.map(([co,p0,note,from,kind])=>{const p=(p0!=null&&from!=null&&i<from)?null:p0;if(p!=null&&note.startsWith('felső'))hasUp=true;
+   let b,b0=null,g=false,cell;
+   if(kind==='S'){const sn=SNAP[co];b=sn[0];g=!!sn[1];cell=`<b>${g?'≥ ':''}${f1(b,2)}%</b><br><span class="note">pillanatkép, nem idősor</span>`}
+   else{const node=C.find(c=>c.k===CM[co]);b=pct(AL(i),node,i);b0=i>0?pct(AL(i),node,i-1):null;cell=`<b>${b!=null?f1(b,2)+'%':'n.a.'}</b>${b0!=null?` <span class="note">(${b-b0>=0?'+':'−'}${f1(Math.abs(b-b0),2)} pp)</span>`:''}<br>${spark(node)}`}
+   const ind=(p!=null&&b!=null)?p/100*b:null;if(ind!=null){sum+=ind;known=true;if(g)ge=true}
+   return `<tr><td style="padding-left:14px">${co}</td><td>${p!=null?(p>=100?'100%':f1(p,p%1?2:0)+'%'):'<span class="note">?</span>'}${note?`<br><span class="note">${note}</span>`:''}</td><td>${cell}</td><td>${ind!=null?`${hasUp&&note.startsWith('felső')?'≤ ':''}${g?'≥ ':''}${f1(ind,2)}%`:'<span class="note">?</span>'}</td></tr>`}).join('');
+  const head=`<tr style="background:#1c2e63"><td colspan="3"><b>${L.n}</b></td><td style="color:var(--gold);font-weight:700">${known?(hasUp?'kb. '+f1(sum,2)+'% (+ ismeretlen)':'≥ '+f1(sum,2)+'%'):'n.a.'}</td></tr>`;
+  const extra=L.dir?`<tr><td colspan="4" class="note" style="text-align:left;padding-left:14px">${L.dir}</td></tr>`:'';
+  return head+rows+extra}).join('');
+ return `<div class="card"><h3>AI-lánc: a Nagy Hármas közvetett részesedése a laborokban</h3><p class="note">${Q[i]}.${i>LASTV?' <b>2026-ban a Nagy Hármasból csak a BlackRock és a State Street szerepel (a Vanguard nem jelent 13F-ben), ezért minden érték alsó becslés, és nem hasonlítható közvetlenül a 2025 Q4-hez.</b>':''} Csatornánként: a tőzsdei befektető részesedése a laborban × a Nagy Hármas részesedése ebben a cégben. A „?” azt jelzi, hogy a labor-részesedés nem ismert (az OpenAI-Microsoft érték csak 2025 Q4-től szerepel, mert egy 2025. októberi adat), ezért a labor összege alsó becslés. Az USA-cégeknél (kis vonallal) idősor van. A nem USA-s cégeknél (ASML, Alibaba, Tencent, Baidu, Meituan, SoftBank, Samsung, SK Hynix) csak pillanatkép: a Simply Wall St listájából, minden negyedévre ugyanaz az érték, mert a 13F-jelentés csak az USA-ban jegyzett részvényeket fedi, ezek tulajdona nagyrészt helyi tőzsdén van. A Micron USA-cég, de az idősora még nincs betöltve, ezért az is pillanatkép.</p><div style="overflow-x:auto"><table style="min-width:460px"><tr><th>Labor / csatorna</th><th>Részesedés a laborban</th><th>Nagy Hármas a cégben</th><th>Közvetett a laborban</th></tr>${blocks}</table></div></div>`;
+}
+function pxHTML(){
+ let same=0,tot=0,lead=0,tot2=0;const rows=[];
+ C.forEach(c=>{for(let i=1;i<Q.length;i++){const h=chg(AL(i),c,i),p=pchg(c,i);if(h==null||p==null||Math.abs(h)<0.05)continue;tot++;if(Math.sign(h)===Math.sign(p))same++;
+  if(i>1){const p0=pchg(c,i-1);if(p0!=null){tot2++;if(Math.sign(h)===Math.sign(p0))lead++}}}});
+ const i=st.q;if(i>0)C.forEach(c=>{const h=chg(AL(i),c,i),p=pchg(c,i);rows.push(`<tr><td><b>${c.k}</b></td><td>${arrow(p)}</td><td>${arrow(h)}</td><td>${h==null?'':(Math.sign(h)===Math.sign(p)?'<span class="up">együtt</span>':'<span class="dn">ellentétes</span>')}</td></tr>`)});
+ return `<div class="card"><h3>Ár és vétel: ki kit követ?</h3>
+ <div class="tiles"><div class="tile"><b>${same}/${tot}</b><span>esetben ugyanabba az irányba mozgott a Nagy Hármas állománya és az árfolyam ugyanabban a negyedévben</span></div><div class="tile"><b>${lead}/${tot2}</b><span>esetben az állomány az előző negyedév árfolyam-iránya felé ment (késleltetve követi)</span></div></div>
+ <p class="note">A 8 cég × negyedév páros mintája kicsi, véletlenül kb. 50% egyezés jönne ki, ezért a 60% körüli érték sem bizonyít sokat. A számok nem mutatnak ok-okozatot, és a 2026-os sorok csak BlackRock+State Street. ${DATA.pxNote}</p>
+ ${i>0?`<h3 style="margin-top:10px">${Q[i]}</h3><div style="overflow-x:auto"><table style="min-width:340px"><tr><th>Cég</th><th>Árfolyam</th><th>Állomány</th><th>Irány</th></tr>${rows.join('')}</table></div>`:''}</div>`;
+}
+function agreeHTML(){
+ const A=agree();
+ const head=`<tr><th></th>${RQ.map(i=>`<th style="text-align:center">${Q[i]}</th>`).join('')}</tr>`;
+ const body=C.map(c=>`<tr><td><b>${c.k}</b></td>${RQ.map(i=>{const x=A.cells.find(z=>z.c===c.k&&z.i===i);const bg=x.type==='up'?'#1f4a3a':x.type==='dn'?'#5a2430':'#4a4120';const sym=x.type==='up'?'▲ együtt':x.type==='dn'?'▼ együtt':'◆ eltér';return `<td data-q="${i}" style="text-align:center;background:${bg};cursor:pointer;${i===st.q?'outline:2px solid #e9c46a;':''}">${sym}<br><span class="note">${f1(x.spread,1)} pp</span></td>`}).join('')}</tr>`).join('');
+ let res='';
+ if(st.q>0){const i=st.q;const meds=MKi(i).map(m=>`<span class="chip" style="cursor:default">${MG[m]}: ${arrow(mmed(m,i))}</span>`).join('');
+  const list=[];MKi(i).forEach(m=>C.forEach(c=>list.push({m:MG[m],c:c.k,r:chg(m,c,i)-mmed(m,i),v:chg(m,c,i)})));
+  list.sort((a,b)=>Math.abs(b.r)-Math.abs(a.r));
+  const top=list.slice(0,5).map(x=>`<tr><td><b>${x.c}</b></td><td style="text-align:left">${x.m}</td><td>${arrow(x.v)}</td><td class="${x.r>=0?'up':'dn'}">${x.r>=0?'+':'−'}${f1(Math.abs(x.r),1)} pp</td></tr>`).join('');
+  res=`<h3 style="margin-top:12px">${Q[i]}: mi a pénzáram, és mi a kiugró?</h3><p class="note">Szereplőnként a 8 cég mediánja a közös, „alap-szintű" mozgás. Ami ettől eltér, az a cégspecifikus jel.</p><div class="row">${meds}</div><div style="overflow-x:auto"><table style="min-width:420px"><tr><th>Cég</th><th style="text-align:left">Szereplő</th><th>Változás</th><th>Eltérés a mediántól</th></tr>${top}</table></div>`}
+ return `<div class="card"><h3>Egyetértés-mérő</h3>
+ <div class="tiles"><div class="tile"><b>${A.tog}/${A.tot}</b><span>esetben mozgott együtt az összes elérhető szereplő (2026-ban csak BlackRock és State Street)</span></div><div class="tile"><b>${Q[A.bestQ.i]}</b><span>a legegységesebb negyedév (${A.bestQ.n}/8 cég)</span></div><div class="tile"><b>${A.wide.c}</b><span>legnagyobb szóródás: ${Q[A.wide.i]}, ${f1(A.wide.spread,1)} pp</span></div></div>
+ <p class="note">Zöld: mindenki vett, piros: mindenki eladott, sárga: eltérő irány. 2026-ban csak két szereplő van (BlackRock, State Street), ezért az egyetértés ott könnyebben jön ki, mint a 2025-ös háromszereplős esetekben. A szám a legnagyobb és legkisebb változás különbsége (százalékpont).</p>
+ <div style="overflow-x:auto"><table style="min-width:400px">${head}${body}</table></div>${res}</div>`;
+}
+function render(){
+ const chips=C.map((c,j)=>`<button class="chip ${st.sel.has(c.k)?'on':''}" data-c="${c.k}" style="${st.sel.has(c.k)?'':'border-color:'+COL[j]}">${c.k}</button>`).join('');
+ const mchips=[['all','Együtt'],...Object.entries(MG),['bs','B+S']].map(([k,n])=>`<button class="chip ${st.mgr===k?'on':''}" data-m="${k}">${n}</button>`).join('');
+ const T=turns().map(t=>`<tr><td><b>${t.c}</b></td><td style="text-align:left">${t.m}</td><td>${t.q}</td><td>${arrow(t.a)} → ${arrow(t.b)}</td><td style="text-align:left">${t.dir==='up'?'eladásból vételbe':'vételből eladásba'}</td></tr>`).join('');
+ document.getElementById('app').innerHTML=`
+ <div class="card"><div class="row">${[['pct','Tulajdonosi arány %'],['idx','Részvényszám, 2024 Q4 = 100'],['px','Árfolyam, 2024 Q4 = 100'],['chg','Negyedéves változás %']].map(([k,n])=>`<button class="chip ${st.metric===k?'on':''}" data-t="${k}">${n}</button>`).join('')}</div>
+ <div class="row">${mchips}</div>${chart()}${(st.mgr==='all'||st.mgr==='V')?'<p class="note">A Vanguard 2026-ra nem jelentett (13F-NT), ezért ennél a nézetnél a vonalak 2025 Q4-nél végződnek. A B+S, BlackRock és State Street gomb mutatja a 2026-ot.</p>':''}<div class="row">${chips}</div>
+ <input id="sl" type="range" min="0" max="${Q.length-1}" step="1" value="${st.q}" aria-label="Negyedév"><div class="sl">${Q.map(q=>`<span>${q}</span>`).join('')}</div>
+ <div class="row"><button class="chip" id="pl">${st.play?'⏸ Megállít':'▶ Lejátszás'}</button></div></div>
+ <div class="card"><h3>${Q[st.q]}: ki mennyit tart, és mi változott</h3>${movers()}<div style="height:8px"></div>${table()}</div>
+ ${agreeHTML()}
+ ${pxHTML()}
+ ${labHTML()}
+ <div class="card"><h3>Fordulópontok</h3><p class="note">Ahol egy szereplő a vételből eladásba vagy eladásból vételbe váltott (a váltás után vagy előtt legalább 0,4% mozgással).</p><div style="overflow-x:auto"><table style="min-width:470px"><tr><th>Cég</th><th style="text-align:left">Szereplő</th><th>Negyedév</th><th>Változás</th><th style="text-align:left">Irány</th></tr>${T||'<tr><td colspan="5" class="note">Nincs fordulópont.</td></tr>'}</table></div></div>
+ <div class="card"><h3>Hogyan olvasd, és mi a korlát?</h3><p class="note">A számok a részvényszámok a 13F-jelentésekből (SEC), nem a kibocsátott részvényekhez mért százalékok, ezért a vétel/eladás irányát mutatják, nem a pontos tulajdonosi arányt. A 13F negyedéves, a negyedév végét követő kb. 45 nap alatt jelenik meg. Az indexalapok vásárlását részben az alapok befizetései és a kivonások mozgatják, nem döntés. A Vanguard Group Inc. 2026-tól 13F-NT-t nyújt be (az állományt al-entitások jelentik), ezért az „Együtt” és a Vanguard sor 2025 Q4-ig tart; 2026 Q1–Q3-ra a BlackRock és a State Street adata látszik (B+S gomb). A State Street 2026 Q2-nél a módosított (restatement) jelentés szerepel. A Tesla kibocsátott részvényei 2026 Q1→Q2 között +5,2%-ot ugrottak (az ok nincs ellenőrizve). Az egyetértés-mérő mediánja csak 8 cégből készül, ezért durva közelítés: a szereplők valódi pénzárama több ezer részvény mozgásából áll. Nevező: a kibocsátott részvények a SEC XBRL-adataiból jönnek, a negyedév végéhez legközelebbi dátummal (a különbség néhány hét). Alphabet: negyedév végi A+B+C együtt, Meta: súlyozott átlag (a Q4 érték számított), NVIDIA: a borítón kerekített szám (kb. ±0,4% pontosság), Tesla: 2024 Q4 hiányzik, és a nevező 2025 Q3 és Q4 között ugrik (valószínűleg új vezérigazgatói részvénycsomag miatt, ezt nem ellenőriztem), ami lefelé torzítja az arányt. A tábla az USA-óriások 8 cégére vonatkozik, a nem USA-s cégek, a leányok és az AI-laborok a következő lépések. Alphabet: A+C részvényosztály együtt.</p></div>`;
+ const sl=document.getElementById('sl');sl.oninput=()=>{st.q=+sl.value;render()};
+}
+document.addEventListener('click',e=>{
+ const q=e.target.closest('[data-q]');if(q){st.q=+q.dataset.q;render();return}
+ const c=e.target.closest('[data-c]');if(c){const k=c.dataset.c;st.sel.has(k)?st.sel.delete(k):st.sel.add(k);render();return}
+ const m=e.target.closest('[data-m]');if(m){st.mgr=m.dataset.m;render();return}
+ const t=e.target.closest('[data-t]');if(t){st.metric=t.dataset.t;render();return}
+ if(e.target.closest('#pl')){if(st.play){clearInterval(st.play);st.play=null}else{st.q=0;st.play=setInterval(()=>{if(st.q>=Q.length-1){clearInterval(st.play);st.play=null}else st.q++;render()},900)}render()}
+});
+render();
+</script></body></html>
