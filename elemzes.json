@@ -1,14 +1,24 @@
 {
  "meta": {
-  "csomopont": 127,
-  "el": 173,
-  "hivatalos_el": 77,
-  "megjegyzes": "B3 = us szuper-csomópont; minimum = hiányzó komponens; nominee = japán trust bankok (nem tényleges tulajdon); számított = a gráfból levezetett",
-  "kor": 3
+  "csomopont": 187,
+  "el": 234,
+  "hivatalos_el": 114,
+  "megjegyzes": "B3 = us szuper-csomópont; minimum = hiányzó komponens; nominee = japán trust bankok/custody; vegyes alap: Stellantis/VW szavazat, B3 tőke; számított = a gráfból levezetett",
+  "kor": 4
  },
  "top_exposure": [
   {
    "rank": 1,
+   "id": "au_ford",
+   "nev": "Ford (törzsrészvény-osztály)",
+   "b3_pct": 28.45,
+   "komponensek": "V 11,68 + SS 8,41 + BR 8,36 (a törzsrészvényekből)",
+   "tipus": "összeg (B+V+SS), törzsosztály alapú",
+   "hivatalos": true,
+   "megjegyzes": "Proxy 2026. A Ford-család B-osztálya ~40% szavazat: a B3 szavazati ereje ~17,1 pp (28,45 x 0,60, számított; a ~40% nem ellenőrzött)."
+  },
+  {
+   "rank": 2,
    "id": "usdef",
    "nev": "Northrop Grumman (az \"USA fegyvergyártók\" csomóponton)",
    "b3_pct": 26.6,
@@ -18,7 +28,7 @@
    "megjegyzes": "Proxy 2026. A csomópont 4 cég (Lockheed, RTX, Northrop, GD), de az érték csak a Northropé. Átfedés: cf_noc."
   },
   {
-   "rank": 2,
+   "rank": 3,
    "id": "cf_noc",
    "nev": "Northrop Grumman (13F)",
    "b3_pct": 23.83,
@@ -28,7 +38,7 @@
    "megjegyzes": "Aggregátor, 2026.09.30. 2,8 pp-pal alacsonyabb a proxy-értéknél (ugyanaz a cég, két él)."
   },
   {
-   "rank": 3,
+   "rank": 4,
    "id": "oil",
    "nev": "Exxon · Chevron (átlag)",
    "b3_pct": 23.0,
@@ -38,7 +48,7 @@
    "megjegyzes": "Átfedés: cf_xom. A 23,0 = a két cég átlaga (saját számítás)."
   },
   {
-   "rank": 4,
+   "rank": 5,
    "id": "cf_rtx",
    "nev": "RTX",
    "b3_pct": 21.66,
@@ -48,7 +58,7 @@
    "megjegyzes": "Aggregátor, 2026.09.30."
   },
   {
-   "rank": 5,
+   "rank": 6,
    "id": "cf_xom",
    "nev": "Exxon Mobil (13F)",
    "b3_pct": 19.51,
@@ -58,7 +68,7 @@
    "megjegyzes": "Aggregátor; 3 pp-pal alacsonyabb a \"Exxon · Chevron\" csomópont Exxon-adatánál (22,4)."
   },
   {
-   "rank": 6,
+   "rank": 7,
    "id": "oil_bp",
    "nev": "BP",
    "b3_pct": 14.46,
@@ -68,7 +78,7 @@
    "megjegyzes": "20-F 2025. A DTR5 szerint BR csak 7,37% (eltérő forrás)."
   },
   {
-   "rank": 7,
+   "rank": 8,
    "id": "oil_shell",
    "nev": "Shell",
    "b3_pct": 14.25,
@@ -78,7 +88,7 @@
    "megjegyzes": "Aggregátor; hivatalos DTR5 bejelentés nem volt."
   },
   {
-   "rank": 8,
+   "rank": 9,
    "id": "bae",
    "nev": "BAE Systems",
    "b3_pct": 14.23,
@@ -88,7 +98,17 @@
    "megjegyzes": "Javítva (korábban ~15): az érték most egyezik a komponensek összegével. Aggregátor."
   },
   {
-   "rank": 9,
+   "rank": 10,
+   "id": "au_gm",
+   "nev": "General Motors",
+   "b3_pct": 13.5,
+   "komponensek": "BR 8,3 + SS 5,2",
+   "tipus": "összeg (B+SS), Vanguard hiányzik: MINIMUM",
+   "hivatalos": true,
+   "megjegyzes": "Proxy 2026; a Vanguard 5% feletti, de a % nincs."
+  },
+  {
+   "rank": 11,
    "id": "cf_gd",
    "nev": "General Dynamics",
    "b3_pct": 13.2,
@@ -98,7 +118,7 @@
    "megjegyzes": "A \"USA fegyvergyártók\" él forrásszövege GD-re ~20%-ot említ: ha igaz, SS ~6,8 pp (számított, nem adat)."
   },
   {
-   "rank": 10,
+   "rank": 12,
    "id": "oil_glencore",
    "nev": "Glencore",
    "b3_pct": 12.17,
@@ -108,7 +128,17 @@
    "megjegyzes": "Éves jelentés 2025."
   },
   {
-   "rank": 11,
+   "rank": 13,
+   "id": "ev_tesla",
+   "nev": "Tesla",
+   "b3_pct": 10.3,
+   "komponensek": "V + BR (10-K/A: 6,1 + 5,0 = 11,1; a 2026-os proxy szerint 10,3)",
+   "tipus": "összeg (B+V), SS nincs 5% felett",
+   "hivatalos": true,
+   "megjegyzes": "Az él a proxy-értéket mutatja."
+  },
+  {
+   "rank": 14,
    "id": "oil_total",
    "nev": "TotalEnergies",
    "b3_pct": 9.5,
@@ -118,7 +148,7 @@
    "megjegyzes": "Mindkét komponens megerősítetlen; a térkép két élként rajzolja, összeadva 9,5."
   },
   {
-   "rank": 12,
+   "rank": 15,
    "id": "jp_nec",
    "nev": "NEC",
    "b3_pct": 8.47,
@@ -128,7 +158,7 @@
    "megjegyzes": "Másodlagos forrás (the-shashi), EDINET-ből nem ellenőrzött. Tartomány: 2,09-8,47."
   },
   {
-   "rank": 13,
+   "rank": 16,
    "id": "kr_rotem",
    "nev": "Hyundai Rotem",
    "b3_pct": 7.62,
@@ -138,7 +168,7 @@
    "megjegyzes": "Investing.com."
   },
   {
-   "rank": 14,
+   "rank": 17,
    "id": "rhm",
    "nev": "Rheinmetall",
    "b3_pct": 7.33,
@@ -148,7 +178,7 @@
    "megjegyzes": "WpHG 2026-03-04; V és SS nincs."
   },
   {
-   "rank": 15,
+   "rank": 18,
    "id": "jp_mhi",
    "nev": "Mitsubishi Heavy Industries",
    "b3_pct": 7.06,
@@ -158,7 +188,7 @@
    "megjegyzes": "EDINET változásjelentés 2026.02.27."
   },
   {
-   "rank": 16,
+   "rank": 19,
    "id": "w_saab",
    "nev": "Saab",
    "b3_pct": 7.0,
@@ -168,7 +198,7 @@
    "megjegyzes": "Governance report 2025."
   },
   {
-   "rank": 17,
+   "rank": 20,
    "id": "hu_otp",
    "nev": "OTP Bank",
    "b3_pct": 6.66,
@@ -178,7 +208,7 @@
    "megjegyzes": "Aggregátor; az OTP IR nem említi."
   },
   {
-   "rank": 18,
+   "rank": 21,
    "id": "jp_fujitsu",
    "nev": "Fujitsu",
    "b3_pct": 6.32,
@@ -188,7 +218,7 @@
    "megjegyzes": "Fujitsu IR 2026.03.31; BR/V 5%-os bejelentés nincs."
   },
   {
-   "rank": 19,
+   "rank": 22,
    "id": "jp_ihi",
    "nev": "IHI",
    "b3_pct": 6.25,
@@ -198,7 +228,7 @@
    "megjegyzes": "EDINET 2026.10.15 (közvetítővel)."
   },
   {
-   "rank": 20,
+   "rank": 23,
    "id": "jp_melco",
    "nev": "Mitsubishi Electric",
    "b3_pct": 6.2,
@@ -208,7 +238,17 @@
    "megjegyzes": "IR 2026.09.30."
   },
   {
-   "rank": 21,
+   "rank": 24,
+   "id": "ev_rivian",
+   "nev": "Rivian",
+   "b3_pct": 6.2,
+   "komponensek": "csak V",
+   "tipus": "csak Vanguard: MINIMUM",
+   "hivatalos": true,
+   "megjegyzes": "A proxy-tábla 5,4%, a 13G újabb: 6,2."
+  },
+  {
+   "rank": 25,
    "id": "hu_richter",
    "nev": "Richter",
    "b3_pct": 5.62,
@@ -218,7 +258,7 @@
    "megjegyzes": "Aggregátor, dátum nélkül."
   },
   {
-   "rank": 22,
+   "rank": 26,
    "id": "hu_mol",
    "nev": "MOL",
    "b3_pct": 5.47,
@@ -228,7 +268,17 @@
    "megjegyzes": "Aggregátor 2026-11-30."
   },
   {
-   "rank": 23,
+   "rank": 27,
+   "id": "au_stellantis",
+   "nev": "Stellantis",
+   "b3_pct": 5.38,
+   "komponensek": "V 3,343 + BR 2,039",
+   "tipus": "összeg (B+V), tőkearány",
+   "hivatalos": false,
+   "megjegyzes": "MarketScreener. A többi Stellantis-él SZAVAZATI arány: vegyes alap."
+  },
+  {
+   "rank": 28,
    "id": "jp_khi",
    "nev": "Kawasaki Heavy Industries",
    "b3_pct": 5.29,
@@ -238,7 +288,7 @@
    "megjegyzes": "2025.08.29."
   },
   {
-   "rank": 24,
+   "rank": 29,
    "id": "w_safran",
    "nev": "Safran",
    "b3_pct": 5.18,
@@ -248,7 +298,7 @@
    "megjegyzes": "MarketScreener."
   },
   {
-   "rank": 25,
+   "rank": 30,
    "id": "w_hanwha",
    "nev": "Hanwha Aerospace",
    "b3_pct": 5.12,
@@ -258,7 +308,7 @@
    "megjegyzes": "Aggregátor, dátum nélkül."
   },
   {
-   "rank": 26,
+   "rank": 31,
    "id": "w_airbus",
    "nev": "Airbus",
    "b3_pct": 5.06,
@@ -268,7 +318,7 @@
    "megjegyzes": "Board report 2025; V/SS hivatalos adat nincs."
   },
   {
-   "rank": 27,
+   "rank": 32,
    "id": "kr_kai",
    "nev": "Korea Aerospace Industries (KAI)",
    "b3_pct": 5.02,
@@ -278,7 +328,7 @@
    "megjegyzes": "Sajtó a 2026.07-i 5%-os közzétételre hivatkozva."
   },
   {
-   "rank": 28,
+   "rank": 33,
    "id": "cam",
    "nev": "Cameco",
    "b3_pct": 5.0,
@@ -288,7 +338,27 @@
    "megjegyzes": "Tartomány: 5,1-5,8."
   },
   {
-   "rank": 29,
+   "rank": 34,
+   "id": "ev_byd",
+   "nev": "BYD",
+   "b3_pct": 4.99,
+   "komponensek": "BR 3,1 + V 1,89",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "Simply Wall St 2025.10."
+  },
+  {
+   "rank": 35,
+   "id": "au_toyota",
+   "nev": "Toyota",
+   "b3_pct": 4.62,
+   "komponensek": "State Street Bank custody",
+   "tipus": "csak SS custody (nominee)",
+   "hivatalos": true,
+   "megjegyzes": "Toyota IR 2026.03.31; BlackRock nincs a top 10-ben. A szövegben Master Trust 12,8 + Custody Bank 6,10 is van (nem él)."
+  },
+  {
+   "rank": 36,
    "id": "kr_lig",
    "nev": "LIG Nex1",
    "b3_pct": 4.53,
@@ -298,7 +368,17 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 30,
+   "rank": 37,
+   "id": "au_hmc",
+   "nev": "Hyundai Motor",
+   "b3_pct": 4.34,
+   "komponensek": "V 2,34 + BR 2,0",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor, DART nem ellenőrzött."
+  },
+  {
+   "rank": 38,
    "id": "w_renk",
    "nev": "Renk",
    "b3_pct": 4.05,
@@ -308,7 +388,7 @@
    "megjegyzes": "Szavazati jog közlés."
   },
   {
-   "rank": 31,
+   "rank": 39,
    "id": "kr_poongsan",
    "nev": "Poongsan",
    "b3_pct": 3.49,
@@ -318,7 +398,7 @@
    "megjegyzes": "Aggregátor 2025."
   },
   {
-   "rank": 32,
+   "rank": 40,
    "id": "w_hensoldt",
    "nev": "Hensoldt",
    "b3_pct": 3.39,
@@ -328,7 +408,17 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 33,
+   "rank": 41,
+   "id": "au_honda",
+   "nev": "Honda",
+   "b3_pct": 2.4,
+   "komponensek": "State Street Bank custody",
+   "tipus": "csak SS custody (nominee)",
+   "hivatalos": true,
+   "megjegyzes": "IR 2026.09.30; Master Trust 16,7 + Custody Bank 6,8 a szövegben."
+  },
+  {
+   "rank": 42,
    "id": "hu_telekom",
    "nev": "Magyar Telekom",
    "b3_pct": 2.14,
@@ -338,7 +428,17 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 34,
+   "rank": 43,
+   "id": "au_nissan",
+   "nev": "Nissan",
+   "b3_pct": 2.12,
+   "komponensek": "State Street Bank custody",
+   "tipus": "csak SS custody (nominee), nem megerősített",
+   "hivatalos": false,
+   "megjegyzes": "IR-ből számolt."
+  },
+  {
+   "rank": 44,
    "id": "aselsan",
    "nev": "Aselsan",
    "b3_pct": 2.1,
@@ -348,7 +448,7 @@
    "megjegyzes": "SS nincs."
   },
   {
-   "rank": 35,
+   "rank": 45,
    "id": "elbit",
    "nev": "Elbit Systems",
    "b3_pct": 1.9,
@@ -358,7 +458,7 @@
    "megjegyzes": "Becslés (~)."
   },
   {
-   "rank": 36,
+   "rank": 46,
    "id": "jp_subaru",
    "nev": "Subaru",
    "b3_pct": 1.88,
@@ -368,7 +468,7 @@
    "megjegyzes": "IR 2026.03.31."
   },
   {
-   "rank": 37,
+   "rank": 47,
    "id": "kr_hanwha_systems",
    "nev": "Hanwha Systems",
    "b3_pct": 1.73,
@@ -378,11 +478,31 @@
    "megjegyzes": "Aggregátor 2025."
   },
   {
+   "rank": 48,
+   "id": "ev_saic",
+   "nev": "SAIC Motor",
+   "b3_pct": 0.5,
+   "komponensek": "V 0,26 + BR 0,24",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor; az állami blokk 73,68."
+  },
+  {
+   "rank": 49,
+   "id": "ev_catl",
+   "nev": "CATL",
+   "b3_pct": 0.28,
+   "komponensek": "BR 5,34% a H-osztályból (SFO); az él 0,28-at ad az összesből (a megjegyzés szerint 0,18)",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": true,
+   "megjegyzes": "SFO-tábla; csak a H-osztály látszik."
+  },
+  {
    "rank": null,
    "id": "us->tase",
    "nev": "Tel-avivi tőzsde",
    "b3_pct": null,
-   "megjegyzes": "46: a külföldi állomány aránya, nem részesedés"
+   "megjegyzes": "46: a külföldi állomány aránya"
   },
   {
    "rank": null,
@@ -411,15 +531,36 @@
    "nev": "NEC (ütköző él)",
    "b3_pct": null,
    "megjegyzes": "kihagyva: ütközik a 8,47-tel"
+  },
+  {
+   "rank": null,
+   "id": "oil_glencore->ev_tesla|ev_catl",
+   "nev": "Glencore kobalt-szállítás",
+   "b3_pct": null,
+   "megjegyzes": "nem részesedés, 0 súly"
+  },
+  {
+   "rank": null,
+   "id": "ev_berkshire->ev_byd",
+   "nev": "Berkshire (kiszállt)",
+   "b3_pct": null,
+   "megjegyzes": "nem részesedés"
+  },
+  {
+   "rank": null,
+   "id": "ev_lishufu->ev_geely",
+   "nev": "Li Shufu a Geely Holdingban",
+   "b3_pct": null,
+   "megjegyzes": "nincs % adat"
   }
  ],
  "concentration": {
   "cegek": [
    {
     "nev": "KAI (Korea Aerospace)",
-    "reszletek": "állam: Eximbank 26,41 + NPS 8,75 = 35,16; B3: csak BR (minimum); Hanwha 14,88 (+1,01 US-leány)",
+    "reszletek": "állam: Eximbank 26,41 + NPS 8,75; B3: csak BR (minimum)",
     "b3_plus_allam_pct": 40.18,
-    "statusz": "átlépi (minimum); az állam önmagában is >30"
+    "statusz": "átlépi (minimum)"
    },
    {
     "nev": "Airbus",
@@ -464,6 +605,48 @@
     "statusz": "B3+Capital+Fidelity >30 (kis különbséggel)"
    },
    {
+    "nev": "Volkswagen (szavazat, törzsrészvény)",
+    "reszletek": "Alsó-Szászország 20,0 + Qatar Holding 17,0 (szavazati jog); a Porsche SE 53,3 (családi holding); B3 nincs adat",
+    "b3_plus_allam_pct": 37.0,
+    "statusz": "átlépi (csak állam+szuverén, szavazati alap)"
+   },
+   {
+    "nev": "Lucid",
+    "reszletek": "PIF/Ayar 56,85 (konvertált preferálttal számolva); B3 nincs adat",
+    "b3_plus_allam_pct": 56.85,
+    "statusz": "többségi szuverén"
+   },
+   {
+    "nev": "SAIC Motor",
+    "reszletek": "SAIC Group 67,73 + COSCO 5,95; B3 0,5",
+    "b3_plus_allam_pct": 74.18,
+    "statusz": "többségi állami"
+   },
+   {
+    "nev": "Stellantis (vegyes alap!)",
+    "reszletek": "Exor 23,84 + Peugeot (EPF) 11,89 = 35,73 családi (szavazat) + Bpifrance 10,22 (szavazat) + B3 5,38 (tőke)",
+    "b3_plus_allam_pct": 51.33,
+    "statusz": "a blokk >45 szavazat, de a B3 tőkearányú: nem összeadható szigorúan"
+   },
+   {
+    "nev": "BMW",
+    "reszletek": "Quandt-család: Stefan 25,24 + Susanne Klatten 20,5 = 45,74 (aggregátor); B3 nincs adat",
+    "b3_plus_allam_pct": 45.74,
+    "statusz": "családi blokk >30"
+   },
+   {
+    "nev": "Tesla",
+    "reszletek": "B3 10,3 + Musk 19,8 (családi/személyes)",
+    "b3_plus_allam_pct": 30.1,
+    "statusz": "B3 + alapító >30"
+   },
+   {
+    "nev": "BYD",
+    "reszletek": "B3 4,99 + Wang 17 + Lu 7,88",
+    "b3_plus_allam_pct": 29.87,
+    "statusz": "B3 + alapítók ~30 (aggregátor)"
+   },
+   {
     "nev": "NEC",
     "reszletek": "látható B3 8,47 + trust bankok (nominee) 23,21",
     "b3_plus_nominee_felso_korlat_pct": 31.68,
@@ -504,6 +687,226 @@
     "reszletek": "látható B3 1,88 + trust bankok (nominee) 19,31",
     "b3_plus_nominee_felso_korlat_pct": 21.19,
     "statusz": "felső korlát, túlbecsül; a B3-hányad ismeretlen"
+   },
+   {
+    "nev": "Stellantis",
+    "alap": "szavazat (+B3 tőke)",
+    "b3": 5.38,
+    "csalad": 35.73,
+    "allam": 10.22,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Volkswagen",
+    "alap": "szavazat (törzs)",
+    "b3": 0.0,
+    "csalad": 53.3,
+    "allam": 20.0,
+    "szuveren": 17.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Mercedes-Benz",
+    "alap": "tőke=szavazat",
+    "b3": 0.0,
+    "csalad": 9.69,
+    "allam": 9.98,
+    "szuveren": 5.33,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "BMW",
+    "alap": "tőke=szavazat (2026.06 óta)",
+    "b3": 0.0,
+    "csalad": 45.74,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Renault",
+    "alap": "tőke",
+    "b3": 0.0,
+    "csalad": 0.0,
+    "allam": 15.01,
+    "szuveren": 0.0,
+    "egyeb": 15.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Nissan",
+    "alap": "tőke",
+    "b3": 2.12,
+    "csalad": 0.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 17.05,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Ford",
+    "alap": "törzsosztály (B3) / szavazat (család)",
+    "b3": 28.45,
+    "csalad": 40.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "GM",
+    "alap": "tőke",
+    "b3": 13.5,
+    "csalad": 0.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Toyota",
+    "alap": "tőke",
+    "b3": 4.62,
+    "csalad": 0.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 3.46,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Honda",
+    "alap": "tőke",
+    "b3": 2.4,
+    "csalad": 0.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Hyundai Motor",
+    "alap": "tőke (aggr.)",
+    "b3": 4.34,
+    "csalad": 6.47,
+    "allam": 0.0,
+    "szuveren": 1.42,
+    "egyeb": 17.4,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Tesla",
+    "alap": "tőke",
+    "b3": 10.3,
+    "csalad": 19.8,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Rivian",
+    "alap": "tőke",
+    "b3": 6.2,
+    "csalad": 0.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 26.8,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Lucid",
+    "alap": "as-converted",
+    "b3": 0.0,
+    "csalad": 0.0,
+    "allam": 0.0,
+    "szuveren": 56.85,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "BYD",
+    "alap": "tőke (aggr.)",
+    "b3": 4.99,
+    "csalad": 24.88,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Geely Auto",
+    "alap": "tőke",
+    "b3": 0.0,
+    "csalad": 42.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "SAIC Motor",
+    "alap": "tőke (aggr.)",
+    "b3": 0.5,
+    "csalad": 0.0,
+    "allam": 73.68,
+    "szuveren": 0.0,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "NIO",
+    "alap": "tőke",
+    "b3": 0.0,
+    "csalad": 7.1,
+    "allam": 0.0,
+    "szuveren": 16.7,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "CATL",
+    "alap": "tőke",
+    "b3": 0.28,
+    "csalad": 22.04,
+    "allam": 0.0,
+    "szuveren": 0.32,
+    "egyeb": 0.0,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "LG Energy Solution",
+    "alap": "tőke",
+    "b3": 0.0,
+    "csalad": 0.0,
+    "allam": 6.8,
+    "szuveren": 0.0,
+    "egyeb": 79.4,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "Samsung SDI",
+    "alap": "tőke",
+    "b3": 0.0,
+    "csalad": 0.0,
+    "allam": 6.9,
+    "szuveren": 0.0,
+    "egyeb": 19.4,
+    "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "ACC (JV)",
+    "alap": "tőke",
+    "b3": 0.0,
+    "csalad": 0.0,
+    "allam": 0.0,
+    "szuveren": 0.0,
+    "egyeb": 100.0,
+    "tipus": "autóipari blokk-bontás"
    }
   ],
   "teljesen_allami": [
@@ -568,8 +971,16 @@
     "pct": 75.52
    },
    {
+    "nev": "SAIC Motor",
+    "pct": 74.18
+   },
+   {
     "nev": "Rosneft",
     "pct": 58.86
+   },
+   {
+    "nev": "Lucid",
+    "pct": 56.85
    },
    {
     "nev": "Roketsan",
@@ -595,19 +1006,19 @@
   "orszag": [
    {
     "orszag": "USA",
-    "b3_atlag": 19.6,
-    "allam_atlag": 0.0,
-    "nominee_atlag": 0,
-    "b3_adatos_ceg": 4,
-    "ceg": 4,
-    "db_30_felett": 0,
-    "megj": "Northrop, GD, RTX, Exxon"
+    "b3_atlag": 17.1,
+    "allam_atlag": 6.3,
+    "csalad_atlag": 6.6,
+    "b3_adatos_ceg": 8,
+    "ceg": 9,
+    "db_30_felett": 1,
+    "megj": "Northrop, GD, RTX, Exxon + Ford, GM, Tesla, Rivian, Lucid"
    },
    {
     "orszag": "UK",
     "b3_atlag": 14.3,
     "allam_atlag": 1.0,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 3,
     "ceg": 3,
     "db_30_felett": 0,
@@ -617,7 +1028,7 @@
     "orszag": "Svájc",
     "b3_atlag": 12.2,
     "allam_atlag": 8.9,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 1,
     "ceg": 1,
     "db_30_felett": 0,
@@ -626,88 +1037,88 @@
    {
     "orszag": "Franciaország",
     "b3_atlag": 7.3,
-    "allam_atlag": 9.6,
-    "nominee_atlag": 0,
+    "allam_atlag": 10.7,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 2,
-    "ceg": 4,
+    "ceg": 5,
     "db_30_felett": 0,
-    "megj": "Total, Safran; Thales/Dassault B3-adat nincs"
+    "megj": "Total, Safran, Renault (Thales/Dassault/Renault: B3 nincs), ACC"
    },
    {
     "orszag": "Svédország",
     "b3_atlag": 7.0,
     "allam_atlag": 0.0,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 1,
-    "ceg": 1,
+    "ceg": 2,
     "db_30_felett": 0,
-    "megj": "Saab"
-   },
-   {
-    "orszag": "Japán",
-    "b3_atlag": 5.9,
-    "allam_atlag": 0.0,
-    "nominee_atlag": 21.3,
-    "b3_adatos_ceg": 7,
-    "ceg": 8,
-    "db_30_felett": 0,
-    "megj": "7 cég (Toshiba magán): a látható B3 BR-bejelentés vagy SS custody; mellette trust bank (nominee) átlag 21,3"
+    "megj": "Saab, Northvolt"
    },
    {
     "orszag": "Hollandia/EU",
-    "b3_atlag": 5.1,
-    "allam_atlag": 26.0,
-    "nominee_atlag": 0,
-    "b3_adatos_ceg": 1,
-    "ceg": 1,
+    "b3_atlag": 5.2,
+    "allam_atlag": 18.1,
+    "csalad_atlag": 17.9,
+    "b3_adatos_ceg": 2,
+    "ceg": 2,
     "db_30_felett": 1,
-    "megj": "Airbus (B3 minimum)"
+    "megj": "Airbus, Stellantis"
    },
    {
-    "orszag": "Kanada",
-    "b3_atlag": 5.0,
+    "orszag": "Japán",
+    "b3_atlag": 5.1,
     "allam_atlag": 0.0,
-    "nominee_atlag": 0,
-    "b3_adatos_ceg": 1,
-    "ceg": 1,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 10,
+    "ceg": 12,
     "db_30_felett": 0,
-    "megj": "Cameco"
+    "megj": "fegyver 7 + Toyota/Honda/Nissan (SS custody) + Panasonic; Toshiba magán; a nominee ~21,4% átlag"
    },
    {
     "orszag": "Magyarország",
     "b3_atlag": 5.0,
     "allam_atlag": 18.8,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 4,
     "ceg": 8,
     "db_30_felett": 1,
     "megj": "MOL, OTP, Richter, Telekom (8 csomópontból)"
    },
    {
+    "orszag": "Kanada",
+    "b3_atlag": 5.0,
+    "allam_atlag": 0.0,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 1,
+    "ceg": 1,
+    "db_30_felett": 0,
+    "megj": "Cameco"
+   },
+   {
     "orszag": "Németország",
     "b3_atlag": 4.9,
-    "allam_atlag": 8.4,
-    "nominee_atlag": 0,
+    "allam_atlag": 12.9,
+    "csalad_atlag": 18.1,
     "b3_adatos_ceg": 3,
-    "ceg": 3,
-    "db_30_felett": 0,
-    "megj": "Rheinmetall, Hensoldt, Renk"
+    "ceg": 6,
+    "db_30_felett": 1,
+    "megj": "Rheinmetall, Hensoldt, Renk + VW, Mercedes, BMW (az autóknál B3 nincs adat)"
    },
    {
     "orszag": "Dél-Korea",
-    "b3_atlag": 4.6,
-    "allam_atlag": 14.7,
-    "nominee_atlag": 0,
-    "b3_adatos_ceg": 6,
-    "ceg": 7,
+    "b3_atlag": 4.5,
+    "allam_atlag": 11.8,
+    "csalad_atlag": 0.6,
+    "b3_adatos_ceg": 7,
+    "ceg": 10,
     "db_30_felett": 1,
-    "megj": "6 cég B3-adattal (a Hanwha Ocean nincs); állam = NPS + Eximbank + KDB + GIC"
+    "megj": "6 fegyver + HMC (B3); LGES, SDI, KIA nincs"
    },
    {
     "orszag": "Törökország",
     "b3_atlag": 2.1,
     "allam_atlag": 71.0,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 1,
     "ceg": 4,
     "db_30_felett": 4,
@@ -717,17 +1128,27 @@
     "orszag": "Izrael",
     "b3_atlag": 1.9,
     "allam_atlag": 50.0,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 1,
     "ceg": 2,
     "db_30_felett": 1,
     "megj": "Elbit (2 cégből)"
    },
    {
+    "orszag": "Kína",
+    "b3_atlag": 1.9,
+    "allam_atlag": 49.1,
+    "csalad_atlag": 9.6,
+    "b3_adatos_ceg": 3,
+    "ceg": 10,
+    "db_30_felett": 5,
+    "megj": "CATL, BYD, SAIC (B3 0,3-5), a többi állami/családi; AVIC, NIO, Geely: nincs B3"
+   },
+   {
     "orszag": "Olaszország",
     "b3_atlag": null,
     "allam_atlag": 30.2,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 0,
     "ceg": 1,
     "db_30_felett": 1,
@@ -737,61 +1158,51 @@
     "orszag": "EU (JV)",
     "b3_atlag": null,
     "allam_atlag": 0.0,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 0,
-    "ceg": 1,
+    "ceg": 2,
     "db_30_felett": 0,
-    "megj": "MBDA"
+    "megj": "MBDA, ACC"
    },
    {
     "orszag": "Norvégia",
     "b3_atlag": null,
     "allam_atlag": 50.0,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 0,
     "ceg": 1,
     "db_30_felett": 1,
     "megj": "Kongsberg"
    },
    {
-    "orszag": "Kína",
-    "b3_atlag": null,
-    "allam_atlag": 80.0,
-    "nominee_atlag": 0,
-    "b3_adatos_ceg": 0,
-    "ceg": 5,
-    "db_30_felett": 4,
-    "megj": "5 állami cég"
-   },
-   {
     "orszag": "Oroszország",
     "b3_atlag": null,
     "allam_atlag": 77.3,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 0,
     "ceg": 4,
     "db_30_felett": 4,
     "megj": "4 cég"
    },
    {
+    "orszag": "India",
+    "b3_atlag": null,
+    "allam_atlag": 48.3,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 0,
+    "ceg": 6,
+    "db_30_felett": 4,
+    "megj": "6 cég: 4 állami PSU + 2 magán; B3-él nincs"
+   },
+   {
     "orszag": "Szaúd-Arábia",
     "b3_atlag": null,
     "allam_atlag": 97.5,
-    "nominee_atlag": 0,
+    "csalad_atlag": 0.0,
     "b3_adatos_ceg": 0,
     "ceg": 1,
     "db_30_felett": 1,
     "megj": "Aramco"
-   },
-   {
-    "orszag": "India",
-    "b3_atlag": null,
-    "allam_atlag": 48.3,
-    "nominee_atlag": 0,
-    "b3_adatos_ceg": 0,
-    "ceg": 6,
-    "db_30_felett": 4,
-    "megj": "6 cég: 4 állami PSU + 2 magán; B3-él nincs (az FPI-sor csak szövegben)"
    }
   ],
   "agazat": [
@@ -801,6 +1212,7 @@
     "b3_adatos": 5,
     "b3_atlag": 12.6,
     "allam_atlag": 36.1,
+    "csalad_atlag": 0.0,
     "db_30_felett": 4
    },
    {
@@ -809,7 +1221,17 @@
     "b3_adatos": 2,
     "b3_atlag": 8.6,
     "allam_atlag": 41.8,
+    "csalad_atlag": 0.0,
     "db_30_felett": 2
+   },
+   {
+    "agazat": "autóipar (OEM)",
+    "ceg": 18,
+    "b3_adatos": 11,
+    "b3_atlag": 7.5,
+    "allam_atlag": 12.6,
+    "csalad_atlag": 15.8,
+    "db_30_felett": 3
    },
    {
     "agazat": "fegyveripar",
@@ -817,6 +1239,7 @@
     "b3_adatos": 25,
     "b3_atlag": 7.1,
     "allam_atlag": 28.0,
+    "csalad_atlag": 0.0,
     "db_30_felett": 17
    },
    {
@@ -825,6 +1248,7 @@
     "b3_adatos": 1,
     "b3_atlag": 6.7,
     "allam_atlag": 0.1,
+    "csalad_atlag": 0.0,
     "db_30_felett": 0
    },
    {
@@ -833,6 +1257,7 @@
     "b3_adatos": 1,
     "b3_atlag": 5.6,
     "allam_atlag": 10.0,
+    "csalad_atlag": 0.0,
     "db_30_felett": 0
    },
    {
@@ -841,23 +1266,56 @@
     "b3_adatos": 1,
     "b3_atlag": 2.1,
     "allam_atlag": 0.0,
+    "csalad_atlag": 0.0,
     "db_30_felett": 0
+   },
+   {
+    "agazat": "akkumulátor",
+    "ceg": 6,
+    "b3_adatos": 1,
+    "b3_atlag": 0.3,
+    "allam_atlag": 2.3,
+    "csalad_atlag": 3.7,
+    "db_30_felett": 0
+   },
+   {
+    "agazat": "ebből hagyományos OEM",
+    "ceg": 11,
+    "b3_adatos": 7,
+    "b3_atlag": 8.7,
+    "allam_atlag": 7.2,
+    "csalad_atlag": 17.4,
+    "db_30_felett": 1,
+    "megj": "az autóipar (OEM) részsora"
+   },
+   {
+    "agazat": "ebből EV-natív/kínai OEM",
+    "ceg": 7,
+    "b3_adatos": 4,
+    "b3_atlag": 5.5,
+    "allam_atlag": 21.0,
+    "csalad_atlag": 13.4,
+    "db_30_felett": 2,
+    "megj": "az autóipar (OEM) részsora"
    }
   ],
   "b3_allam_korrelacio": {
-   "r": -0.32,
-   "n": 35,
-   "r_japan_nelkul": -0.39,
-   "n_japan_nelkul": 28,
-   "elozo_r": -0.38,
-   "elozo_n": 23,
+   "r": -0.3,
+   "n": 47,
+   "r_japan_nelkul": -0.37,
+   "n_japan_nelkul": 37,
+   "r_auto_nelkul": -0.32,
+   "n_auto_nelkul": 35,
+   "elozo_r": -0.32,
+   "elozo_n": 35,
    "szamitott": true
   },
   "b3_capital_fidelity": {
    "BAE": 30.16,
    "Northrop": 30.34,
    "GD": 16.43,
-   "Exxon": 23.01
+   "Exxon": 23.01,
+   "megj": "autóiparban Capital/Fidelity él nincs (adathiány)"
   },
   "look_through": [
    {
@@ -903,7 +1361,7 @@
     "szamitott": true
    },
    {
-    "mit": "Hanwha Ocean: Hanwha Aerospace tényleges (közvetlen + a Systems útján)",
+    "mit": "Hanwha Ocean: Hanwha Aerospace tényleges",
     "pp": 33.8,
     "kepletek": "30,4 + 0,4722x7,24",
     "szamitott": true
@@ -911,11 +1369,11 @@
    {
     "mit": "KAI: Hanwha Aerospace tényleges",
     "pp": 12.25,
-    "kepletek": "9,9 + 0,4722x4,98; a KAI-t az állam (Eximbank 26,41 + NPS 8,75 = 35,16) irányítja, nem a Hanwha",
+    "kepletek": "9,9 + 0,4722x4,98; a KAI-t az állam irányítja (35,16)",
     "szamitott": true
    },
    {
-    "mit": "Hanwha Ocean: Hanwha Corp (Kim család) tényleges",
+    "mit": "Hanwha Ocean: Hanwha Corp tényleges",
     "pp": 12.4,
     "kepletek": "0,34x30,4 + (12,93 + 0,34x47,22)% x 7,24",
     "szamitott": true
@@ -927,21 +1385,57 @@
     "szamitott": true
    },
    {
-    "mit": "Hanwha Ocean: B3 a Hanwha Aerospace-on át (alsó korlát)",
-    "pp": 1.73,
-    "kepletek": "0,0512x33,82; közvetlen B3-adat nincs",
-    "szamitott": true
-   },
-   {
-    "mit": "Japán (7 cég): trust bank (Master Trust + Custody) átlag, nominee",
+    "mit": "Japán weapons (7): trust bank (nominee) átlag",
     "pp": 21.3,
-    "kepletek": "a 7 cég átlaga: 19,3-23,2; nem tényleges tulajdon, a B3 aránya ismeretlen",
+    "kepletek": "19,3-23,2; a szövegben Toyota 18,9, Honda 23,5, Panasonic 22,6 is: mind a 10 japán cégre ~21,4",
     "szamitott": true
    },
    {
-    "mit": "Japán (7 cég): látható B3 átlag",
-    "pp": 5.9,
-    "kepletek": "BR bejelentések + SS custody; a felső korlát = látható + nominee ≈ 27,2 (összegük, számított)",
+    "mit": "ACC: B3 (Stellantis 45% + TotalEnergies 25% útján; Mercedesen át nincs adat)",
+    "pp": 4.8,
+    "kepletek": "0,45x5,38 + 0,25x9,5; ALSÓ korlát, vegyes alap",
+    "szamitott": true
+   },
+   {
+    "mit": "ACC: állam (Bpifrance a Stellantisban + BAIC/KIA a Mercedesben)",
+    "pp": 9.19,
+    "kepletek": "0,45x10,22 + 0,30x15,31 (szavazat/tőke vegyes)",
+    "szamitott": true
+   },
+   {
+    "mit": "Rivian: Qatar a VW-n át (szavazati alap)",
+    "pp": 2.7,
+    "kepletek": "0,17x15,9; a VW-részesedés a Rivian-ban 11,7 (proxy) vagy 15,9 (13G/sajtó)",
+    "szamitott": true
+   },
+   {
+    "mit": "Northvolt: Qatar a VW-n át (szavazati alap)",
+    "pp": 3.4,
+    "kepletek": "0,17x20 (csőd előtti adat)",
+    "szamitott": true
+   },
+   {
+    "mit": "Rivian: Alsó-Szászország a VW-n át (szavazati alap)",
+    "pp": 3.18,
+    "kepletek": "0,20x15,9",
+    "szamitott": true
+   },
+   {
+    "mit": "Ford: B3 szavazati ereje",
+    "pp": 17.07,
+    "kepletek": "28,45 x 0,60; feltételezi a ~40% B-osztály szavazatot (nem ellenőrzött)",
+    "szamitott": true
+   },
+   {
+    "mit": "Hyundai Motor: Kia tényleges (Mobis útján)",
+    "pp": 3.15,
+    "kepletek": "0,181x17,4; a HMC->Kia él hiányzik",
+    "szamitott": true
+   },
+   {
+    "mit": "Renault<->Nissan: kör szorzata",
+    "pp": 2.56,
+    "kepletek": "0,15x0,1705 (a Natixis/fiducie ~18,66 nincs benne)",
     "szamitott": true
    }
   ]
@@ -949,98 +1443,78 @@
  "shared_owners": [
   {
    "tulajdonos": "Nagy Hármas (B3)",
-   "fegyvergyartok_db": 25,
-   "reszesedesek": "13 nyugati/izraeli/török gyártó (Northrop 23,83 ... Aselsan 2,1) + 6 koreai (Rotem 7,62; Hanwha 5,12; KAI >=5,02; LIG 4,53; Poongsan 3,49; Systems 1,73) + 6 japán (NEC 8,47; MHI >=7,06; Fujitsu 6,32 custody; IHI >=6,25; MELCO 6,2 custody; KHI >=5,29; Subaru 1,88 custody). Hivatalos 9 élből."
-  },
-  {
-   "tulajdonos": "NPS (koreai nyugdíjalap)",
-   "fegyvergyartok_db": 7,
-   "reszesedesek": "LIG 10,31; Hanwha Aerospace 7,13; KAI 8,75; Rotem 7,07; Poongsan 8,22; Hanwha Ocean 6,66; Hanwha Systems 8,3: minden gráfban szereplő koreai gyártóban 6,7-10,3%."
-  },
-  {
-   "tulajdonos": "Master Trust Bank of Japan (nominee)",
-   "fegyvergyartok_db": 7,
-   "reszesedesek": "MHI 15,7; KHI 13,57; IHI 14,68; NEC 15,37; Fujitsu 16,23; MELCO 15,9; Subaru 14,88."
-  },
-  {
-   "tulajdonos": "Custody Bank of Japan (nominee)",
-   "fegyvergyartok_db": 7,
-   "reszesedesek": "MHI 5,3; KHI 8,0; IHI 5,19; NEC 7,84; Fujitsu 6,68; MELCO 5,5; Subaru 4,43."
-  },
-  {
-   "tulajdonos": "India állam (Elnök)",
-   "fegyvergyartok_db": 4,
-   "reszesedesek": "HAL 71,64; BEL 51,14; BDL 74,93; Mazagon 81,22."
-  },
-  {
-   "tulajdonos": "LIC (állami biztosító)",
-   "fegyvergyartok_db": 4,
-   "reszesedesek": "HAL 3,88; BEL 1,79; BDL 1,71; Mazagon 3,31."
+   "szektorok": "37 gyártó + 6 olaj/bányászat + 3 magyar",
+   "reszesedesek": "fegyver 25 (Northrop 23,83 ... Subaru 1,88), autó/EV 12: Ford 28,45; GM >=13,5; Tesla 10,3; Rivian >=6,2; Stellantis 5,38; BYD 4,99; Toyota 4,62 (custody); HMC 4,34; Honda 2,4 (custody); Nissan 2,12 (custody); SAIC 0,5; CATL 0,28. Az autóipari élekből 7/12 hivatalos."
   },
   {
    "tulajdonos": "Francia állam",
-   "fegyvergyartok_db": 3,
-   "reszesedesek": "Thales 26,6; Safran 11,72; Airbus 11."
+   "szektorok": "3 fegyver + 2 autó",
+   "reszesedesek": "Thales 26,6; Safran 11,72; Airbus 11; Renault 15,01 (aggr.); a Stellantisban Bpifrance 10,22 szavazat (a Bpifrance 49,3%-ban EPIC/állami). A francia állam az egyetlen szereplő, amely autóban ÉS fegyveriparban is mérhető tulajdonos."
   },
   {
-   "tulajdonos": "TSKGV",
-   "fegyvergyartok_db": 3,
-   "reszesedesek": "Aselsan 74,2; Roketsan 55,5; TUSAŞ 54,49."
+   "tulajdonos": "NPS (koreai nyugdíjalap)",
+   "szektorok": "7 fegyver + 2 akkumulátor",
+   "reszesedesek": "Hanwha-csoport/KAI/Rotem/LIG/Poongsan 6,7-10,3; LGES 6,8; Samsung SDI 6,9 (az HMC-ben 5,69 csak szövegben)."
   },
   {
-   "tulajdonos": "Kínai állam",
-   "fegyvergyartok_db": 3,
-   "reszesedesek": "AVIC, NORINCO, CASC 100."
+   "tulajdonos": "Master Trust / Custody Bank (nominee)",
+   "szektorok": "7 fegyver (él) + Toyota, Honda, Panasonic (szöveg)",
+   "reszesedesek": "Master Trust 12,8-16,7; Custody Bank 4,4-8,0; Toyota 12,8+6,10; Honda 16,7+6,8; Panasonic 15,06+7,53."
   },
   {
-   "tulajdonos": "Hanwha Aerospace",
-   "fegyvergyartok_db": 3,
-   "reszesedesek": "Hanwha Systems 47,22; Hanwha Ocean 30,4; KAI 9,9."
+   "tulajdonos": "Norges Bank",
+   "szektorok": "olaj + autó",
+   "reszesedesek": "BP 2,93; Hyundai Motor 1,42. Fegyveriparban nincs él."
+  },
+  {
+   "tulajdonos": "Qatar (QIA)",
+   "szektorok": "autó + bányászat + olaj",
+   "reszesedesek": "VW 17,0 szavazat; Glencore 8,92; Rosneft 18,46. Fegyveriparban nincs él."
+  },
+  {
+   "tulajdonos": "PIF (Szaúd)",
+   "szektorok": "autó + olaj",
+   "reszesedesek": "Lucid 56,85; Aramco 81,48 + 16,0. Fegyveriparban nincs él."
+  },
+  {
+   "tulajdonos": "Kuwait Investment Authority",
+   "szektorok": "autó + akkumulátor",
+   "reszesedesek": "Mercedes 5,33; CATL 0,32 (H-részvény). Fegyveriparban csak a B3-nak adott placeholder."
+  },
+  {
+   "tulajdonos": "Li Shufu",
+   "szektorok": "2 autó",
+   "reszesedesek": "Mercedes 9,69 (Tenaciou3); Geely Auto 42 (41,23+0,21). A Mercedes-oldal nem köti a Geely-hez."
+  },
+  {
+   "tulajdonos": "Volkswagen",
+   "szektorok": "2 EV/akkumulátor",
+   "reszesedesek": "Rivian 15,9 (proxy 11,7); Northvolt ~20 (csőd)."
   },
   {
    "tulajdonos": "Capital Group",
-   "fegyvergyartok_db": 4,
-   "reszesedesek": "BAE 10,97; Northrop 6,51; GD 1,43; RTX 51,3 M db (% nincs)."
+   "szektorok": "3 fegyver + 2 bányászat",
+   "reszesedesek": "BAE 10,97; Northrop 6,51; GD 1,43; Cameco 2,96; Glencore 5,31. Autóban nincs él (adathiány)."
   },
   {
    "tulajdonos": "Fidelity / FMR",
-   "fegyvergyartok_db": 4,
-   "reszesedesek": "BAE 4,96; Rheinmetall 2,78; GD 1,8; RTX 10,9 M db (% nincs)."
+   "szektorok": "3 fegyver + olaj + gyógyszer",
+   "reszesedesek": "BAE 4,96; Rheinmetall 2,78; GD 1,8; Exxon 3,5; Richter 5,07. Autóban nincs él (adathiány)."
   },
   {
-   "tulajdonos": "Orosz állam",
-   "fegyvergyartok_db": 2,
-   "reszesedesek": "Rostec, USC 100."
+   "tulajdonos": "India állam / LIC",
+   "szektorok": "4 fegyver",
+   "reszesedesek": "HAL, BEL, BDL, Mazagon."
   },
   {
-   "tulajdonos": "Leonardo",
-   "fegyvergyartok_db": 2,
-   "reszesedesek": "MBDA 25; Hensoldt 22,8."
+   "tulajdonos": "Hanwha Aerospace, TSKGV, kínai/orosz állam, Leonardo, Rheinmetall, Airbus",
+   "szektorok": "lásd előző kör",
+   "reszesedesek": "Hanwha Aerospace: Systems 47,22, Ocean 30,4, KAI 9,9; TSKGV 3; Kína 3; Oroszország 2; Leonardo 2; Rheinmetall 2; Airbus: MBDA 37,5 + Dassault 10,65."
   },
   {
-   "tulajdonos": "Rheinmetall",
-   "fegyvergyartok_db": 2,
-   "reszesedesek": "Rheinmetall Hungary 51; 4iG 25,12."
-  },
-  {
-   "tulajdonos": "Airbus",
-   "fegyvergyartok_db": 2,
-   "reszesedesek": "MBDA 37,5; Dassault 10,65 (új él)."
-  },
-  {
-   "tulajdonos": "Hanwha Corp (Kim család)",
-   "fegyvergyartok_db": 2,
-   "reszesedesek": "Hanwha Aerospace 34; Hanwha Systems 12,93."
-  },
-  {
-   "tulajdonos": "Hanwha Systems",
-   "fegyvergyartok_db": 2,
-   "reszesedesek": "KAI 4,98; Hanwha Ocean 7,24."
-  },
-  {
-   "tulajdonos": "BAE, Airbus, Leonardo",
-   "fegyvergyartok_db": 1,
-   "reszesedesek": "MBDA 37,5 / 37,5 / 25."
+   "tulajdonos": "Stellantis + Mercedes + TotalEnergies",
+   "szektorok": "ACC (JV)",
+   "reszesedesek": "45 + 30 + 25 (TotalEnergies-oldal, hivatalos)."
   }
  ],
  "cycles": [
@@ -1048,43 +1522,67 @@
    "tipus": "Irányított ciklus",
    "szereplok": "MOL <-> OTP",
    "adat": "8,57 / 5,44, hivatalos",
-   "megj": "A kör szorzata 0,47% (számított). Az OTP 5,44% a MOL-ban kisebb a B3 5,47-nél."
+   "megj": "A kör szorzata 0,47% (számított)."
   },
   {
-   "tipus": "Piramis (új)",
-   "szereplok": "Hanwha Corp (Kim család) 34 -> Hanwha Aerospace -> {Systems 47,22, Ocean 30,4, KAI 9,9}; Systems -> {KAI 4,98, Ocean 7,24}; Corp -> Systems 12,93",
-   "adat": "csak az Ocean-IR 30,4 hivatalos; a többi aggregátor (Systems adatok 2024-es!)",
-   "megj": "Hanwha Aerospace tényleges ~33,8% az Oceanban és ~12,25% a KAI-ban (számított). A KAI-t azonban az állam irányítja (Eximbank 26,41 + NPS 8,75). Nem ciklus, de több úton ér célba ugyanaz a tulajdonos."
+   "tipus": "Irányított ciklus (új)",
+   "szereplok": "Renault <-> Nissan",
+   "adat": "Renault -> Nissan 17,05 (Nissan IR, hiv.; + Natixis/Fiducie Newton ~18,66 szövegben), Nissan -> Renault 15 (aggr.)",
+   "megj": "A kör szorzata ~2,56% (0,15 x 0,1705, számított). A fiducie-vel Renault ~35,7%-ot irányít a Nissanban. A francia állam 15,01 a Renault-ban."
   },
   {
-   "tipus": "Feed-forward (új)",
-   "szereplok": "Nippon Life -> Master Trust (33,5) és Nippon Life -> KHI (3,42), Master Trust -> KHI (13,57)",
-   "adat": "hivatalos",
-   "megj": "A Nippon Life közvetlenül és a nominee-bankon át is a KHI-ban van; a Master Trust-sor nem a bank saját tulajdona, ezért a közvetett szorzás nem értelmezhető tulajdonrészként."
+   "tipus": "Közös (JV) tulajdon (új)",
+   "szereplok": "Stellantis 45 + Mercedes 30 + TotalEnergies 25 -> ACC",
+   "adat": "TotalEnergies-oldal, hivatalos",
+   "megj": "Nem ciklus. B3 >=4,8 pp, állam ~9,2 pp az ACC-ben (számított); a Mercedes mögött BAIC 9,98 (kínai állam), Li Shufu 9,69, Kuwait 5,33."
   },
   {
-   "tipus": "Közös (JV) tulajdon",
-   "szereplok": "BAE 37,5 + Airbus 37,5 + Leonardo 25 -> MBDA",
-   "adat": "EU Bizottság, 2007",
-   "megj": "Nem ciklus. MBDA-ban B3 >=7,2 pp, állam ~17,3 pp (számított)."
+   "tipus": "Lánc (új)",
+   "szereplok": "Qatar -> VW (17 szavazat) -> Rivian (15,9) és Northvolt (~20)",
+   "adat": "VW éves jelentés; Rivian 13G/sajtó",
+   "megj": "Qatar tényleges ~2,7 pp a Rivian-ban (számított, szavazati/tőke vegyes). A VW-t Porsche SE 53,3 szavazattal irányítja, mögötte a Piëch/Porsche család (aránya nem ellenőrzött, a gráfban 100 placeholder)."
+  },
+  {
+   "tipus": "Kereszttulajdon-feloldás (új)",
+   "szereplok": "Toyota Industries 9,15 (2026.03.31) -> 0,01 (tender offer 2026.05); Denso 3,45",
+   "adat": "Toyota IR",
+   "megj": "A Toyota-csoport klasszikus kereszttulajdona a felvásárlással feloldódott; a Toyota fő tulajdonosai ma nominee (Master Trust 12,8, Custody 6,10) és Nippon Life 4,86."
+  },
+  {
+   "tipus": "Piramis/kör hiányzó éllel (új)",
+   "szereplok": "Hyundai Motor <- Mobis (17,4) <- Kia (18,1); HMC -> Kia hiányzik",
+   "adat": "aggregátor, nem ellenőrzött",
+   "megj": "Kia tényleges ~3,15 pp a HMC-ben (számított). A Chung-család személyes 6,47 + a Mobis/Kia kör adja a kontrollt; a kör bezáró éle nincs a gráfban."
+  },
+  {
+   "tipus": "Piramis (korábbi)",
+   "szereplok": "Hanwha Corp 34 -> Aerospace -> Systems/Ocean/KAI",
+   "adat": "Aerospace tényleges ~33,8% az Oceanban, ~12,25% a KAI-ban (számított)",
+   "megj": "A KAI-t az állam irányítja (35,16)."
+  },
+  {
+   "tipus": "Feed-forward (korábbi)",
+   "szereplok": "Rheinmetall -> RhH ÉS Rheinmetall -> 4iG -> N7 -> RhH",
+   "adat": "nem hivatalos",
+   "megj": "Rheinmetall tényleges ~60,2%; állam ~12,25% a 49% helyett."
   },
   {
    "tipus": "Feed-forward",
-   "szereplok": "Rheinmetall -> Rheinmetall Hungary (51) ÉS Rheinmetall -> 4iG (25,12) -> N7 (75) -> Rheinmetall Hungary (49)",
-   "adat": "nem hivatalos; lezárás nem ellenőrzött",
-   "megj": "Rheinmetall tényleges ~60,2%; az állam ~12,25% a közleményben szereplő 49% helyett."
-  },
-  {
-   "tipus": "Feed-forward",
-   "szereplok": "TSKGV -> Aselsan (74,2) -> Roketsan (14,9) ÉS TSKGV -> Roketsan (55,5)",
+   "szereplok": "TSKGV -> Aselsan -> Roketsan ÉS TSKGV -> Roketsan",
    "adat": "részben hivatalos",
-   "megj": "TSKGV tényleges ~66,6% (számított)."
+   "megj": "TSKGV tényleges ~66,6%."
   },
   {
-   "tipus": "Feed-forward (korábban hiányzó él)",
-   "szereplok": "Francia állam -> Airbus (11) -> Dassault (10,65, nem hiv.) -> Thales (26,59) <- francia állam (26,6)",
-   "adat": "az Airbus->Dassault él nem hivatalos",
-   "megj": "Az Airbus közvetve ~2,8 pp a Thalesben (számított)."
+   "tipus": "Feed-forward",
+   "szereplok": "Francia állam -> Airbus -> Dassault -> Thales <- francia állam",
+   "adat": "Airbus->Dassault nem hiv.",
+   "megj": "Airbus ~2,8 pp a Thalesben."
+  },
+  {
+   "tipus": "Közös (JV)",
+   "szereplok": "BAE 37,5 + Airbus 37,5 + Leonardo 25 -> MBDA",
+   "adat": "EU Bizottság 2007",
+   "megj": "B3 >=7,2 pp, állam ~17,3 pp."
   },
   {
    "tipus": "Hiányzó él (csak szövegben)",
@@ -1093,54 +1591,63 @@
    "megj": "A szuper-csomópont elnyeli a Hármas belső kereszttulajdonát."
   },
   {
-   "tipus": "Közös tulajdonos mindkét oldalon",
-   "szereplok": "Katar -> Glencore (8,92) ÉS Katar -> B3 (nincs %) -> Glencore (12,17)",
-   "adat": "részben placeholder",
-   "megj": ""
-  },
-  {
    "tipus": "Lánc",
    "szereplok": "Johnson család -> FMR (49% szavazat) = Fidelity",
    "adat": "SEC 13G/A",
-   "megj": "Egy család áll a Fidelity mögött."
+   "megj": ""
   }
  ],
  "gaps": {
-  "hivatalos_el": "77/173",
-  "hivatalos_arany_pct": 44.5,
-  "elozo_hivatalos": "51/110",
-  "uj_reteg_hivatalos": "26/63",
-  "b3_valodi_el": "38, ebből 12 hivatalos",
-  "nem_reszesedes_el": 11,
+  "hivatalos_el": "114/234",
+  "hivatalos_arany_pct": 48.7,
+  "elozo_hivatalos": "77/173 (44,5%)",
+  "uj_reteg_hivatalos": "37/61",
+  "b3_valodi_el": "50, ebből 19 hivatalos",
+  "nem_reszesedes_el": 15,
   "utkozo_el": 1,
-  "aggregator_el": 59,
+  "aggregator_el": 76,
   "regi_adat_el": 5,
-  "nem_megerositett_el": 4,
-  "b3_nelkuli_ceg": "31/66",
+  "b3_nelkuli_ceg": "43/90",
   "atfedo_csomopontok": [
    "usdef~cf_noc/gd/rtx",
-   "oil~cf_xom"
+   "oil~cf_xom",
+   "ev_geely~ev_lishufu (Geely átfedés)"
+  ],
+  "uj_duplikatumok": [
+   "ev_stellantis=au_stellantis",
+   "ev_mercedes=au_mb",
+   "ev_vw=au_vw",
+   "ev_total=oil_total",
+   "ev_nps=w_kr_nps",
+   "ev_kia(KIA alap)=kw",
+   "ev_lishufu=au_lishufu"
   ],
   "javitva": [
-   "4 duplikált csomópont összevonva",
+   "jp_mtbj/jp_cbj csoport s-re (nominee)",
+   "4 duplikált csomópont (korábbi kör)",
    "BAE 14,23",
    "Thales szabad forgalom ~44%",
    "Airbus->Dassault él"
   ],
-  "csoport_jelolesi_hiba": [
-   "jp_mtbj és jp_cbj g=a (állami), pedig nominee trust bank"
+  "vegyes_alap": [
+   "Stellantis/VW élek szavazat, B3 tőke",
+   "Ford B3 törzsosztály, család B-osztály ~40% szavazat",
+   "Lucid PIF as-converted"
   ],
   "ellentmondasok": [
+   "Stellantis Exor 24,86 (AFM) vs 23,84 szavazat vs ~15,97 tőke",
+   "Stellantis Bpifrance 10,24 vs 10,22 vs ~6,69",
+   "Rivian VW 11,7 vs 15,9; Amazon 12,9 vs 10,9 vs 12,28; Vanguard 5,4 vs 6,2",
+   "Tesla Musk 20,3 vs 19,8; B3 11,1 vs 10,3",
+   "Geely Holding 36,24 vs 37; Li Shufu 41,23 vs 42",
+   "CATL Zeng 22,45 vs 22,04",
+   "Renault 15 vs Nissan IR 17,05 + fiducie 18,66",
    "NEC BR 2,09 vs 8,47",
    "MHI SS custody él 3,3 vs csomópont 2,6+1,9",
-   "KHI trust bank: csomópont 14,40/7,21 vs él 13,57/8,00",
-   "IHI trust bank 2026.09.30 nem megerősített",
-   "Hanwha Ocean: Systems 11,6 (IR) vs 7,24; NPS 6,4 vs 6,66",
-   "KAI: Hanwha 15,89 szöveg vs 14,88 él",
-   "LIG: NPS 10,31 vs 8,72; GIC 4,57 vs 6,37",
-   "Rotem NPS 7,07 vs 6,06",
-   "Poongsan Holdings 39,09 vs 38,01",
-   "HAL LIC 3,88 vs 2,24 (2024 hiv.)",
+   "KHI trust bank csomópont 14,40/7,21 vs él 13,57/8,00",
+   "Hanwha Ocean Systems 11,6 vs 7,24",
+   "KAI Hanwha 15,89 vs 14,88",
+   "LIG NPS 10,31 vs 8,72; GIC 4,57 vs 6,37",
    "Northrop 26,6 vs 23,83",
    "Exxon 22,4/23 vs 19,51",
    "GD ~20 vs >=13,2",
@@ -1150,41 +1657,43 @@
    "MOL Maecenas 10,0 vs 12,83"
   ],
   "legnagyobb_bizonytalansag": [
-   "japán trust bankok (nominee 19-23%/cég)",
-   "India: B3 nincs él, FPI csak szövegben",
-   "Hanwha-lánc dátumai (Systems 2024)",
-   "NEC 2,09 vs 8,47",
-   "Leonardo/Thales/Dassault/Kongsberg/MBDA B3 nincs",
-   "magyar állam vs alapítványok",
-   "N7/RhH/4iG lezárás",
-   "kínai/orosz/szaúdi B3 csak index"
+   "vegyes alap (szavazat vs tőke) az autóiparban",
+   "VW családi lánc (Piëch/Porsche 100 placeholder)",
+   "Stellantis tőke-blokk",
+   "Rivian/Tesla/Geely számok",
+   "Capital/Fidelity autóban nincs él",
+   "japán nominee (trust bank 19-23%/cég, autóban text)",
+   "India: B3 nincs él",
+   "Hyundai Mobis/Kia kör",
+   "Leonardo/Thales/Dassault/Kongsberg B3 nincs",
+   "N7/RhH/4iG lezárás"
   ]
  },
  "insights": [
   {
    "n": 1,
-   "cim": "Japánban a Nagy Hármas kitettsége alulbecsült, mert a tulajdon trust bank (nominee) sorokba van bújtatva.",
-   "indoklas": "Mind a 7 japán fegyvergyártóban Master Trust + Custody Bank együtt 19,3-23,2% (átlag 21,3), míg a látható B3 átlag 5,9% (BR-bejelentések, és három cégnél SS custody, ami maga is nominee). A trust bank / látható B3 arány cégenként 2,7-10,3-szoros, átlagban 3,6. A trust bankok japán biztosítók/bankok (MUTB, Nippon Life, SMTG, Mizuho), állam nincs; a GPIF-nek nincs egyedi tétele. A tényleges B3 itt a látható 5,9 és a (túlbecsült) ~27,2 között van; a gráfból nem dönthető el. A térkép \"állami\" színnel rajzolja a trust bankokat, ami félrevezet."
+   "cim": "Az autóipar tulajdonosi szerkezete család-vezérelt, nem B3- és nem olaj/fegyver-típusú: a B3 átlag 7,5 (olaj 12,6, fegyver 7,1), a családi blokk átlaga 17,9 (máshol ~0).",
+   "indoklas": "Hagyományos OEM B3 átlag 8,7 (Ford nélkül 5,4; a Ford 28,45 törzsosztályi, szavazatban ~17,1), EV-natív/kínai 5,5, akkumulátor 0,28 (1 adat). A kontrollt blokkok adják: VW 53,3 Porsche SE + 20 Alsó-Szászország + 17 Qatar; BMW Quandt 45,7; Stellantis Exor+Peugeot 35,7 (szavazat) + Bpifrance 10,2; Ford 40 szavazat; SAIC 73,7 állami; Lucid 56,85 PIF. A B3 tehát a USA-ban (Ford, GM, Tesla) relatív többségű, Európában és Ázsiában kisebbségi."
   },
   {
    "n": 2,
-   "cim": "Koreában az NPS minden gyártóban ott van, és az állam irányít, a Hanwha-piramis pedig nem a KAI-t.",
-   "indoklas": "NPS 6,7-10,3% mind a 7 koreai gyártóban. A KAI-ban Eximbank 26,41 + NPS 8,75 = 35,16 állami (B3 csak BR >=5,02; együtt >=40,2), a Hanwha tényleges része ~12,25. A Hanwha Corp (34%) -> Aerospace -> Systems/Ocean/KAI piramisban az Aerospace tényleges 33,8% az Oceanban (állam: KDB 15,3 + NPS 6,66). Koreai B3-átlag 4,6%, a német szinten."
+   "cim": "A szavazati és a tőkearány eltérése a gráfban nem összeadható adat: a Stellantis-blokk 45,95 szavazat ~30,6 tőke (1,5-szeres), a VW szavazat-only, a Ford-család 40 szavazat.",
+   "indoklas": "Ha a B3-élt (tőke) szavazatra váltjuk, kisebb: Ford 28,45 -> ~17,1. A \"B3 + család + állam\" összegek ezért csak ábrázolásra jók. A Stellantis B3 5,38 tőkearánya a szavazatban kevesebb lehet."
   },
   {
    "n": 3,
-   "cim": "Indiában a gráf szerint az állam 51-81%-ot tart, a B3 ismeretlen; országátlagok és korreláció torzulnak.",
-   "indoklas": "HAL 75,5, BEL 52,9, BDL 76,6, Mazagon 84,5 (állam + LIC); a LIC mind a 4-ben ott van (1,7-3,9). A B3-nak nincs éle, csak szövegben az FPI sor (1,7-17%). Országátlagok: USA 19,6, UK 14,3, Svájc 12,2, Franciaország 7,3, Svédország 7,0, Japán 5,9 (látható), Korea 4,6, Magyarország 5,0, Németország 4,9. A B3-állam korreláció r = -0,32 (n=35; előtte -0,38, n=23), Japán nélkül -0,39: a fordított arány megmarad, de a nominee-piacok gyengítik."
+   "cim": "Kereszttulajdon: a Renault<->Nissan a második irányított ciklus; az ACC (Stellantis 45, Mercedes 30, TotalEnergies 25) és a VW-lánc a Hármas és az állam közös átlátási pontja; a Toyota-kör feloldódott.",
+   "indoklas": "ACC: B3 >=4,8 és állam ~9,2 pp (BAIC, Kuwait, Bpifrance a Mercedes/Stellantis mögött). VW -> Rivian/Northvolt: Qatar ~2,7-3,4 pp (szavazati/tőke vegyes). Toyota Industries 9,15 -> 0,01. A Hyundai-kör (Mobis/Kia) bezáró éle hiányzik."
   },
   {
    "n": 4,
-   "cim": "A Nyugaton a B3 relatív többségű és a versenytársak közös tulajdonosa; az európai láncokon át az állam a nagyobb.",
-   "indoklas": "Northrop, GD, RTX, BAE: B3 13-27% + Capital + Fidelity (BAE 30,2, Northrop 30,3). MBDA: B3 >=7,2, állam ~17,3 pp; Hensoldt: KfW 25,1 + Leonardo 22,8. Magyarországon a 30% feletti blokk az államé/alapítványoké (MOL<->OTP az egyetlen ciklus, N7-lánc ~12% állami a 49% helyett)."
+   "cim": "Autóipar és fegyveripar közös tulajdonosa csak a B3, a francia állam, az NPS (akkumulátor) és a japán trust bankok; a PIF, Qatar, Kuvait és Norges autóban/olajban van, fegyveriparban a gráf szerint nincs.",
+   "indoklas": "B3: 25 fegyver + 12 autó/EV él (3 custody). Francia állam: Thales, Safran, Airbus + Renault 15,01 + Stellantis (Bpifrance) 10,22. NPS: 7 fegyver + LGES + SDI. Capital és Fidelity autóban adathiány."
   },
   {
    "n": 5,
-   "cim": "A bizonytalanság éppen a legfrissebb rétegben és a strukturális pontokon a legnagyobb, a hivatalos arány csökkent.",
-   "indoklas": "Hivatalos él 44,5% (előtte 46%), az új réteg 41%. B3-élek 32% hivatalos (javult, az EDINET miatt), de 3 az új hivatalos közül nominee. B3-nélküli cég 31/66: India mind, Hanwha Ocean, Leonardo, Thales, Dassault, Kongsberg, kínai/orosz/szaúdi. A \"nincs él\" ismeretlent jelent, nem nullát; a szuper-csomópont elnyeli a Hármas belső kereszttulajdonát."
+   "cim": "A hivatalos arány nőtt (44,5% -> 48,7%), de az új réteg erőssége (61% hiv.) mögött vegyes alap, 7 duplikált csomópontpár és a japán/koreai nominee-probléma van; a B3-élek hivatalos aránya 38%.",
+   "indoklas": "B3-él nélküli cég 43/90 (új: VW, Mercedes, BMW, Renault, NIO, Lucid, Geely Auto, LGES, SDI). Az országátlagok: USA 17,1 (autóval), UK 14,3, Svájc 12,2, Franciaország 7,3, Svédország 7,0, Hollandia/EU 5,2, Japán 5,1, Magyarország 5,0, Németország 4,9, Korea 4,5, Kína 1,9. A korreláció -0,30 (n=47)."
   }
  ]
 }
