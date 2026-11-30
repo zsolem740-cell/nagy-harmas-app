@@ -247,11 +247,11 @@ function viewHalozat(){
  <div class="svgwrap">${netSVG()}</div>
  <p class="note">Csomópont = együttes részesedés (%). Vonalvastagság = a tulajdonos részesedése. Piros: egymás tulajdonosai. Zöld nyíl: tőkekapcsolat. ${REG.id==='us'?'Alphabet = A+C átlag.':'Ha egy tulajdonos nincs a top-25-ben, 0-ként látszik.'}</p>`}
 
-const SMALL={"Palantir (PLTR)": [[8.17, 7.9, 4.35], [8.19, 7.88, 4.33]], "Super Micro (SMCI)": [[10.54, 7.26, 3.75], [10.49, 7.89, 3.77]], "Oracle (ORCL)": [[5.87, 5.05, 2.73], [5.66, 4.96, 2.62]]};
+const SMALL={"Palantir (PLTR)": [[8.17, 7.9, 4.35], [8.19, 7.88, 4.33]], "Super Micro (SMCI)": [[10.54, 7.26, 3.75], [10.49, 7.89, 3.77]], "Oracle (ORCL)": [[5.87, 5.05, 2.73], [5.66, 4.96, 2.62]], "Intel (INTC)": [[7.43, 8.46, 4.3], [7.7, 8.67, 4.21]], "CoreWeave (CRWV)": [[5.96, 4.38, 1.28], [6.37, 5.36, 1.4]], "Netflix (NFLX)": [[8.41, 8.38, 4.33], [8.46, 8.51, 4.37]], "Salesforce (CRM)": [[8.32, 8.88, 5.48], [8.37, 8.68, 5.34]]};
 function smallCard(){if(REG.id!=='us')return '';
  const sg=x=>(x>=0?'+':'−')+f2(Math.abs(x));
  const rows=Object.entries(SMALL).map(([n,[a,b]])=>{const t2=a[0]+a[1]+a[2],t3=b[0]+b[1]+b[2];return `<tr><td>${n}</td><td>${f2(b[0])}</td><td>${f2(b[1])}</td><td>${f2(b[2])}</td><td><b>${f2(t3)}%</b></td><td>${sg(t3-t2)} pp</td></tr>`}).join('');
- return `<div class="card" style="padding:8px 4px;margin-top:10px"><h3 style="margin:4px 8px">Kisebb cégek (próba)</h3><div style="overflow-x:auto"><table style="min-width:440px"><tr><th>Cég</th><th>Vanguard</th><th>BlackRock</th><th>State St.</th><th>Együtt, 2026 Q3</th><th>Q2→Q3</th></tr>${rows}</table></div><p class="note" style="margin:6px 8px">A részesedés a kibocsátott részvények %-ában, 13F szerint (Fiscal.ai). A Vanguard a Capital Management és a Portfolio Management összege, a Fiduciary Trust (kb. 0,5%) nélkül. Ezek a cégek nincsenek benne a fenti rangsorban és a mediánban. Próba: 3 cég, 2 negyedév.</p></div>`}
+ return `<div class="card" style="padding:8px 4px;margin-top:10px"><h3 style="margin:4px 8px">Kisebb cégek (próba)</h3><div style="overflow-x:auto"><table style="min-width:440px"><tr><th>Cég</th><th>Vanguard</th><th>BlackRock</th><th>State St.</th><th>Együtt, 2026 Q3</th><th>Q2→Q3</th></tr>${rows}</table></div><p class="note" style="margin:6px 8px">A részesedés a kibocsátott részvények %-ában, 13F szerint (Fiscal.ai). A Vanguard a Capital Management és a Portfolio Management összege, a Fiduciary Trust (kb. 0,5%) nélkül. Ezek a cégek nincsenek benne a fenti rangsorban és a mediánban. Próba: 7 cég, 2 negyedév.</p></div>`}
 function viewResz(){return viewReszBase()+smallCard()}
 function viewReszBase(){
  const vis=OW.filter(o=>st.ow[o.k]);const tot=r=>vis.reduce((s,o)=>s+r[o.k],0);
