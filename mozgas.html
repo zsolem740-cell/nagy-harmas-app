@@ -40,7 +40,7 @@ const DATA={
  }
 };
 const Q=DATA.quarters,C=DATA.nodes,MG=DATA.managers,COL=['#e9c46a','#5aa9e6','#76c893','#f28482','#b794f4','#4cc9f0','#ffb703','#adb5bd'];
-const st={q:Q.length-1,metric:'pct',mgr:'all',sel:new Set(C.map(c=>c.k)),play:null};
+const st={sum:false,q:Q.length-1,metric:'pct',mgr:'all',sel:new Set(C.map(c=>c.k)),play:null};
 const LASTV=4,AL=i=>i<=LASTV?'all':'bs';
 const sh=(m,c,i)=>{const ms=m==='all'?Object.keys(MG):m==='bs'?['B','S']:[m];let s=0;for(const mm of ms)for(const t of c.t){const v=DATA.shares[mm][t][i];if(v==null)return null;s+=v}return s};
 const f1=(x,d=1)=>x.toLocaleString('hu-HU',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -161,11 +161,35 @@ function agreeHTML(){
  <p class="note">Zöld: mindenki vett, piros: mindenki eladott, sárga: eltérő irány. 2026-ban csak két szereplő van (BlackRock, State Street), ezért az egyetértés ott könnyebben jön ki, mint a 2025-ös háromszereplős esetekben. A szám a legnagyobb és legkisebb változás különbsége (százalékpont).</p>
  <div style="overflow-x:auto"><table style="min-width:400px">${head}${body}</table></div>${res}</div>`;
 }
+function sumHTML(){
+ const i=st.q,b=AL(i),L=[];const nm=m=>m==='bs'?'BlackRock+State Street':MG[m]||m;
+ const sg=v=>(v>=0?'+':'−')+f1(Math.abs(v),1)+'%';
+ if(i===0){return `<div class="card"><h3>Összefoglaló</h3><p class="note">A 2024 Q4 a sorozat kezdőpontja, ehhez nincs előző negyedév. Válassz egy későbbi negyedévet a csúszkával.</p></div>`}
+ const rows=C.map(c=>({c:c.k,h:chg(b,c,i),p:pchg(c,i),o:pct(b,c,i),o0:pct(b,c,i-1)})).filter(x=>x.h!=null);
+ const buy=rows.filter(x=>x.h>0).length,sell=rows.length-buy;
+ L.push(`<b>${Q[i]}, ${b==='all'?'mind a három alap':'BlackRock és State Street (a Vanguard erre nem jelentett)'}:</b> ${rows.length} cégből ${buy}-ben nőtt, ${sell}-ben csökkent az együttes állomány.`);
+ const sorted=[...rows].sort((x,y)=>y.h-x.h);
+ L.push(`Legnagyobb vétel: <b>${sorted[0].c}</b> (${sg(sorted[0].h)}), legnagyobb csökkenés vagy leggyengébb növekedés: <b>${sorted[sorted.length-1].c}</b> (${sg(sorted[sorted.length-1].h)}).`);
+ const A=agree();const cellsQ=A.cells.filter(x=>x.i===i),agr=cellsQ.filter(x=>x.type!=='mix').length;
+ L.push(`Egyetértés: ${agr}/${cellsQ.length} cégnél mozgott ugyanabba az irányba mindenki${i>LASTV?' (2026-ban csak két szereplő, ezért könnyebben jön össze)':''}.`);
+ const ms=MKi(i).map(m=>`${MG[m]} ${sg(mmed(m,i))}`).join(', ');L.push(`Szereplőnként a 8 cég mediánja (az „alap-szintű" mozgás): ${ms}.`);
+ const hi=[...rows].sort((x,y)=>y.o-x.o)[0],lo=[...rows].sort((x,y)=>x.o-y.o)[0];
+ L.push(`Tulajdonosi arány: a legnagyobb <b>${hi.c}</b> ${f1(hi.o,1)}%, a legkisebb <b>${lo.c}</b> ${f1(lo.o,1)}%${i>LASTV?' (csak B+S, ezért alsó becslés)':''}.`);
+ const pb=[...rows].sort((x,y)=>y.p-x.p);const same=rows.filter(x=>Math.sign(x.h)===Math.sign(x.p)).length;
+ L.push(`Árfolyam: a legerősebb <b>${pb[0].c}</b> (${sg(pb[0].p)}), a leggyengébb <b>${pb[pb.length-1].c}</b> (${sg(pb[pb.length-1].p)}). ${same}/${rows.length} cégnél ment azonos irányba az állomány és az ár (kicsi minta, nem ok-okozat).`);
+ const tp=turns().filter(t=>t.q===Q[i]);if(tp.length)L.push('Fordulópont: '+tp.map(t=>`${t.c} (${t.m}, ${t.dir==='up'?'eladásból vételbe':'vételből eladásba'})`).join('; ')+'.');
+ const per=C.map(c=>({c:c.k,v:chg('bs',c,Q.length-1)==null?null:(sh('bs',c,Q.length-1)/sh('bs',c,0)-1)*100})).sort((x,y)=>y.v-x.v);
+ const per2=`<b>Az egész időszak (${Q[0]} → ${Q[Q.length-1]}, BlackRock+State Street):</b> legnagyobb növekedés <b>${per[0].c}</b> ${sg(per[0].v)}, legkisebb <b>${per[per.length-1].c}</b> ${sg(per[per.length-1].v)} a részvényszámban.`;
+ const lab=LAB.map(Lb=>{let sum=Lb.dirv||0,k=Lb.dirv!=null;Lb.ch.forEach(([co,p0,note,from,kind])=>{const p=(p0!=null&&from!=null&&i<from)?null:p0;let bb;if(kind==='S')bb=SNAP[co][0];else{const nd=C.find(c=>c.k===CM[co]);bb=pct(b,nd,i)}if(p!=null&&bb!=null&&!(note||'').startsWith('felső')){sum+=p/100*bb;k=true}});return {n:Lb.n,v:k?sum:null}}).filter(x=>x.v!=null).sort((x,y)=>y.v-x.v).slice(0,3);
+ const labT=lab.length?`<b>AI-lánc (alsó becslés):</b> ${lab.map(x=>`${x.n} ≥ ${f1(x.v,1)}%`).join(', ')}.`:'';
+ return `<div class="card"><h3>Összefoglaló: ${Q[i]}</h3>${L.map(x=>`<p style="margin:6px 0">${x}</p>`).join('')}<p style="margin:8px 0">${per2}</p>${labT?`<p style="margin:6px 0">${labT}</p>`:''}<p class="note">Szabályalapú, automatikus szöveg az app adataiból. Egybeesést mutat, ok-okozatot nem bizonyít. A 13F csak az USA-ban jegyzett részvényeket fedi, és a Vanguard 2026-ra nem jelent.</p></div>`;
+}
 function render(){
  const chips=C.map((c,j)=>`<button class="chip ${st.sel.has(c.k)?'on':''}" data-c="${c.k}" style="${st.sel.has(c.k)?'':'border-color:'+COL[j]}">${c.k}</button>`).join('');
  const mchips=[['all','Együtt'],...Object.entries(MG),['bs','B+S']].map(([k,n])=>`<button class="chip ${st.mgr===k?'on':''}" data-m="${k}">${n}</button>`).join('');
  const T=turns().map(t=>`<tr><td><b>${t.c}</b></td><td style="text-align:left">${t.m}</td><td>${t.q}</td><td>${arrow(t.a)} → ${arrow(t.b)}</td><td style="text-align:left">${t.dir==='up'?'eladásból vételbe':'vételből eladásba'}</td></tr>`).join('');
  document.getElementById('app').innerHTML=`
+ <div class="card"><div class="row"><button class="chip ${st.sum?'on':''}" id="sm">📋 Összefoglaló</button></div></div>${st.sum?sumHTML():''}
  <div class="card"><div class="row">${[['pct','Tulajdonosi arány %'],['idx','Részvényszám, 2024 Q4 = 100'],['px','Árfolyam, 2024 Q4 = 100'],['chg','Negyedéves változás %']].map(([k,n])=>`<button class="chip ${st.metric===k?'on':''}" data-t="${k}">${n}</button>`).join('')}</div>
  <div class="row">${mchips}</div>${chart()}${(st.mgr==='all'||st.mgr==='V')?'<p class="note">A Vanguard 2026-ra nem jelentett (13F-NT), ezért ennél a nézetnél a vonalak 2025 Q4-nél végződnek. A B+S, BlackRock és State Street gomb mutatja a 2026-ot.</p>':''}<div class="row">${chips}</div>
  <input id="sl" type="range" min="0" max="${Q.length-1}" step="1" value="${st.q}" aria-label="Negyedév"><div class="sl">${Q.map(q=>`<span>${q}</span>`).join('')}</div>
@@ -183,6 +207,7 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('[data-c]');if(c){const k=c.dataset.c;st.sel.has(k)?st.sel.delete(k):st.sel.add(k);render();return}
  const m=e.target.closest('[data-m]');if(m){st.mgr=m.dataset.m;render();return}
  const t=e.target.closest('[data-t]');if(t){st.metric=t.dataset.t;render();return}
+ if(e.target.closest('#sm')){st.sum=!st.sum;render();return}
  if(e.target.closest('#pl')){if(st.play){clearInterval(st.play);st.play=null}else{st.q=0;st.play=setInterval(()=>{if(st.q>=Q.length-1){clearInterval(st.play);st.play=null}else st.q++;render()},900)}render()}
 });
 render();
