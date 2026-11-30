@@ -289,7 +289,7 @@ function detail(){if(st.tab==='aimodellek')return aiDetail();if(st.tab==='zurich
  const r=getRow(st.sel),base=st.sel.startsWith('Alphabet')?'Alphabet':st.sel;
  const rk=r.merged?'':`${[...D].sort((a,b)=>b.t-a.t).findIndex(x=>x.n===r.n)+1}. / ${D.length}`;
  const out=L.filter(l=>l[0]===base).map(l=>l[1]),inn=L.filter(l=>l[1]===base).map(l=>l[0]);
- const d=r.t-MED;
+ const d=r.t-MED;const TK={Apple:'AAPL',Microsoft:'MSFT',NVIDIA:'NVDA',Amazon:'AMZN',Alphabet:'GOOGL',Meta:'META',Broadcom:'AVGO',Tesla:'TSLA'};const tk=TK[base];
  el.style.display='block';
  el.innerHTML=`<button class="x" id="cl">×</button><h2>${r.n}${r.merged?' (A+C átlag)':''}</h2>
  <div class="own">${OW.map(o=>`<div style="background:${o.c}">${r.nul&&r.nul.includes(o.k)?'n.a.':fmt(r[o.k])+'%'}<small>${o.n}</small></div>`).join('')}</div>
@@ -297,8 +297,8 @@ function detail(){if(st.tab==='aimodellek')return aiDetail();if(st.tab==='zurich
  ${r.nul&&r.nul.length?'':`<p class="note">A Nagy Hármas-részesedésből Vanguard ${Math.round(r.v/r.t*100)}%, BlackRock ${Math.round(r.b/r.t*100)}%, State Street ${Math.round(r.s/r.t*100)}%.</p>`}
  ${r.top?`<p class="note">${r.c} · legnagyobb tulajdonosok: ${r.top}</p>${r.src?`<p class="note"><a href="https://simplywall.st/stocks/${r.src}">Forrás: Simply Wall St</a></p>`:''}`:''}${out.length?`<p>Finanszírozza: ${out.map(x=>`<span class="tag g">→ ${x}</span>`).join('')}</p>`:''}
  ${inn.length?`<p>Finanszírozói: ${inn.map(x=>`<span class="tag g">← ${x}</span>`).join('')}</p>`:''}
- ${L.length&&!out.length&&!inn.length?'<p class="note">Nincs ismert AI-tőkekapcsolata ebben az adatkészletben.</p>':''}`;
- document.getElementById('cl').onclick=()=>{st.sel=null;render()}}
+ ${L.length&&!out.length&&!inn.length?'<p class="note">Nincs ismert AI-tőkekapcsolata ebben az adatkészletben.</p>':''}${tk&&window.parent!==window?`<p><button class="chip on" id="gotl">📈 Idősor a Tőzsde fülön (${tk})</button></p>`:''}`;
+ document.getElementById('cl').onclick=()=>{st.sel=null;render()};const gb=document.getElementById('gotl');if(gb)gb.onclick=()=>window.parent.postMessage({nhOpen:tk},location.origin)}
 
 const hco=n=>(ASH.find(h=>h[0]===n)||[])[2]||'#fff';
 function viewAsNet(){

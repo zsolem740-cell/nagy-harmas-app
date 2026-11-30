@@ -210,5 +210,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#sm')){st.sum=!st.sum;render();return}
  if(e.target.closest('#pl')){if(st.play){clearInterval(st.play);st.play=null}else{st.q=0;st.play=setInterval(()=>{if(st.q>=Q.length-1){clearInterval(st.play);st.play=null}else st.q++;render()},900)}render()}
 });
+window.addEventListener('message',e=>{if((e.origin&&e.origin!==location.origin)||!e.data||!e.data.nhFocus)return;const k=e.data.nhFocus;if(!C.some(c=>c.k===k))return;st.sel=new Set([k]);st.metric='pct';st.mgr='bs';st.q=Q.length-1;st.sum=false;if(st.play){clearInterval(st.play);st.play=null}render();window.scrollTo(0,0)});
 render();
 </script></body></html>
