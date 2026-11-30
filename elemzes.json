@@ -1,0 +1,808 @@
+{
+ "meta": {
+  "csomopont": 91,
+  "el": 109,
+  "hivatalos_el": 51,
+  "megjegyzes": "B3 = us szuper-csomópont (BR+V+SS összege); minimum = hiányzó komponens; szamitott = a gráfból levezetett, nem forrásadat"
+ },
+ "top_exposure": [
+  {
+   "rank": 1,
+   "id": "usdef",
+   "nev": "Northrop Grumman (az \"USA fegyvergyártók\" csomóponton)",
+   "b3_pct": 26.6,
+   "komponensek": "SS 9,8 + V 9,3 + BR 7,5",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": true,
+   "megjegyzes": "Proxy 2026. A csomópont 4 cég (Lockheed, RTX, Northrop, GD), de az érték csak a Northropé. Átfedés: cf_noc."
+  },
+  {
+   "rank": 2,
+   "id": "cf_noc",
+   "nev": "Northrop Grumman (13F)",
+   "b3_pct": 23.83,
+   "komponensek": "SS 9,34 + BR 8,14 + V 6,35",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor, 2026.09.30. 2,8 pp-pal alacsonyabb a proxy-értéknél (ugyanaz a cég, két él)."
+  },
+  {
+   "rank": 3,
+   "id": "oil",
+   "nev": "Exxon · Chevron (átlag)",
+   "b3_pct": 23.0,
+   "komponensek": "Exxon 22,4 (V 10,2 + BR 7,3 + SS 4,9); Chevron 23,6 (V 9,1 + BR 6,9 + SS 7,6)",
+   "tipus": "összeg, két cég átlaga",
+   "hivatalos": false,
+   "megjegyzes": "Átfedés: cf_xom. A 23,0 = a két cég átlaga (saját számítás)."
+  },
+  {
+   "rank": 4,
+   "id": "cf_rtx",
+   "nev": "RTX",
+   "b3_pct": 21.66,
+   "komponensek": "BR 8,07 + SS 7,05 + V 6,54",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor, 2026.09.30."
+  },
+  {
+   "rank": 5,
+   "id": "cf_xom",
+   "nev": "Exxon Mobil (13F)",
+   "b3_pct": 19.51,
+   "komponensek": "BR 7,94 + V 6,47 + SS 5,10",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor; 3 pp-pal alacsonyabb a \"Exxon · Chevron\" csomópont Exxon-adatánál (22,4)."
+  },
+  {
+   "rank": 6,
+   "id": "bae",
+   "nev": "BAE Systems",
+   "b3_pct": 15.0,
+   "komponensek": "BR 9,19 + V 3,34 + SS 1,7 = 14,23",
+   "tipus": "összeg (B+V+SS), kerekített",
+   "hivatalos": false,
+   "megjegyzes": "A térkép 15-öt mutat, a komponensek összege 14,23: 0,77 pp eltérés."
+  },
+  {
+   "rank": 7,
+   "id": "oil_bp",
+   "nev": "BP",
+   "b3_pct": 14.46,
+   "komponensek": "BR 9,11 + V 5,35",
+   "tipus": "összeg (B+V), SS nincs",
+   "hivatalos": true,
+   "megjegyzes": "20-F 2025. A DTR5 szerint BR csak 7,37% (eltérő forrás)."
+  },
+  {
+   "rank": 8,
+   "id": "oil_shell",
+   "nev": "Shell",
+   "b3_pct": 14.25,
+   "komponensek": "BR 8,47 + V 3,98 + SS 1,80",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor; hivatalos DTR5 bejelentés nem volt."
+  },
+  {
+   "rank": 9,
+   "id": "cf_gd",
+   "nev": "General Dynamics",
+   "b3_pct": 13.2,
+   "komponensek": "BR 7,0 + V 6,2",
+   "tipus": "összeg (B+V), SS hiányzik: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "A \"USA fegyvergyártók\" él forrásszövege GD-re ~20%-ot említ: ha igaz, SS ~6,8 pp (számított, nem adat)."
+  },
+  {
+   "rank": 10,
+   "id": "oil_glencore",
+   "nev": "Glencore",
+   "b3_pct": 12.17,
+   "komponensek": "BR 7,29 + V 4,88",
+   "tipus": "összeg (B+V), SS nincs",
+   "hivatalos": true,
+   "megjegyzes": "Éves jelentés 2025."
+  },
+  {
+   "rank": 11,
+   "id": "oil_total",
+   "nev": "TotalEnergies",
+   "b3_pct": 9.5,
+   "komponensek": "BR 6,5 + V ~3,0 (két külön él!)",
+   "tipus": "összeg (két él), SS nincs",
+   "hivatalos": false,
+   "megjegyzes": "Mindkét komponens megerősítetlen; a térkép két élként rajzolja, összeadva 9,5."
+  },
+  {
+   "rank": 12,
+   "id": "rhm",
+   "nev": "Rheinmetall",
+   "b3_pct": 7.33,
+   "komponensek": "csak BR",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": true,
+   "megjegyzes": "WpHG 2026-03-04; V és SS nincs."
+  },
+  {
+   "rank": 13,
+   "id": "w_saab",
+   "nev": "Saab",
+   "b3_pct": 7.0,
+   "komponensek": "BR 4,2 + V 2,8",
+   "tipus": "összeg (B+V)",
+   "hivatalos": true,
+   "megjegyzes": "Governance report 2025."
+  },
+  {
+   "rank": 14,
+   "id": "hu_otp",
+   "nev": "OTP Bank",
+   "b3_pct": 6.66,
+   "komponensek": "V 3,77 + BR 2,89",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor; az OTP IR nem említi."
+  },
+  {
+   "rank": 15,
+   "id": "hu_richter",
+   "nev": "Richter",
+   "b3_pct": 5.62,
+   "komponensek": "V 3,37 + BR 2,25",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor, dátum nélkül."
+  },
+  {
+   "rank": 16,
+   "id": "hu_mol",
+   "nev": "MOL",
+   "b3_pct": 5.47,
+   "komponensek": "V 3,04 + BR 1,98 + SS 0,45",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor 2026-11-30."
+  },
+  {
+   "rank": 17,
+   "id": "w_safran",
+   "nev": "Safran",
+   "b3_pct": 5.18,
+   "komponensek": "csak BR",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "MarketScreener."
+  },
+  {
+   "rank": 18,
+   "id": "w_hanwha",
+   "nev": "Hanwha Aerospace",
+   "b3_pct": 5.12,
+   "komponensek": "V 2,6 + BR 2,32 + SS 0,2",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor, dátum nélkül."
+  },
+  {
+   "rank": 19,
+   "id": "w_airbus",
+   "nev": "Airbus",
+   "b3_pct": 5.06,
+   "komponensek": "csak BR",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": true,
+   "megjegyzes": "Board report 2025; V/SS hivatalos adat nincs."
+  },
+  {
+   "rank": 20,
+   "id": "cam",
+   "nev": "Cameco",
+   "b3_pct": 5.0,
+   "komponensek": "V 3,9 + BR 1,2-1,9",
+   "tipus": "összeg (B+V), SS nincs",
+   "hivatalos": false,
+   "megjegyzes": "Tartomány: 5,1-5,8."
+  },
+  {
+   "rank": 21,
+   "id": "w_renk",
+   "nev": "Renk",
+   "b3_pct": 4.05,
+   "komponensek": "csak BR",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": true,
+   "megjegyzes": "Szavazati jog közlés."
+  },
+  {
+   "rank": 22,
+   "id": "w_hensoldt",
+   "nev": "Hensoldt",
+   "b3_pct": 3.39,
+   "komponensek": "V 1,9 + BR 1,49",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor."
+  },
+  {
+   "rank": 23,
+   "id": "hu_telekom",
+   "nev": "Magyar Telekom",
+   "b3_pct": 2.14,
+   "komponensek": "V 1,28 + BR 0,76 + SS 0,10",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Aggregátor."
+  },
+  {
+   "rank": 24,
+   "id": "aselsan",
+   "nev": "Aselsan",
+   "b3_pct": 2.1,
+   "komponensek": "BR ~1,04 + V ~1,04",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "SS nincs."
+  },
+  {
+   "rank": 25,
+   "id": "elbit",
+   "nev": "Elbit Systems",
+   "b3_pct": 1.9,
+   "komponensek": "csak V",
+   "tipus": "csak Vanguard: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "Becslés (~)."
+  },
+  {
+   "rank": null,
+   "id": "us->tase",
+   "nev": "Tel-avivi tőzsde",
+   "b3_pct": null,
+   "megjegyzes": "46: a külföldi állomány aránya, nem részesedés"
+  },
+  {
+   "rank": null,
+   "id": "us->ru",
+   "nev": "Orosz tőzsdei állomány",
+   "b3_pct": null,
+   "megjegyzes": "kivezetett érték, nem %"
+  },
+  {
+   "rank": null,
+   "id": "us->avic",
+   "nev": "AVIC",
+   "b3_pct": null,
+   "megjegyzes": "placeholder 3, nincs %"
+  },
+  {
+   "rank": null,
+   "id": "sa|ae|kw|qa->us",
+   "nev": "Öböl-alapok a Hármasban",
+   "b3_pct": null,
+   "megjegyzes": "placeholder 3, nincs %"
+  }
+ ],
+ "concentration": {
+  "cegek": [
+   {
+    "nev": "Airbus",
+    "reszletek": "állam: GZBV 11 + SOGEPA 11 + SEPI 4; B3: csak BR (minimum)",
+    "b3_plus_allam_pct": 31.06,
+    "statusz": "átlépi (minimum)"
+   },
+   {
+    "nev": "MOL",
+    "reszletek": "állam 15,24 + alapítvány (Maecenas) 10,0 = 25,24; B3 5,47",
+    "b3_plus_allam_pct": 30.71,
+    "statusz": "csak ha a Maecenast államinak vesszük; szigorúan 20,71"
+   },
+   {
+    "nev": "Richter",
+    "reszletek": "állam 10 + Maecenas 10 + NEOA 5,25 = 25,25; B3 5,62",
+    "b3_plus_allam_pct": 30.87,
+    "statusz": "csak alapítványokkal; szigorúan 15,62"
+   },
+   {
+    "nev": "Leonardo",
+    "reszletek": "állam (MEF) 30,2; B3 NINCS adat",
+    "b3_plus_allam_pct": 30.2,
+    "statusz": "átlépi (csak állam)"
+   },
+   {
+    "nev": "Hensoldt",
+    "reszletek": "KfW 25,1 + B3 3,39; mellette Leonardo 22,8 (maga 30,2%-ban állami)",
+    "b3_plus_allam_pct": 28.49,
+    "statusz": "küszöb alatt, de a Leonardóval 51,3"
+   },
+   {
+    "nev": "Northrop",
+    "reszletek": "B3 23,83 (proxy: 26,6); + Capital 6,51",
+    "b3_plus_allam_pct": 30.34,
+    "statusz": "B3+Capital >30; B3 önmagában 23,8-26,6"
+   },
+   {
+    "nev": "BAE Systems",
+    "reszletek": "B3 15 + Capital 10,97 + Fidelity 4,96",
+    "b3_plus_allam_pct": 30.93,
+    "statusz": "B3+Capital+Fidelity >30"
+   }
+  ],
+  "teljesen_allami": [
+   {
+    "nev": "IAI/Rafael/IMI",
+    "pct": 100.0
+   },
+   {
+    "nev": "Eti Maden",
+    "pct": 100.0
+   },
+   {
+    "nev": "AVIC",
+    "pct": 100.0
+   },
+   {
+    "nev": "NORINCO",
+    "pct": 100.0
+   },
+   {
+    "nev": "CASC",
+    "pct": 100.0
+   },
+   {
+    "nev": "Baogang",
+    "pct": 100.0
+   },
+   {
+    "nev": "Rostec",
+    "pct": 100.0
+   },
+   {
+    "nev": "USC",
+    "pct": 100.0
+   },
+   {
+    "nev": "MVM",
+    "pct": 100.0
+   },
+   {
+    "nev": "Aramco",
+    "pct": 97.48
+   },
+   {
+    "nev": "Borsa Istanbul",
+    "pct": 90.6
+   },
+   {
+    "nev": "Aselsan",
+    "pct": 76.3
+   },
+   {
+    "nev": "Rosneft",
+    "pct": 58.86
+   },
+   {
+    "nev": "Roketsan",
+    "pct": 55.5
+   },
+   {
+    "nev": "TUSAŞ",
+    "pct": 54.49
+   },
+   {
+    "nev": "Gazprom",
+    "pct": 50.23
+   },
+   {
+    "nev": "Kongsberg",
+    "pct": 50.0
+   }
+  ],
+  "orszag": [
+   {
+    "orszag": "USA",
+    "b3_atlag": 19.6,
+    "allam_atlag": 0.0,
+    "b3_adatos_ceg": 4,
+    "megj": "Northrop, GD, RTX, Exxon"
+   },
+   {
+    "orszag": "UK",
+    "b3_atlag": 14.6,
+    "allam_atlag": 1.0,
+    "b3_adatos_ceg": 3,
+    "megj": "BAE, Shell, BP"
+   },
+   {
+    "orszag": "Svájc",
+    "b3_atlag": 12.2,
+    "allam_atlag": 8.9,
+    "b3_adatos_ceg": 1,
+    "megj": "Glencore"
+   },
+   {
+    "orszag": "Franciaország",
+    "b3_atlag": 7.3,
+    "allam_atlag": 9.6,
+    "b3_adatos_ceg": 2,
+    "megj": "Total, Safran; Thales/Dassault B3-adat nincs"
+   },
+   {
+    "orszag": "Svédország",
+    "b3_atlag": 7.0,
+    "allam_atlag": 0,
+    "b3_adatos_ceg": 1,
+    "megj": "Saab"
+   },
+   {
+    "orszag": "Hollandia/EU",
+    "b3_atlag": 5.1,
+    "allam_atlag": 26.0,
+    "b3_adatos_ceg": 1,
+    "megj": "Airbus (B3 minimum)"
+   },
+   {
+    "orszag": "Dél-Korea",
+    "b3_atlag": 5.1,
+    "allam_atlag": 7.1,
+    "b3_adatos_ceg": 1,
+    "megj": "Hanwha"
+   },
+   {
+    "orszag": "Magyarország",
+    "b3_atlag": 5.0,
+    "allam_atlag": 18.8,
+    "b3_adatos_ceg": 4,
+    "megj": "MOL, OTP, Richter, Telekom (8 magyar csomópontból)"
+   },
+   {
+    "orszag": "Németország",
+    "b3_atlag": 4.9,
+    "allam_atlag": 8.4,
+    "b3_adatos_ceg": 3,
+    "megj": "Rheinmetall, Hensoldt, Renk"
+   },
+   {
+    "orszag": "Törökország",
+    "b3_atlag": 2.1,
+    "allam_atlag": 71.0,
+    "b3_adatos_ceg": 1,
+    "megj": "Aselsan (4 cégből)"
+   },
+   {
+    "orszag": "Izrael",
+    "b3_atlag": 1.9,
+    "allam_atlag": 50.0,
+    "b3_adatos_ceg": 1,
+    "megj": "Elbit (2 cégből)"
+   },
+   {
+    "orszag": "Olaszország",
+    "b3_atlag": null,
+    "allam_atlag": 30.2,
+    "b3_adatos_ceg": 0,
+    "megj": "Leonardo"
+   },
+   {
+    "orszag": "Norvégia",
+    "b3_atlag": null,
+    "allam_atlag": 50.0,
+    "b3_adatos_ceg": 0,
+    "megj": "Kongsberg"
+   },
+   {
+    "orszag": "Kína",
+    "b3_atlag": null,
+    "allam_atlag": 80.0,
+    "b3_adatos_ceg": 0,
+    "megj": "5 állami cég"
+   },
+   {
+    "orszag": "Oroszország",
+    "b3_atlag": null,
+    "allam_atlag": 77.3,
+    "b3_adatos_ceg": 0,
+    "megj": "4 cég"
+   },
+   {
+    "orszag": "Szaúd-Arábia",
+    "b3_atlag": null,
+    "allam_atlag": 97.5,
+    "b3_adatos_ceg": 0,
+    "megj": "Aramco"
+   }
+  ],
+  "agazat": [
+   {
+    "agazat": "olaj/energia",
+    "ceg": 9,
+    "b3_adatos": 5,
+    "b3_atlag": 12.6,
+    "allam_atlag": 36.1,
+    "db_30_felett": 4
+   },
+   {
+    "agazat": "fegyveripar",
+    "ceg": 29,
+    "b3_adatos": 13,
+    "b3_atlag": 8.8,
+    "allam_atlag": 34.0,
+    "db_30_felett": 12
+   },
+   {
+    "agazat": "banyaszat/uran/ritkaföld",
+    "ceg": 5,
+    "b3_adatos": 2,
+    "b3_atlag": 8.6,
+    "allam_atlag": 41.8,
+    "db_30_felett": 2
+   },
+   {
+    "agazat": "bank",
+    "ceg": 1,
+    "b3_adatos": 1,
+    "b3_atlag": 6.7,
+    "allam_atlag": 0.1,
+    "db_30_felett": 0
+   },
+   {
+    "agazat": "gyogyszer",
+    "ceg": 1,
+    "b3_adatos": 1,
+    "b3_atlag": 5.6,
+    "allam_atlag": 10.0,
+    "db_30_felett": 0
+   },
+   {
+    "agazat": "telekom",
+    "ceg": 1,
+    "b3_adatos": 1,
+    "b3_atlag": 2.1,
+    "allam_atlag": 0.0,
+    "db_30_felett": 0
+   }
+  ],
+  "b3_allam_korrelacio": {
+   "r": -0.38,
+   "n": 23,
+   "szamitott": true
+  },
+  "b3_capital_fidelity": {
+   "BAE": 30.93,
+   "Northrop": 30.34,
+   "GD": 16.43,
+   "Exxon": 23.01
+  },
+  "look_through": [
+   {
+    "mit": "MBDA: B3 (BAE+Airbus útján; Leonardón át nincs adat)",
+    "pp": 7.52,
+    "kepletek": "0,375x15 + 0,375x5,06; ALSÓ korlát",
+    "szamitott": true
+   },
+   {
+    "mit": "MBDA: Capital (BAE útján)",
+    "pp": 4.11,
+    "kepletek": "0,375x10,97",
+    "szamitott": true
+   },
+   {
+    "mit": "MBDA: állam összesen (IT+FR+DE+ES)",
+    "pp": 17.3,
+    "kepletek": "Olaszország (MEF a Leonardón át) 7,55; Franciaország (SOGEPA az Airbuson át) 4,12; Németország (GZBV az Airbuson át) 4,12; Spanyolország (SEPI az Airbuson át) 1,50",
+    "szamitott": true
+   },
+   {
+    "mit": "Rheinmetall Hungary: Rheinmetall",
+    "pp": 60.2,
+    "kepletek": "51 + 0,2512x0,75x49, ha a 4iG-N7 lezárult és az arányos átszámítás érvényes",
+    "szamitott": true
+   },
+   {
+    "mit": "Rheinmetall Hungary: magyar állam",
+    "pp": 12.25,
+    "kepletek": "0,25x49 (N7 útján); a Rheinmetall 2024-es közleménye szerint 49% \"magyar kormány\": ellentmondás",
+    "szamitott": true
+   },
+   {
+    "mit": "Roketsan: TSKGV (közvetlen + Aselsanon át)",
+    "pp": 66.6,
+    "kepletek": "55,5 + 0,742x14,9",
+    "szamitott": true
+   },
+   {
+    "mit": "OTP: B3 a MOL-on át (a MOL 8,57%-án)",
+    "pp": 0.47,
+    "kepletek": "0,0857x5,47; elhanyagolható",
+    "szamitott": true
+   }
+  ]
+ },
+ "shared_owners": [
+  {
+   "tulajdonos": "Nagy Hármas",
+   "fegyvergyartok_db": 13,
+   "reszesedesek": "Northrop 23,83; RTX 21,66; BAE 15; GD >=13,2; Rheinmetall >=7,33; Saab 7,0; Safran >=5,18; Hanwha 5,12; Airbus >=5,06; Renk >=4,05; Hensoldt 3,39; Aselsan 2,1; Elbit >=1,9"
+  },
+  {
+   "tulajdonos": "Capital Group",
+   "fegyvergyartok_db": 4,
+   "reszesedesek": "BAE 10,97; Northrop 6,51; GD 1,43; RTX 51,3 M db"
+  },
+  {
+   "tulajdonos": "Fidelity/FMR",
+   "fegyvergyartok_db": 4,
+   "reszesedesek": "BAE 4,96; Rheinmetall 2,78; GD 1,8; RTX 10,9 M db"
+  },
+  {
+   "tulajdonos": "Francia állam",
+   "fegyvergyartok_db": 3,
+   "reszesedesek": "Thales 26,6; Safran 11,72; Airbus 11"
+  },
+  {
+   "tulajdonos": "TSKGV",
+   "fegyvergyartok_db": 3,
+   "reszesedesek": "Aselsan 74,2; Roketsan 55,5; TUSAŞ 54,49"
+  },
+  {
+   "tulajdonos": "Kínai állam",
+   "fegyvergyartok_db": 3,
+   "reszesedesek": "AVIC, NORINCO, CASC 100"
+  },
+  {
+   "tulajdonos": "Orosz állam",
+   "fegyvergyartok_db": 2,
+   "reszesedesek": "Rostec, USC 100"
+  },
+  {
+   "tulajdonos": "Leonardo",
+   "fegyvergyartok_db": 2,
+   "reszesedesek": "MBDA 25; Hensoldt 22,8"
+  },
+  {
+   "tulajdonos": "Rheinmetall",
+   "fegyvergyartok_db": 2,
+   "reszesedesek": "Rheinmetall Hungary 51; 4iG 25,12"
+  },
+  {
+   "tulajdonos": "Német állam",
+   "fegyvergyartok_db": 2,
+   "reszesedesek": "Airbus 11; Hensoldt 25,1"
+  },
+  {
+   "tulajdonos": "BAE+Airbus+Leonardo",
+   "fegyvergyartok_db": 1,
+   "reszesedesek": "MBDA 37,5/37,5/25"
+  }
+ ],
+ "cycles": [
+  {
+   "tipus": "irányított ciklus",
+   "szereplok": [
+    "hu_mol",
+    "hu_otp"
+   ],
+   "adat": "8,57 és 5,44, hivatalos",
+   "kor_szorzat_pct": 0.47
+  },
+  {
+   "tipus": "közös tulajdon (JV)",
+   "szereplok": [
+    "bae",
+    "w_airbus",
+    "ldo",
+    "w_mbda"
+   ]
+  },
+  {
+   "tipus": "feed-forward",
+   "szereplok": [
+    "rhm",
+    "hu_4ig",
+    "hu_n7",
+    "hu_rhm_hu"
+   ],
+   "tenyleges_rheinmetall_pct": 60.2,
+   "tenyleges_allam_pct": 12.25,
+   "megj": "lezárás nem ellenőrzött"
+  },
+  {
+   "tipus": "feed-forward",
+   "szereplok": [
+    "tskgv",
+    "aselsan",
+    "roket"
+   ],
+   "tenyleges_tskgv_pct": 66.6
+  },
+  {
+   "tipus": "hiányzó él (szövegben)",
+   "szereplok": [
+    "w_airbus",
+    "das",
+    "tho",
+    "fr"
+   ],
+   "megj": "Airbus 10,65% Dassault"
+  },
+  {
+   "tipus": "hiányzó él (szövegben)",
+   "szereplok": [
+    "us(V 9,02; SS 4,02)",
+    "us(BR)"
+   ],
+   "megj": "B3 belső kereszttulajdon, a szuper-csomópont elnyeli"
+  },
+  {
+   "tipus": "közös tulajdonos",
+   "szereplok": [
+    "qa",
+    "us",
+    "oil_glencore"
+   ]
+  }
+ ],
+ "gaps": {
+  "hivatalos_el": "51/109",
+  "b3_valodi_el": "26, ebből 7 hivatalos",
+  "nem_reszesedes_el": 11,
+  "aggregator_el": 28,
+  "regi_adat_el": 5,
+  "b3_nelkuli_ceg": "23/46",
+  "duplikalt_csomopontok": [
+   "cf_cap=oil_capital",
+   "cf_fid=hu_fmr",
+   "no=oil_norges",
+   "rhm=hu_rheinmetall",
+   "usdef~cf_noc/gd/rtx",
+   "oil~cf_xom"
+  ],
+  "ellentmondasok": [
+   "BAE 15 vs 14,23",
+   "Northrop 26,6 vs 23,83",
+   "Exxon 22,4/23 vs 19,51",
+   "GD ~20 vs >=13,2",
+   "BP BR 7,37 vs 9,11",
+   "Glencore-Capital 5,31 vs ~6,29",
+   "Hensoldt-Leonardo 22,8 vs 25,1",
+   "Thales összeg 103,2",
+   "MOL Maecenas 10,0 vs 12,83"
+  ],
+  "legnagyobb_bizonytalansag": [
+   "Leonardo/Thales/Dassault/Kongsberg/MBDA B3 nincs",
+   "magyar állam vs alapítványok (±10 pp)",
+   "N7/RhH/4iG lezárás",
+   "kínai/orosz/szaúdi B3 csak index",
+   "RTX/Capital/Fidelity darabszám"
+  ]
+ },
+ "insights": [
+  {
+   "n": 1,
+   "cim": "Az amerikai fegyveripar tulajdonosi köre azonos, és a B3 relatív többségű tulajdonos.",
+   "indoklas": "Northrop, GD, RTX, BAE mind: B3 13-27% + Capital + Fidelity. A B3 mellé Capitalt téve BAE 30,9, Northrop 30,3 (a B3 egyedül 15, ill. 23,8-26,6). A \"versenytársak\" tulajdonosa ugyanaz: a térkép cégenként, élenként mutatja, a közös tulajdonost nem."
+  },
+  {
+   "n": 2,
+   "cim": "A B3-részesedés fordítva arányos az állami kontrollal: ahol nincs állami blokk, a B3 a legnagyobb tulajdonos; ahol van, kisebbségi.",
+   "indoklas": "USA 19,6 átlag (állam 0), UK 14,6, Svájc 12,2, Franciaország/Svédország ~7, Németország/Magyarország ~5, Törökország/Izrael ~2, Kína/Oroszország/Szaúd: 0 vagy nincs adat. Korreláció r = -0,38 (számított, n=23). A kontroll tehát Európában az államnál van, a B3 szavazati-súlya ott csak a free float-ban számít."
+  },
+  {
+   "n": 3,
+   "cim": "Európai átlátás: az MBDA-n és a Hensoldton keresztül ugyanaz a tulajdonosi hálózat lép be, és az állam ott a nagyobb.",
+   "indoklas": "MBDA: B3 >=7,5 pp (BAE+Airbus útján, Leonardón át nincs adat), állam ~17,3 pp (IT 7,55 + FR 4,12 + DE 4,12 + ES 1,5), Capital ~4,1. Hensoldt: KfW 25,1 + Leonardo 22,8 = 47,9 két államhoz kötődő blokk. Franciaország 3 gyártóban (Thales, Safran, Airbus), + Dassault 26,59 a Thalesben. Az Airbus-Dassault él hiányzik."
+  },
+  {
+   "n": 4,
+   "cim": "Magyarországon a 30% feletti blokk az államé és az alapítványoké, nem a B3-é, és két hurok van.",
+   "indoklas": "MOL 25,24 + B3 5,47; Richter 25,25 + B3 5,62; ha az alapítványok államiak, mindkettő >30. MOL<->OTP az egyetlen irányított ciklus (OTP a MOL-ban 5,44, kevesebb mint a B3 5,47). A Rheinmetall-4iG-N7 lánc 49%-os állami részesedést ~12,25%-ra redukálhat, ha a 4iG-üzlet lezárult: ezt a térkép nem számolja."
+  },
+  {
+   "n": 5,
+   "cim": "A bizonytalanság éppen a stratégiai pontokon a legnagyobb, és a gráf jelentős része aggregátor-alapú.",
+   "indoklas": "Hivatalos él 47%; a B3 valódi élek 73%-a nem hivatalos. A B3-nak nincs adata Leonardóra, Thalesre, Dassaultra, Kongsbergre, Rosneftre, Gazpromra, az AVIC/NORINCO/CASC-ra: a legstratégiaibb cégeknél a \"nincs él\" ismeretlent jelent, nem nullát. A szuper-csomópont és a duplikált csomópontok (Capital, FMR, Norges, Rheinmetall) miatt a naiv összegzés félrevezet; a hiányzó belső B3-él (V 9,02 és SS 4,02 a BlackRockban) a legnagyobb ki nem rajzolt kereszttulajdon."
+  }
+ ]
+}
