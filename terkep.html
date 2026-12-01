@@ -29,7 +29,7 @@ canvas{width:100%;display:block;touch-action:none;cursor:grab;max-width:640px;ma
 <h1>Globális térkép</h1>
 <div id="bar"></div>
 <div id="sw"><input id="q" type="search" placeholder="Keresés (pl. Stellantis)" autocomplete="off"><div id="qr"></div></div>
-<div id="ctl"><select id="sel"></select><button id="zm">Nagyítás: ki</button><button id="sp">Forgás</button></div>
+<div id="ctl"><select id="sel"></select><button id="zm">Nagyítás: ki</button><button id="sp">Forgás</button><button id="al">Minden pont: ki</button></div>
 <canvas id="cv"></canvas>
 <div id="info"></div>
 <div id="lg"></div>
@@ -121,7 +121,7 @@ let E=[
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const W=Math.min(640,Math.max(300,Math.floor(document.body.clientWidth-24))),dpr=window.devicePixelRatio||1;
 cv.width=W*dpr;cv.height=W*dpr;cv.style.height=W+'px';ctx.scale(dpr,dpr);
-let rot=[-80,-38],zoomOn=false,spin=false,drag=false,tgt=null,sel='cnst',filt='all',last=[0,0],moved=0;
+let rot=[-80,-38],zoomOn=false,spin=false,drag=false,tgt=null,sel=null,showAll=false,filt='all',last=[0,0],moved=0;
 const base=W*0.46,ZF=2.4;
 const proj=d3.geoOrthographic().clipAngle(90).translate([W/2,W/2]);
 const path=d3.geoPath(proj,ctx);
@@ -139,8 +139,10 @@ ctx.beginPath();path({type:'Sphere'});ctx.fillStyle='#10204a';ctx.fill();ctx.str
 ctx.beginPath();path(grat);ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=.5;ctx.stroke();
 if(land){ctx.beginPath();path(land);ctx.fillStyle='#24366b';ctx.fill();ctx.strokeStyle='#3a4d86';ctx.lineWidth=.4;ctx.stroke()}
 const lbl=[];
+const nb=new Set();if(sel){nb.add(sel);E.forEach(e=>{if(filt!=='all'&&e[3]!==filt)return;if(e[0]===sel)nb.add(e[1]);if(e[1]===sel)nb.add(e[0])})}
 E.forEach((e,i)=>{
 if(filt!=='all'&&e[3]!==filt)return;
+if(!showAll&&(!sel||(e[0]!==sel&&e[1]!==sel)))return;
 const a=N[e[0]].c,b=N[e[1]].c,it=d3.geoInterpolate(a,b);
 const lw=Math.max(1,Math.min(4.5,sk(e[2])*.9)),on=(e[0]===sel||e[1]===sel);
 ctx.strokeStyle=COL[e[3]];ctx.lineWidth=lw;ctx.globalAlpha=on?1:(sel?.3:.7);ctx.setLineDash(e[4]?[]:[5,4]);
@@ -156,12 +158,11 @@ if(on&&mid)lbl.push([e[6],mid]);
 });
 ctx.globalAlpha=1;
 pos={};
-for(const id in N){const n=N[id];if(d3.geoDistance(n.c,cen)>1.5)continue;const q=proj(n.c);pos[id]=q;
+for(const id in N){const n=N[id];if(!showAll&&!nb.has(id))continue;if(d3.geoDistance(n.c,cen)>1.5)continue;const q=proj(n.c);pos[id]=q;
 const s=id===sel;const r=s?7+2*Math.sin((ts||0)/250):5;
 ctx.beginPath();ctx.arc(q[0],q[1],r,0,6.283);ctx.fillStyle=COL[n.g];ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#0b1437';ctx.stroke()}
 ctx.textAlign='center';
 lbl.forEach(l=>halo(l[0],l[1][0],l[1][1]-4,11));
-const nb=new Set([sel]);E.forEach(e=>{if(e[0]===sel)nb.add(e[1]);if(e[1]===sel)nb.add(e[0])});
 nb.forEach(id=>{if(pos[id])halo(N[id].n,pos[id][0],pos[id][1]+17,11)});
 }
 function frame(ts){
@@ -211,7 +212,9 @@ const all=document.createElement('div');all.className='ki';all.style.cursor='poi
 all.onclick=()=>{const a=hirX();it.forEach(h=>a.push(h.l));hirSave(a);root.remove()};root.appendChild(all);
 cnt();box.appendChild(root)}
 function info(){
-const n=N[sel],box=document.getElementById('info');box.textContent='';
+const box=document.getElementById('info');box.textContent='';
+if(!sel){const h=document.createElement('div');h.style.color='#9aa7cc';h.textContent='A térkép üres: keress rá egy cégre, vagy válassz a listából. Csak azt és a közvetlen kapcsolatait mutatja. Egy kapcsolatra kattintva tovább lehet lépni.';box.appendChild(h);return}
+const n=N[sel];
 const h=document.createElement('div');h.style.fontWeight='600';h.textContent=n.n+' · '+GN[n.g];box.appendChild(h);
 const p=document.createElement('div');p.style.color='#9aa7cc';p.textContent=n.t;box.appendChild(p);kapPanel(box);hirPanel(box);
 E.forEach(e=>{if(e[0]!==sel&&e[1]!==sel)return;
@@ -222,9 +225,9 @@ const s=document.createElement('div');s.className='s';s.textContent=e[5];
 box.appendChild(d);box.appendChild(s)})}
 function pick(id,fly){sel=id;document.getElementById('sel').value=id;if(fly){tgt=[-N[id].c[0],-N[id].c[1]];spin=false;document.getElementById('sp').style.background=''}info()}
 const selEl=document.getElementById('sel');
-function fillSel(){selEl.textContent='';Object.keys(N).sort((a,b)=>N[a].g.localeCompare(N[b].g)||N[a].n.localeCompare(N[b].n)).forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=N[id].n;selEl.appendChild(o)});
+function fillSel(){selEl.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent='— válassz egy pontot —';selEl.appendChild(o0);Object.keys(N).sort((a,b)=>N[a].g.localeCompare(N[b].g)||N[a].n.localeCompare(N[b].n)).forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=N[id].n;selEl.appendChild(o)});
 }
-selEl.onchange=()=>pick(selEl.value,true);
+selEl.onchange=()=>{if(selEl.value)pick(selEl.value,true)};
 const qEl=document.getElementById('q'),qr=document.getElementById('qr');
 const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 qEl.oninput=()=>{const v=nz(qEl.value.trim());qr.textContent='';if(v.length<2){qr.style.display='none';return}
@@ -239,6 +242,7 @@ const bar=document.getElementById('bar');
 [['all','Mind'],['a','Állami'],['s','Stratégiai'],['w','Fegyver']].forEach(f=>{const b=document.createElement('button');b.textContent=f[1];b.onclick=()=>{filt=f[0];[...bar.children].forEach(x=>{x.style.fontWeight=x===b?'700':'400';x.style.background=x===b?'#e9c46a':'';x.style.color=x===b?'#13203f':''})};bar.appendChild(b)});
 bar.children[0].click();
 document.getElementById('zm').onclick=e=>{zoomOn=!zoomOn;e.target.textContent='Nagyítás: '+(zoomOn?'be':'ki')};
+document.getElementById('al').onclick=e=>{showAll=!showAll;e.target.textContent='Minden pont: '+(showAll?'be':'ki')};
 document.getElementById('sp').onclick=e=>{spin=!spin;e.target.style.background=spin?'#2b407f':''};
 cv.addEventListener('pointerdown',e=>{drag=true;moved=0;tgt=null;last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);const k=.35/(zoomOn?ZF:1);rot[0]+=dx*k;rot[1]=Math.max(-80,Math.min(80,rot[1]-dy*k))});
@@ -246,6 +250,6 @@ cv.addEventListener('pointerup',e=>{drag=false;cv.style.cursor='grab';if(moved>6
 const lg=document.getElementById('lg');
 Object.keys(GN).forEach(g=>{const s=document.createElement('span');const d=document.createElement('i');d.style.background=COL[g];s.appendChild(d);s.appendChild(document.createTextNode(GN[g]));lg.appendChild(s)});
 const k=document.createElement('span');k.textContent='folytonos: hivatalos · szaggatott: aggregátor';lg.appendChild(k);
-function start(){fillSel();pick('cnst',false);requestAnimationFrame(frame)}
+function start(){fillSel();selEl.value='';info();requestAnimationFrame(frame)}
 fetch('extra.json').then(r=>r.json()).then(x=>{Object.assign(N,x.nodes);E=E.concat(x.edges);start()}).catch(()=>{document.getElementById('err').textContent='Az új rétegek nem töltődtek be.';start()});
 </script></body></html>
