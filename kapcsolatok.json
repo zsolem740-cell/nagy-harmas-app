@@ -2071,6 +2071,14 @@
        7
       ],
       "c": "h"
+     },
+     {
+      "k": "Norges Bank (NBIM)",
+      "t": "0,77% tőke- és szavazati arány (2026-06-30, ≈75 M€); 2025 végén 0,76%. Hivatalos NBIM-állomány; önálló tulajdonos, nem része a Nagy Hármasnak.",
+      "s": [
+       8
+      ],
+      "c": "h"
      }
     ]
    },
@@ -2147,6 +2155,10 @@
    {
     "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
     "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
+   },
+   {
+    "n": "NBIM – All investments (nbim.no API, 2026-06-30 és 2025-12-31 állomány)",
+    "u": "https://www.nbim.no/en/investments/all-investments/"
    }
   ]
  },
@@ -2195,6 +2207,14 @@
       "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 2,53%, BlackRock 1,23%, State Street 0,13%; együtt ≈ 3,89%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
       "s": [
        10
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Norges Bank (NBIM)",
+      "t": "0,70% tőke- és szavazati arány (2026-06-30, ≈289 M€); 2025 végén 0,67%. Hivatalos NBIM-állomány; önálló tulajdonos, nem része a Nagy Hármasnak.",
+      "s": [
+       11
       ],
       "c": "h"
      }
@@ -2282,6 +2302,10 @@
    {
     "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
     "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
+   },
+   {
+    "n": "NBIM – All investments (nbim.no API, 2026-06-30 és 2025-12-31 állomány)",
+    "u": "https://www.nbim.no/en/investments/all-investments/"
    }
   ]
  },
@@ -2321,6 +2345,14 @@
       "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 2,25%, BlackRock 1,11%, State Street 0,13%; együtt ≈ 3,49%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
       "s": [
        9
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Norges Bank (NBIM)",
+      "t": "1,63% tőke- és szavazati arány (2026-06-30, ≈118 M€); 2025 végén 1,98%. Hivatalos NBIM-állomány; önálló tulajdonos, nem része a Nagy Hármasnak.",
+      "s": [
+       10
       ],
       "c": "h"
      }
@@ -2408,6 +2440,10 @@
    {
     "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
     "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
+   },
+   {
+    "n": "NBIM – All investments (nbim.no API, 2026-06-30 és 2025-12-31 állomány)",
+    "u": "https://www.nbim.no/en/investments/all-investments/"
    }
   ]
  },
@@ -2755,6 +2791,14 @@
        4
       ],
       "c": "h"
+     },
+     {
+      "k": "Norges Bank (NBIM)",
+      "t": "0,48% tőke- és szavazati arány (2026-06-30, ≈36 M€); 2025 végén 0,46%. Hivatalos NBIM-állomány; önálló tulajdonos, nem része a Nagy Hármasnak.",
+      "s": [
+       5
+      ],
+      "c": "h"
      }
     ]
    }
@@ -2775,6 +2819,10 @@
    {
     "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
     "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
+   },
+   {
+    "n": "NBIM – All investments (nbim.no API, 2026-06-30 és 2025-12-31 állomány)",
+    "u": "https://www.nbim.no/en/investments/all-investments/"
    }
   ]
  },
