@@ -167,17 +167,27 @@ function frame(ts){
 if(tgt){let dl=tgt[0]-rot[0];dl=((dl+540)%360)-180;rot[0]+=dl*.12;rot[1]+=(tgt[1]-rot[1])*.12;if(Math.abs(dl)<.05&&Math.abs(tgt[1]-rot[1])<.05)tgt=null}
 else if(spin&&!drag)rot[0]+=.12;
 draw(ts);requestAnimationFrame(frame)}
-let KAP={};fetch('kapcsolatok.json').then(r=>r.json()).then(x=>{KAP=x;if(sel)info()}).catch(()=>{});
-function kapPanel(box){const k=KAP[sel];if(!k)return;
+let KAP={},GL={};fetch('kapcsolatok.json').then(r=>r.json()).then(x=>{KAP=x;if(sel)info()}).catch(()=>{});
+fetch('gleif.json').then(r=>r.json()).then(x=>{GL=x.d||{};GL._u=x.u;if(sel)info()}).catch(()=>{});
+function kapPanel(box){const k=KAP[sel]||{},g=GL[sel];if(!KAP[sel]&&!g)return;
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const refs=(a)=>{const s=mk('sup',null,' ['+a.join(', ')+']');return s};
 const tag=c=>mk('span','kt',c==='h'?'hivatalos':'aggregátor');
 const root=mk('details','kp');root.appendChild(mk('summary',null,'Kapcsolatok és beszállítók'));
 if(k.intro)root.appendChild(mk('div','ki',k.intro));
-k.sec.forEach(sc=>{const d=mk('details');d.appendChild(mk('summary',null,sc.h));
+(k.sec||[]).forEach(sc=>{const d=mk('details');d.appendChild(mk('summary',null,sc.h));
 if(sc.rows)sc.rows.forEach(r=>{const p=mk('div','kr');p.appendChild(mk('b',null,r.k+': '));p.appendChild(document.createTextNode(r.t));if(r.s)p.appendChild(refs(r.s));if(r.c)p.appendChild(tag(r.c));d.appendChild(p)});
 if(sc.txt){const p=mk('div','kr');p.appendChild(document.createTextNode(sc.txt));if(sc.s)p.appendChild(refs(sc.s));if(sc.c)p.appendChild(tag(sc.c));d.appendChild(p)}
 root.appendChild(d)});
+if(g){const d=mk('details');d.appendChild(mk('summary',null,'Tulajdonosi szerkezet (GLEIF, automatikus)'));
+const p=mk('div','kr');p.appendChild(mk('b',null,'Jogi név: '));p.appendChild(document.createTextNode(g.name+(g.c?' ('+g.c+')':'')));d.appendChild(p);
+if(g.parent){const q=mk('div','kr');q.appendChild(mk('b',null,'Közvetlen anyacég: '));q.appendChild(document.createTextNode(g.parent.name));d.appendChild(q)}
+if(g.ultimate&&(!g.parent||g.ultimate.lei!==g.parent.lei)){const q=mk('div','kr');q.appendChild(mk('b',null,'Végső anyacég: '));q.appendChild(document.createTextNode(g.ultimate.name));d.appendChild(q)}
+if(!g.parent&&!g.ultimate){const q=mk('div','kr');q.appendChild(document.createTextNode('Nincs bejelentett anyacég (a GLEIF-ben).'));d.appendChild(q)}
+const q=mk('div','kr');q.appendChild(mk('b',null,'Közvetlen leányvállalatok: '));q.appendChild(document.createTextNode(g.n+' db'+(g.kids.length<g.n?' (az első '+g.kids.length+' látszik)':'')));d.appendChild(q);
+if(g.kids.length){const l=mk('div','kr');l.textContent=g.kids.map(x=>x.n+(x.c?' ('+x.c+')':'')).join('; ');d.appendChild(l)}
+d.appendChild(mk('div','ki','Forrás: GLEIF nyilvános adatbázis, frissítve: '+(GL._u||'?')+'. Csak a bejelentett, közvetlen kapcsolatokat tartalmazza.'));
+root.appendChild(d)}
 const sd=mk('details');sd.appendChild(mk('summary',null,'Források'));const sw=mk('div','ks');
 (k.src||[]).forEach((x,i)=>{const row=mk('div');row.appendChild(document.createTextNode('['+(i+1)+'] '));if(/^https:\/\//.test(x.u)){const a=mk('a',null,x.n);a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';row.appendChild(a)}else row.appendChild(document.createTextNode(x.n));sw.appendChild(row)});
 sd.appendChild(sw);root.appendChild(sd);
