@@ -14,6 +14,9 @@ h1{font-size:19px;margin:6px 0 2px}h2{font-size:16px;color:var(--gold);margin:18
 .card.open .ex{display:block}
 .pr{font-size:11.5px;color:var(--mut)}.hot{color:var(--gold)}
 .big{font-size:20px;font-weight:700}
+details.g{margin:8px 0}details.g>summary{list-style:none;cursor:pointer;background:#1b2d60;border-radius:12px;padding:12px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--gold);font-weight:700}
+details.g>summary::-webkit-details-marker{display:none}details.g>summary::after{content:'▾';margin-left:auto;color:var(--mut);transition:transform .2s}details.g[open]>summary::after{transform:rotate(180deg)}
+details.g>summary small{color:var(--mut);font-weight:400;font-size:12.5px}
 .warn{background:#241a3a;border:1px solid #4a3a7a;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#c9bff0;margin:8px 0}
 </style></head><body>
 <h1>Mutatók</h1>
@@ -35,9 +38,11 @@ fetch('mutatok.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
  const hot=D.items.concat(D.ratios).filter(i=>i.pr!=null&&(i.pr>=95||i.pr<=5||Math.abs(i.c3||0)>=20)).sort((a,b)=>Math.abs(b.c3||0)-Math.abs(a.c3||0)).slice(0,6);
  document.getElementById('hot').innerHTML=hot.length?`<h2>Most mozgásban</h2>`+hot.map(i=>card(i,i.u)).join(''):'';
  let h='';
- if(D.ratios.length){h+=`<h2>Arányok</h2>`+D.ratios.map(i=>card(i,'')).join('');}
+ if(D.ratios.length){h+=`<details class="g"><summary>Arányok és együttmozgás <small>${D.ratios.length+(D.gold_dxy_corr!=null?1:0)} mutató</small></summary>`+D.ratios.map(i=>card(i,'')).join('');}
  if(D.gold_dxy_corr!=null){h+=`<div class="card" onclick="this.classList.toggle('open')"><div class="row"><div class="nm"><b>Arany és dollár együttmozgása</b><small>heti hozamok korrelációja, utolsó 52 hét</small></div><div class="vl big ${D.gold_dxy_corr<0?'up':'dn'}">${String(D.gold_dxy_corr).replace('.',',')}</div></div><div class="ex"><p><b>Mit mér:</b> -1 és +1 között. A negatív érték azt jelenti, hogy az arany jellemzően a dollár ellentétes irányában mozog.</p><p><b>Miért számít:</b> a megszokott negatív kapcsolat gyengülése vagy megfordulása (mindkettő együtt emelkedik) jelezheti, hogy a piac nem a dollár gyengülése, hanem bizalomvesztés miatt vesz aranyat.</p></div></div>`}
- for(const g of D.g){const its=D.items.filter(i=>i.g===g);if(!its.length)continue;h+=`<h2>${g}</h2>`+its.map(i=>card(i,i.u)).join('')}
+ if(D.ratios.length)h+='</details>';
+ const sum=its=>{const u=its.filter(i=>(i.c3||0)>0).length;return `${its.length} mutató · 3 hó: ${u} emelkedik, ${its.length-u} esik`};
+ for(const g of D.g){const its=D.items.filter(i=>i.g===g);if(!its.length)continue;h+=`<details class="g"><summary>${g} <small>${sum(its)}</small></summary>`+its.map(i=>card(i,i.u)).join('')+`</details>`}
  document.getElementById('gr').innerHTML=h;
  document.getElementById('meta').innerHTML=`Adatok frissítve: ${D.updated}. Forrás: Yahoo Finance (heti záróárak), FRED/Világbank (havi sorozatok). Az árak kisebb késéssel érkezhetnek.`+(D.missing&&D.missing.length?`<br>Most nem érhető el: ${D.missing.join(', ')}.`:'');
 }).catch(e=>{document.getElementById('gr').innerHTML='<div class="card note">A mutatók még nincsenek feltöltve. A "Mutatók frissítése" futtatás után jelennek meg.</div>'});
