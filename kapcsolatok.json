@@ -2022,6 +2022,51 @@
   "intro": "Nyilvános forrásokból (sajtó, vállalati közlemények) összegyűjtött fő kapcsolatok, nem a teljes beszállítói lánc. A bejelentett, de le nem zárt ügyletek nem végleges megállapodások.",
   "sec": [
    {
+    "h": "Tulajdonosok (5% felett)",
+    "rows": [
+     {
+      "k": "Magyar Állam",
+      "t": "15,24% (124 920 942 db).",
+      "s": [
+       6
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Maecenas Universitatis Corvini",
+      "t": "10,00% (81 942 946 db). A BÉT-oldal nem írja ki a jogi formáját.",
+      "s": [
+       6
+      ],
+      "c": "h"
+     },
+     {
+      "k": "MOL munkavállalói program (KMRP 2021-1 és 2021-2)",
+      "t": "7,95% (65 139 776 db).",
+      "s": [
+       6
+      ],
+      "c": "h"
+     },
+     {
+      "k": "OTP Bank",
+      "t": "5,44% (44 550 088 db). Kölcsönös tulajdon: a MOL az OTP-ben is 5% fölött van (lásd az OTP lapját).",
+      "s": [
+       6
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Szabad forgalom",
+      "t": "66,81% a BÉT számítása szerint (az 5% feletti és a letétkezelői részesedések nélkül). A Nagy Hármas egyike sem szerepel a közölt listán, kisebb részesedésük nem látszik.",
+      "s": [
+       6
+      ],
+      "c": "h"
+     }
+    ]
+   },
+   {
     "h": "Felvásárlás és partnerek",
     "rows": [
      {
@@ -2086,6 +2131,10 @@
    {
     "n": "TASR: Slovnaft és az olajbeszerzés",
     "u": "https://www.tasr.sk/tasr-clanok/TASR:2026022000000351"
+   },
+   {
+    "n": "BÉT: MOL, 5% feletti tulajdonosok (hivatalos, frissítve 2026.09.02.)",
+    "u": "https://www.bse.hu/pages/company_profile/$security/MOL"
    }
   ]
  },
@@ -2093,6 +2142,52 @@
   "u": "2026-12-01",
   "intro": "Nyilvános forrásokból (sajtó, vállalati közlemények) összegyűjtött fő kapcsolatok, nem a teljes beszállítói lánc. A bejelentett, de le nem zárt ügyletek nem végleges megállapodások.",
   "sec": [
+   {
+    "h": "Tulajdonosok (5% felett, 2026. június 30.)",
+    "rows": [
+     {
+      "k": "MOL",
+      "t": "8,57% tőke, 9,08% szavazat (24 000 000 db). A MOL viszont az OTP-nek is 5% feletti tulajdonosa: kereszttulajdon.",
+      "s": [
+       8
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Groupama csoport",
+      "t": "5,10% tőke, 5,40% szavazat (14 273 359 db); ebből a Groupama Gan Vie SA 5,05%.",
+      "s": [
+       8
+      ],
+      "c": "h"
+     },
+     {
+      "k": "OTP saját részvény",
+      "t": "5,62% (15 739 328 db), szavazati joga nincs. A társaság 2026. június 16-án lépte át az 5%-ot.",
+      "s": [
+       8,
+       9
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Munkavállalói program (ESOP)",
+      "t": "11 013 064 db, az 'egyéb hazai befektetők' (39,05%) kategóriában.",
+      "s": [
+       8
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Nagy Hármas",
+      "t": "A közölt 5% feletti listán nincs jelen, kisebb részesedésük nem látszik.",
+      "s": [
+       8
+      ],
+      "c": "h"
+     }
+    ]
+   },
    {
     "h": "Felvásárlások",
     "rows": [
@@ -2163,6 +2258,14 @@
    {
     "n": "OTP Bank: OTP csoport (hivatalos)",
     "u": "https://www.otpbank.hu/portal/en/about-us/otp-group"
+   },
+   {
+    "n": "OTP Bank: tulajdonosi struktúra, 5% felett, 2026.06.30. (hivatalos)",
+    "u": "https://www.otpbank.hu/portal/hu/IR_Tulajdonosi_struktura"
+   },
+   {
+    "n": "OTP Bank: saját részvény 5% feletti bejelentés, 2026.06.17. (BÉT, hivatalos)",
+    "u": "https://bse.hu/newkibdata/129485199/260617_tulajdoni_hanyad_150_e.pdf"
    }
   ]
  },
@@ -2170,6 +2273,35 @@
   "u": "2026-12-01",
   "intro": "Nyilvános forrásokból (sajtó, vállalati közlemények) összegyűjtött fő kapcsolatok, nem a teljes beszállítói lánc. A bejelentett, de le nem zárt ügyletek nem végleges megállapodások.",
   "sec": [
+   {
+    "h": "Tulajdonosok (5% felett)",
+    "rows": [
+     {
+      "k": "Maecenas Universitatis Corvini Alapítvány",
+      "t": "10,00% (18 637 486 db) a BÉT cégoldala szerint.",
+      "s": [
+       6
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Magyar Állam",
+      "t": "2026. augusztus 31-én átvette a Mathias Corvinus Collegium Alapítvány Richter-részvényeit; a bejelentés szerint a szavazati joga 0%-ról 10%-ra (18 637 486 szavazat) nőtt. A két adat ugyanazt a darabszámot mutatja, de hogy ugyanarról a csomagról van-e szó, a közlemények nem mondják ki, ezért ellenőrizendő.",
+      "s": [
+       7
+      ],
+      "c": "a"
+     },
+     {
+      "k": "BlackRock",
+      "t": "2019 augusztusában a Richter közölte, hogy a BlackRock szavazati joga 5% alá csökkent. Azóta nincs ilyen bejelentés a keresésben, a mai részesedés nem látszik.",
+      "s": [
+       8
+      ],
+      "c": "h"
+     }
+    ]
+   },
    {
     "h": "Biotechnológia és licencek",
     "rows": [
@@ -2236,6 +2368,18 @@
    {
     "n": "MedPath: Richter, Hikma, Amgen",
     "u": "https://trial.medpath.com/organization/gedeon-richter-plc-dorog"
+   },
+   {
+    "n": "BÉT: Richter, 5% feletti tulajdonosok (hivatalos)",
+    "u": "https://bse.hu/pages/company_profile/$issuer/1617"
+   },
+   {
+    "n": "Richter: szavazati jog változás, 2026.09.04. (BÉT, hivatalos)",
+    "u": "https://bse.hu/newkibdata/129527701/Richter_PM_voting_change_20260904_EN.pdf"
+   },
+   {
+    "n": "Portfolio: BlackRock Richter-részesedése 5% alá (2019)",
+    "u": "https://www.portfolio.hu/en/equity/20190704/blackrock-voting-right-in-hungarys-richter-under-50-389941"
    }
   ]
  },
