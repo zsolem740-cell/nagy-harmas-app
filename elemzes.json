@@ -1,10 +1,10 @@
 {
  "meta": {
-  "csomopont": 363,
-  "el": 500,
-  "hivatalos_el": 233,
+  "csomopont": 419,
+  "el": 575,
+  "hivatalos_el": 266,
   "megjegyzes": "B3 = us szuper-csomópont; minimum = hiányzó komponens; nominee = japán trust bankok/custody; vegyes alap: Stellantis/VW szavazat, B3 tőke; számított = a gráfból levezetett",
-  "kor": 7,
+  "kor": 8,
   "ai_reteg": {
    "csomopont": 68,
    "el": 106,
@@ -105,9 +105,22 @@
      "kozvetlen_atlag_pct": 1.39,
      "E_atlag_pct": 1.4,
      "kozvetett_tobblet_db": 1
+    },
+    "kínai gyártelepítés EU": {
+     "cegek": 39,
+     "lefedett": 9,
+     "lefedettseg_pct": 23,
+     "kozvetlen_atlag_pct": 0,
+     "E_atlag_pct": 0.97,
+     "kozvetett_tobblet_db": 9
     }
    },
    "top": [
+    {
+     "nev": "Ford España, Almussafes (Valencia) - Ford/Geely JV",
+     "kozvetlen_pct": 0,
+     "E_pct": 18.78
+    },
     {
      "nev": "Livent/Arcadium Lithium (Rio Tinto Lithium)",
      "kozvetlen_pct": 0,
@@ -117,6 +130,16 @@
      "nev": "MBDA",
      "kozvetlen_pct": 0,
      "E_pct": 7.23
+    },
+    {
+     "nev": "Stellantis Figueruelas (Zaragoza) - Leapmotor B10",
+     "kozvetlen_pct": 0,
+     "E_pct": 5.38
+    },
+    {
+     "nev": "Stellantis Villaverde (Madrid)",
+     "kozvetlen_pct": 0,
+     "E_pct": 5.38
     },
     {
      "nev": "ACC (Automotive Cells Company)",
@@ -129,39 +152,24 @@
      "E_pct": 4.41
     },
     {
+     "nev": "Leapmotor International (LPMI)",
+     "kozvetlen_pct": 0,
+     "E_pct": 3.27
+    },
+    {
      "nev": "Rosneft",
      "kozvetlen_pct": 0,
      "E_pct": 2.86
     },
     {
-     "nev": "Hanwha Systems",
-     "kozvetlen_pct": 1.73,
-     "E_pct": 4.15
-    },
-    {
-     "nev": "Reliance Intelligence (Jamnagar/Mumbai)",
+     "nev": "Contemporary Star Energy (CSE), Zaragoza",
      "kozvetlen_pct": 0,
-     "E_pct": 2.19
-    },
-    {
-     "nev": "Anglo American (LSE: AAL)",
-     "kozvetlen_pct": 7.21,
-     "E_pct": 9.17
-    },
-    {
-     "nev": "Hanwha Ocean",
-     "kozvetlen_pct": 0,
-     "E_pct": 1.86
-    },
-    {
-     "nev": "4iG Nyrt.",
-     "kozvetlen_pct": 0,
-     "E_pct": 1.84
+     "E_pct": 2.83
     }
    ],
    "iter": 4,
    "kepletek": "E_j = d_j + Σ_i E_i·w_ij; R_s = ΣE_j/N_s; L_s = (E_j>0 cégek)/N_s",
-   "megj": "Csak cégek (nem-állami, nem alapok szűrő), max 6 kör. A fémek (36) és grafit-antimon (34) sorokban befektető-csomópontok is vannak (UBS, Paulson, Van Eck, Agnico, Sprott stb.; a szűrő nem zárja ki őket), ezért a lefedettség (33%, 26%) alulbecsül. A Glencore-duplikátum és mt_glasenberg a koordinátor javítása óta nincs a gráfban."
+   "megj": "Csak cégek (állami/alap/magánszemély csomópontok nélkül), max 6 kör. A ce_ ágazat 39 csomópontja gyárakat és anyacégeket is tartalmaz (egyéni részvényesek, holdingok, állami támogatók kizárva); a gyárak közvetett E-je a partner (CATL, Stellantis, Ford) B3 értékéből jön. Fémek/grafit sorokban befektető-csomópontok is vannak, a lefedettség alulbecsül. A Ford Almussafes (18,78) függő ügyletre épül."
   },
   "fem_reteg": {
    "csomopont": 62,
@@ -188,6 +196,20 @@
    "gs_ceg": 18,
    "gs_b3_adatos": 8,
    "megj": "grafit/antimon: 18 tőzsdei/magán cég"
+  },
+  "ce_reteg": {
+   "csomopont": 56,
+   "el": 75,
+   "hivatalos_el": 33,
+   "nulla_suly_el": 38,
+   "nem_tulajdon_el": 15,
+   "fuggo_vagy_javasolt_el": 8,
+   "kizart_nem_additiv_el": 1,
+   "b3_pozitiv_el": 0,
+   "b3_nulla_el": 7,
+   "ce_ceg_anya": 15,
+   "ce_telephely": 23,
+   "megj": "kínai gyártelepítések EU: 15 anyacég/JV a CO-táblában, 23 telephely/leány a közvetett számításban"
   }
  },
  "top_exposure": [
@@ -953,129 +975,17 @@
   },
   {
    "rank": null,
-   "id": "us->tase",
-   "nev": "Tel-avivi tőzsde",
+   "id": "us->ce_gotion|sunwoda|eve|calb|chery|leap|volvo",
+   "nev": "7 kínai gyártelepítő/EU-leány cég",
    "b3_pct": null,
-   "megjegyzes": "46: a külföldi állomány aránya"
-  },
-  {
-   "rank": null,
-   "id": "us->ru",
-   "nev": "Orosz tőzsdei állomány",
-   "b3_pct": null,
-   "megjegyzes": "kivezetett érték, nem %"
-  },
-  {
-   "rank": null,
-   "id": "us->avic",
-   "nev": "AVIC",
-   "b3_pct": null,
-   "megjegyzes": "placeholder 3, nincs %"
-  },
-  {
-   "rank": null,
-   "id": "sa|ae|kw|qa->us",
-   "nev": "Öböl-alapok a Hármasban",
-   "b3_pct": null,
-   "megjegyzes": "placeholder 3, nincs %"
-  },
-  {
-   "rank": null,
-   "id": "us->jp_nec (2,09)",
-   "nev": "NEC (ütköző él)",
-   "b3_pct": null,
-   "megjegyzes": "kihagyva: ütközik a 8,47-tel"
-  },
-  {
-   "rank": null,
-   "id": "oil_glencore->ev_tesla|ev_catl",
-   "nev": "Glencore kobalt-szállítás",
-   "b3_pct": null,
-   "megjegyzes": "nem részesedés, 0 súly"
-  },
-  {
-   "rank": null,
-   "id": "ev_berkshire->ev_byd",
-   "nev": "Berkshire (kiszállt)",
-   "b3_pct": null,
-   "megjegyzes": "nem részesedés"
-  },
-  {
-   "rank": null,
-   "id": "ev_lishufu->ev_geely",
-   "nev": "Li Shufu a Geely Holdingban",
-   "b3_pct": null,
-   "megjegyzes": "nincs % adat"
-  },
-  {
-   "rank": null,
-   "id": "us->ai_nvidia",
-   "nev": "NVIDIA (13F)",
-   "b3_pct": null,
-   "megjegyzes": "0 súly; a 13F érték BR 444 + V 352 + SS 234 Mrd USD, nem %"
-  },
-  {
-   "rank": null,
-   "id": "us->ai_me_anthropic",
-   "nev": "Anthropic",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: BlackRock-leányalapok a G-körben, % nincs"
-  },
-  {
-   "rank": null,
-   "id": "us->ai_me_aip",
-   "nev": "AI Infrastructure Partnership",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: BlackRock+GIP alapító, % nincs"
-  },
-  {
-   "rank": null,
-   "id": "us->mt_arcadium",
-   "nev": "Arcadium (Rio Tinto 100%)",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: felvásárolva; a kitettség a Rioba olvadt"
-  },
-  {
-   "rank": null,
-   "id": "us->mt_eramet",
-   "nev": "Eramet",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: nem nevesített (<1%)"
-  },
-  {
-   "rank": null,
-   "id": "us->mt_sqm",
-   "nev": "SQM",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: ADR/letét mögött nem azonosítható"
-  },
-  {
-   "rank": null,
-   "id": "us->mt_arafura",
-   "nev": "Arafura",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: top20 nominee, Hancock 17,48"
-  },
-  {
-   "rank": null,
-   "id": "us->mt_cnre|cre|chihong|ynge|zhuzhou",
-   "nev": "Kínai A-részvények",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: a top10-ben nem szerepel"
-  },
-  {
-   "rank": null,
-   "id": "us->gs_syr|nvx|gph|nmg|tlg|ngc|vianode|btr|lrv|hngold",
-   "nev": "10 grafit/antimon cég",
-   "b3_pct": null,
-   "megjegyzes": "0 súly: B3 nem nevesített vagy magán (Syrah, Novonix, Graphite One, NMG, Talga, Northern Graphite, Vianode, BTR, Larvotto, Hunan Gold)"
+   "megjegyzes": "0 súly: B3 nem nevesített (a HKSCC 1,95-2,83% összesített letétkezelő, nem B3). Közvetett B3 csak partneren át: CSE 2,83, LPMI 3,27, Zaragoza/Villaverde 5,38 (Stellantis szavazat-alap), Almussafes 18,78 (függő)."
   },
   {
    "rank": null,
    "id": "us->jp_nec (2,09 vs 8,47)",
    "nev": "NEC (ütköző él, jelezve)",
    "b3_pct": null,
-   "megjegyzes": "mindkét él a gráfban: az összegekben a 8,47 szerepel, a 2,09 kizárva; a tartomány 2,09-8,47"
+   "megjegyzes": "mindkét él a gráfban: az összegekben a 8,47 szerepel, a 2,09 kizárva; tartomány 2,09-8,47"
   }
  ],
  "concentration": {
@@ -1563,6 +1473,72 @@
     "reszletek": "Paulson 26 + Agnico 8,71 + B3 7,6; USA állam csak hitel (EXIM) / támogatás (DoD)",
     "b3_plus_allam_pct": 7.6,
     "statusz": "<30 (állami % nincs)"
+   },
+   {
+    "nev": "Volvo Car AB",
+    "reszletek": "Geely Sweden Holdings 78,87 (Li Shufu családi blokk); B3 nem nevesített (0 súlyú él)",
+    "b3_plus_allam_pct": 0.0,
+    "statusz": "családi blokk 78,87 (kínai), B3 n.a."
+   },
+   {
+    "nev": "CATL (kiegészítve ce_ egyéni részvényesekkel)",
+    "reszletek": "Zeng 22,04 + Huang Shilin 9,09 + Li Ping 4,27 = 35,40 családi/egyéni; B3 0,28 (hiv.) + Kuvait 0,32; a Debrecen/Arnstadt gyár 100% CATL",
+    "b3_plus_allam_pct": 0.6,
+    "statusz": "<30 (B3+állam); egyéni blokk 35,40"
+   },
+   {
+    "nev": "Gotion High-Tech",
+    "reszletek": "VW (China) Investment 24,28 + Li Zhen blokk 17,85 egyeztetve = 42,13; VW 5,3% eladás szerződött (zárás után 18,98); B3 n.a.",
+    "b3_plus_allam_pct": 0.0,
+    "statusz": "átlépi mint stratégiai + családi blokk (nem B3/állam); B3 n.a."
+   },
+   {
+    "nev": "Leapmotor",
+    "reszletek": "Stellantis 19,99 + Zhu 7,92 + Fu 8,07 (alapítók) = 35,98; FAW belépés ~18,99-re hígíthat; B3 n.a.",
+    "b3_plus_allam_pct": 0.0,
+    "statusz": "stratégiai + alapítói blokk 35,98; B3 n.a."
+   },
+   {
+    "nev": "Leapmotor International (LPMI)",
+    "reszletek": "Stellantis 51 + Leapmotor 49 (Stellantis tényleges 51 + 0,1999 x 49 = 60,79); B3 look-through 3,27 (Stellantis szavazat-alap)",
+    "b3_plus_allam_pct": 3.27,
+    "statusz": "<30; Stellantis-többség"
+   },
+   {
+    "nev": "Sunwoda Electronic",
+    "reszletek": "Wang Mingwang 19,58 + Wang Wei 7,17 = 26,75 egyeztetve; B3 n.a. (HKSCC 2,83 összesített)",
+    "b3_plus_allam_pct": 0.0,
+    "statusz": "<30 (családi 26,75)"
+   },
+   {
+    "nev": "EVE Energy",
+    "reszletek": "Xizang EVE Holding 29,92 (tulajdonosa nem ellenőrzött) + Liu Jincheng 2,73 = 32,65; B3 n.a.",
+    "b3_plus_allam_pct": 0.0,
+    "statusz": "átlépi, de a blokk státusza (magán/állami) ismeretlen"
+   },
+   {
+    "nev": "CALB",
+    "reszletek": "Changzhou Jinsha 14,23 (aggregátor, jogállás nem ellenőrzött); eredet AVIC (állami); állami arány nem forrásolt",
+    "b3_plus_allam_pct": 0.0,
+    "statusz": "<30 az ismert blokkokból; állami arány n.a."
+   },
+   {
+    "nev": "Envision AESC",
+    "reszletek": "Envision (Zhang Lei) ~80 + Nissan ~20 (2019-es állapot); a gyárak (Sunderland, Douai, Navalmoral) arányai n.a.",
+    "b3_plus_allam_pct": 0.51,
+    "statusz": "családi/magán 80 (kínai), elavult adat"
+   },
+   {
+    "nev": "Mercedes-Benz (kínai blokk)",
+    "reszletek": "BAIC 9,98 (Peking állam) + Li Shufu 9,69 = 19,67 kínai; Kuvait 5,33 (szuverén); B3 nincs adat",
+    "b3_plus_allam_pct": 15.31,
+    "statusz": "<30 (állam + szuverén 15,31; kínai összes 19,67)"
+   },
+   {
+    "nev": "Ford España Almussafes (JV)",
+    "reszletek": "Ford 66 / Geely Auto 34 (függő, nem zárt); Ford B3 28,45 -> look-through 18,78 (függő)",
+    "b3_plus_allam_pct": 18.78,
+    "statusz": "<30; függő ügylet"
    }
   ],
   "teljesen_allami": [
@@ -1730,11 +1706,11 @@
     "orszag": "Svédország",
     "b3_atlag": 7.0,
     "allam_atlag": 0.0,
-    "csalad_atlag": 0.0,
+    "csalad_atlag": 15.8,
     "b3_adatos_ceg": 1,
-    "ceg": 3,
+    "ceg": 5,
     "db_30_felett": 0,
-    "megj": "Saab, Northvolt, Talga"
+    "megj": "+ Volvo (Geely 78,87), Polestar"
    },
    {
     "orszag": "Kanada",
@@ -1760,11 +1736,11 @@
     "orszag": "Japán",
     "b3_atlag": 5.0,
     "allam_atlag": 0.1,
-    "csalad_atlag": 0.0,
+    "csalad_atlag": 4.4,
     "b3_adatos_ceg": 13,
-    "ceg": 17,
+    "ceg": 18,
     "db_30_felett": 0,
-    "megj": "fegyver, autó, SoftBank/Sakana/PFN (nominee ~21,4 átlag)"
+    "megj": "+ AESC (Envision 80 / Nissan 20)"
    },
    {
     "orszag": "Magyarország",
@@ -1789,12 +1765,12 @@
    {
     "orszag": "Németország",
     "b3_atlag": 4.9,
-    "allam_atlag": 12.9,
-    "csalad_atlag": 18.1,
+    "allam_atlag": 11.1,
+    "csalad_atlag": 15.5,
     "b3_adatos_ceg": 3,
-    "ceg": 6,
+    "ceg": 7,
     "db_30_felett": 1,
-    "megj": "Rheinmetall, Hensoldt, Renk + VW, Mercedes, BMW (az autóknál B3 nincs adat)"
+    "megj": "+ PowerCo (VW 100)"
    },
    {
     "orszag": "Dél-Korea",
@@ -1809,12 +1785,12 @@
    {
     "orszag": "Kína",
     "b3_atlag": 2.2,
-    "allam_atlag": 26.4,
-    "csalad_atlag": 6.3,
+    "allam_atlag": 19.8,
+    "csalad_atlag": 6.8,
     "b3_adatos_ceg": 8,
-    "ceg": 27,
+    "ceg": 36,
     "db_30_felett": 10,
-    "megj": "+ anódlánc (Shanshan, Putailai, BTR) és Hunan Gold: B3 0,28-0,48 vagy nincs"
+    "megj": "+ ce_ cégek (Gotion, Sunwoda, EVE, CALB, Leapmotor, Chery, GWM, SVOLT, Huayou): B3 n.a. (0 súly)"
    },
    {
     "orszag": "India",
@@ -1867,6 +1843,26 @@
     "megj": "Kongsberg, Vianode (magán)"
    },
    {
+    "orszag": "Szlovákia",
+    "b3_atlag": null,
+    "allam_atlag": 0,
+    "csalad_atlag": 0,
+    "b3_adatos_ceg": 0,
+    "ceg": 1,
+    "db_30_felett": 0,
+    "megj": "InoBat (Boček, magán)"
+   },
+   {
+    "orszag": "EU (JV)",
+    "b3_atlag": null,
+    "allam_atlag": 0.0,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 0,
+    "ceg": 3,
+    "db_30_felett": 0,
+    "megj": "+ LPMI (Stellantis 51 / Leapmotor 49)"
+   },
+   {
     "orszag": "UAE",
     "b3_atlag": null,
     "allam_atlag": 0,
@@ -1895,16 +1891,6 @@
     "ceg": 1,
     "db_30_felett": 1,
     "megj": "Leonardo"
-   },
-   {
-    "orszag": "EU (JV)",
-    "b3_atlag": null,
-    "allam_atlag": 0.0,
-    "csalad_atlag": 0.0,
-    "b3_adatos_ceg": 0,
-    "ceg": 2,
-    "db_30_felett": 0,
-    "megj": "MBDA, ACC"
    },
    {
     "orszag": "Oroszország",
@@ -2005,7 +1991,16 @@
     "b3_adatos": 1,
     "b3_atlag": 0.3,
     "allam_atlag": 2.3,
-    "csalad_atlag": 3.7,
+    "csalad_atlag": 5.9,
+    "db_30_felett": 0
+   },
+   {
+    "agazat": "kínai gyártelepítés EU",
+    "ceg": 15,
+    "b3_adatos": 0,
+    "b3_atlag": null,
+    "allam_atlag": 0.0,
+    "csalad_atlag": 14.8,
     "db_30_felett": 0
    },
    {
@@ -2036,9 +2031,10 @@
    "n_japan_nelkul": 60,
    "r_auto_ai_fem_gs_nelkul": -0.34,
    "n_auto_ai_fem_gs_nelkul": 33,
-   "elozo_r": -0.24,
-   "elozo_n": 65,
-   "szamitott": true
+   "elozo_r": -0.23,
+   "elozo_n": 73,
+   "szamitott": true,
+   "megj": "a 7 új ce_ B3-él 0 súlyú: a korreláció nem változik"
   },
   "b3_capital_fidelity": {
    "BAE": 30.16,
@@ -2257,6 +2253,66 @@
     "pp": 37.46,
     "kepletek": "19,54 + 17,92",
     "szamitott": true
+   },
+   {
+    "mit": "CATL Debrecen / Arnstadt: tényleges tulajdonosi bontás",
+    "pp": 35.4,
+    "kepletek": "100% CATL x (Zeng 22,04 + Huang 9,09 + Li Ping 4,27 = 35,40 családi/egyéni; B3 0,28; Kuvait 0,32; a többi 64,0 szabad forgalom/ismeretlen)",
+    "szamitott": true
+   },
+   {
+    "mit": "CSE Zaragoza (CATL 50 / Stellantis 50): B3 look-through",
+    "pp": 2.83,
+    "kepletek": "0,5 x 0,28 + 0,5 x 5,38 (Stellantis szavazat-alap, aggregátor); állam 2,68, család 35,56",
+    "szamitott": true
+   },
+   {
+    "mit": "LPMI: Stellantis tényleges részesedés",
+    "pp": 60.79,
+    "kepletek": "51 + 0,1999 x 49; B3 look-through 0,51 x 5,38 + 0,49 x 0,1999 x 5,38 = 3,27",
+    "szamitott": true
+   },
+   {
+    "mit": "Zaragoza (Figueruelas) és Villaverde: B3 Stellantisen át",
+    "pp": 5.38,
+    "kepletek": "100% Stellantis x 5,38 (V 3,3 + BR 2,0, szavazat-alap)",
+    "szamitott": true
+   },
+   {
+    "mit": "Ford Almussafes: B3 Forden át (függő)",
+    "pp": 18.78,
+    "kepletek": "0,66 x 28,45 (zárás utáni arány; Geely 34 függő)",
+    "szamitott": true
+   },
+   {
+    "mit": "Gotion GIB (Šurany): Li Zhen blokk és VW",
+    "pp": 14.28,
+    "kepletek": "0,80 x 17,85 = 14,28 (Li Zhen blokk); VW 0,80 x 24,28 = 19,42; InoBat 20; a PowerCo 49% (javasolt) nem additív: kizárva",
+    "szamitott": true
+   },
+   {
+    "mit": "PowerCo Valencia (javasolt): VW tényleges",
+    "pp": 62.9,
+    "kepletek": "51 + 0,49 x 24,28; Li Zhen blokk 0,49 x 17,85 = 8,75 (függő)",
+    "szamitott": true
+   },
+   {
+    "mit": "Polestar: Geely (Volvón át) alsó korlát",
+    "pp": 15.7,
+    "kepletek": "0,7887 x 19,9; a Geely Sweden Holdings közvetlen aránya n.a.",
+    "szamitott": true
+   },
+   {
+    "mit": "Mercedes: kínai tulajdon összesen",
+    "pp": 19.67,
+    "kepletek": "BAIC 9,98 (állam) + Li Shufu 9,69 (családi)",
+    "szamitott": true
+   },
+   {
+    "mit": "BYD Szeged: feltételes B3 és család (BYD HK 100% BYD)",
+    "pp": 4.99,
+    "kepletek": "B3 BR 3,1 + V 1,89 (aggr.); Wang Chuanfu 17 + Lu 7,88 = 24,88 családi; a BYD HK-BYD arány nem forrásolt (feltételes)",
+    "szamitott": false
    }
   ]
  },
@@ -2480,6 +2536,41 @@
    "tulajdonos": "USA állam (DOE, DFC, EXIM, DoD/DLA)",
    "szektorok": "grafit/antimon + fém",
    "reszesedesek": "NEM tulajdon: DOE Syrah 102 M$ + Novonix 100 M$ + 754,8 M$ feltételes; DFC Syrah ~93 M$; EXIM Perpetua 2,9 Mrd$, Westwater 25 M$, GPH LOI 2,07 Mrd$; DoD/DLA GPH ~42 M$, Perpetua ~87 M$+, UAMY IDIQ 245 M$. (MP-ben DoD 15% viszont tulajdon.)"
+  },
+  {
+   "tulajdonos": "Stellantis (stratégiai tulajdonos kínai JV-kben)",
+   "szektorok": "autó + akkumulátor + kínai gyártelepítés",
+   "reszesedesek": "CSE 50 (CATL-lal), LPMI 51 (Leapmotor 49), Leapmotor 19,99, ACC 45; Zaragoza és Villaverde 100. B3-tulajdon Stellantisben 5,38 (szavazat), ezért a kínai JV-k B3-kitettsége csak közvetett."
+  },
+  {
+   "tulajdonos": "Volkswagen / PowerCo",
+   "szektorok": "autó + akkumulátor + kínai gyártelepítés",
+   "reszesedesek": "Gotion 24,28 (legnagyobb részvényes; 5,3% eladás függő -> 18,98), PowerCo 100, Rivian 15,9, Northvolt 20; PowerCo Valencia 51 (Gotion 49) javasolt, GIB 49 javasolt (nem additív)."
+  },
+  {
+   "tulajdonos": "Li Shufu / Geely",
+   "szektorok": "autó (EU) + kínai gyártelepítés",
+   "reszesedesek": "Volvo 78,87 (Geely), Polestar (Volvón át 15,7 alsó), Geely Auto 42 (Li Shufu) + 37 (Holding, átfedés), Mercedes 9,69, Ford Almussafes 34 (függő). Egy család négy európai OEM-ben."
+  },
+  {
+   "tulajdonos": "Nagy Hármas (ce_ réteg bevonva)",
+   "szektorok": "fegyver + fém + AI + grafit + autó + kínai gyártelepítés",
+   "reszesedesek": "A 7 új us->ce_ él (Gotion, Sunwoda, EVE, CALB, Chery, Leapmotor, Volvo) mind 0 súlyú; látható B3 csak partnereken át: CATL 0,28, Stellantis 5,38, Ford 28,45, BYD 4,99."
+  },
+  {
+   "tulajdonos": "BAIC / Kuvait (Mercedes)",
+   "szektorok": "autó + kínai gyártelepítés",
+   "reszesedesek": "BAIC 9,98 (Peking állam), Kuvait 5,33 (szuverén; CATL-ben 0,32); Mercedes ACC 30."
+  },
+  {
+   "tulajdonos": "Magyar állam (hu_allam)",
+   "szektorok": "hu_ réteg + kínai gyártelepítés",
+   "reszesedesek": "Tulajdonos: MOL 15,24, Richter 10, MVM 100, N7 25; támogató (NEM tulajdon, 0 súly): CATL Debrecen 129 Mrd Ft + ~200 Mrd Ft adókedvezmény, Sunwoda EUR 264M, EVE ~14 Mrd Ft, BYD ~70 Mrd Ft infrastruktúra (nincs aláírt szerződés), Huayou n.a. Tulajdon-él a kínai gyárakba nincs."
+  },
+  {
+   "tulajdonos": "Nissan / Renault (AESC)",
+   "szektorok": "autó + kínai gyártelepítés",
+   "reszesedesek": "Nissan 20 az AESC-ben (2019), Renault 15,01 állam + vevő (Douai); Renault-Nissan kereszt (17,05 / 15) a meglévő ciklus."
   }
  ],
  "cycles": [
@@ -2644,19 +2735,49 @@
    "szereplok": "DOE, DFC, EXIM, DoD/DLA -> Syrah, Novonix, Westwater, GPH, Perpetua, UAMY",
    "adat": "0 súly, hitel/támogatás/szerződés",
    "megj": "9 él: kihagyva a tulajdonosi összegekből. Új irányított ciklus nincs (2)."
+  },
+  {
+   "tipus": "Rombusz (új)",
+   "szereplok": "Stellantis -> LPMI 51; Stellantis -> Leapmotor 19,99 -> LPMI 49",
+   "adat": "Stellantis közlemény 2026.05.08; HKEX éves jelentés",
+   "megj": "Nem irányított ciklus; Stellantis tényleges 60,79%."
+  },
+  {
+   "tipus": "Rombusz (új)",
+   "szereplok": "VW -> PowerCo (100) -> PowerCo Valencia 51; VW -> Gotion 24,28 -> Valencia 49; Gotion -> GIB 80 <- InoBat 20; PowerCo -> GIB 49 (javasolt)",
+   "adat": "Gotion közlemény 2026.09.28, T&E 2025.09",
+   "megj": "A VW mindkét oldalon; a GIB 80/20 + 49 nem additív (49 kizárva, ALT)."
+  },
+  {
+   "tipus": "Közös tulajdonos (új)",
+   "szereplok": "Li Shufu / Geely -> Volvo -> Polestar; Geely -> Geely Auto -> Ford Almussafes 34 (függő); Li Shufu -> Mercedes 9,69",
+   "adat": "Volvo Q3 2026, HKEX 2026.07.23",
+   "megj": "Nincs ciklus; a Geely-Holding -> Geely Auto átfedés korábbról ismert."
+  },
+  {
+   "tipus": "Közös tulajdonos (új)",
+   "szereplok": "Stellantis + CATL (CSE 50/50), CATL <- B3 0,28; Stellantis <- B3 5,38",
+   "adat": "Stellantis közlemény 2024.12.10",
+   "megj": "A B3 a JV-ben két úton (CATL és Stellantis)."
+  },
+  {
+   "tipus": "Nem tulajdon-élek (új)",
+   "szereplok": "hu_allam, ES/PT/UK/FR/SK állam, EIB -> CATL Debrecen, BYD, Sunwoda, EVE, Huayou, CSE, CALB Sines, AESC, GIB",
+   "adat": "0 súly, támogatás/hitel",
+   "megj": "12 él + 2 gyártási jog/átruházási szándék + 1 MoU = 15; kizárva az összegekből. Irányított ciklus továbbra is 2."
   }
  ],
  "gaps": {
-  "hivatalos_el": "233/499",
-  "hivatalos_arany_pct": 46.7,
-  "elozo_hivatalos": "198/424 (46,7%)",
-  "uj_reteg_hivatalos": "36/75 (grafit/antimon)",
+  "hivatalos_el": "266/573",
+  "hivatalos_arany_pct": 46.4,
+  "elozo_hivatalos": "233/499 (46,7%)",
+  "uj_reteg_hivatalos": "33/75 (kínai gyártelepítés EU)",
   "b3_valodi_el": "77, ebből 23 hivatalos",
-  "nem_reszesedes_el": 59,
-  "utkozo_el": 1,
+  "nem_reszesedes_el": 143,
+  "utkozo_el": 2,
   "aggregator_el": 136,
   "regi_adat_el": 5,
-  "b3_nelkuli_ceg": "86/159",
+  "b3_nelkuli_ceg": "101/174",
   "atfedo_csomopontok": [
    "usdef~cf_noc/gd/rtx",
    "oil~cf_xom",
@@ -2723,9 +2844,19 @@
    "NMG: IQ 17,9 (aggr.) vs 24,1 (13D/A, warrant); CGF 19,54 vs 24,11 hígítva",
    "Novonix: P66 13,74/15,99 vs 11; LGES 4,98 elavult",
    "Vianode: Hydro kilépés nem megerősített",
-   "Talga: csak letétkezelők mutatva"
+   "Talga: csak letétkezelők mutatva",
+   "Huang Shilin 9,29 (csomópont szöveg) vs 9,09 (él); Li Ping 4,33 vs 4,27",
+   "Leapmotor Zhu 7,26 / Fu 7,09 (szöveg) vs 7,92 / 8,07 (él)",
+   "EVE Xizang 32,02 / Liu 3,78 (szöveg) vs 29,92 / 2,73 (él)",
+   "Stellantis-Leapmotor 19,99 vs 20,0 vs ~18,99 (FAW-hígítás)",
+   "GIB: 80/20 jelenlegi vs 51/49 javasolt; PowerCo Valencia 51/49 javasolt; Ford Almussafes 66/34 függő",
+   "Beruházások: CATL Debrecen EUR 7,34 Mrd terv vs ~2,44 Mrd kész; EVE EUR 1 Mrd vs USD 1,4 Mrd; BYD Szeged EUR 4 Mrd aggr.",
+   "Sunwoda MET <50% (kitakarva), AESC 80/20 (2019), CALB Jinsha jogállása, Chery állami arány: nem ellenőrzött"
   ],
   "legnagyobb_bizonytalansag": [
+   "kínai gyártelepítés EU: a 15 anyacégből 0-nál nevesített B3; 7 us-él 0 súlyú",
+   "BYD Szeged: BYD HK -> BYD arány nem forrásolt; Sunwoda MET <50%; EVE Power Hungary, Huayou Ács, AESC-gyárak tulajdonosa nincs",
+   "magyar állami támogatások nem tulajdon, részben politikai/másodlagos forrás (320 Mrd Ft)",
    "grafit/antimon: B3 8/18 pozitív, mind aggr.; 10 cégben ismeretlen",
    "kínai anódlánc tetején SASAC-élek 0 súly; BTR irányítója nincs",
    "Syrah AustralianSuper 49,5 (túl nagy, ellenőrizendő)",
@@ -2733,9 +2864,7 @@
    "kínai fémláncok: SASAC/Chinalco/Minmetals/CIC aránya 0 súly",
    "Gulf-fém (Manara, ADQ, Orion): arány nincs",
    "B3 fémekben aggr. 13F (10 a 13-ból)",
-   "Hancock közös tulajdon, B3-é nem",
-   "Rio/Anglo/Teck egyesülés dátumok",
-   "magántulajdonú AI-laborok: OpenAI, Anthropic, xAI, Moonshot, DeepSeek, Sakana, PFN, G42, Sarvam"
+   "Hancock közös tulajdon, B3-é nem"
   ],
   "ai_nulla_suly_el": "44/106 (42%)",
   "ai_b3_elek": "8 db (Naver 7,31, Tencent 5,57, Alibaba 5,26, Kakao 5,01, Samsung El. 5,07, SoftBank 2,42, Reliance 2,19, Baidu 0,2); hivatalos 2 (SoftBank SS letét, Alibaba HK)",
@@ -2755,37 +2884,43 @@
    "us->oil_total 6,5 + 3 (komponens, összeg)",
    "sa->oil_aramco 81,48 + 16 (komponens)",
    "us->jp_nec 2,09 vs 8,47 (ÜTKÖZŐ, jelezve; 8,47 számolva, 2,09 kizárva)",
-   "a Glencore-duplikátumok és mt_glasenberg a koordinátor által javítva"
+   "a Glencore-duplikátumok és mt_glasenberg a koordinátor által javítva",
+   "ce_powerco->ce_gib 49 (javasolt, nem additív a 80/20-szal): ALT, kizárva",
+   "Gotion VW 24,28 vs 18,98 (eladás zárás után)"
   ],
   "gs_nulla_suly_el": "26/75 (35%)",
   "gs_nem_tulajdon_el": 9,
-  "gs_b3_elek": "8 pozitív (UAMY 17,5, Resonac 8,24, Perpetua 7,6, Westwater 5,9, POSCO FM 3,7, Tokai 3,54, Putailai 0,48, Shanshan 0,28), mind 13F/aggregátor (hivatalos 0); 10 további 0 súlyú"
+  "gs_b3_elek": "8 pozitív (UAMY 17,5, Resonac 8,24, Perpetua 7,6, Westwater 5,9, POSCO FM 3,7, Tokai 3,54, Putailai 0,48, Shanshan 0,28), mind 13F/aggregátor (hivatalos 0); 10 további 0 súlyú",
+  "ce_nulla_suly_el": "38/75 (51%)",
+  "ce_nem_tulajdon_el": 15,
+  "ce_fuggo_vagy_javasolt_el": 8,
+  "ce_b3_elek": "0 pozitív; 7 us->ce_ él 0 súlyú (Gotion, Sunwoda, EVE, CALB, Chery, Leapmotor, Volvo); a HKSCC összesített 1,95-2,83% letétkezelő, nem B3"
  },
  "insights": [
   {
    "n": 1,
-   "cim": "Grafit/antimon: a B3 látható kitettsége alacsony (átlag 5,9, 8 adatos cég a 18-ból) és teljesen aggregátor-alapú (0 hivatalos B3-él); az anód-szektor kínai cégeiben a B3 <0,5%.",
-   "indoklas": "Antimon-oldal: UAMY 17,5, Perpetua 7,6; grafit-oldal: Resonac 8,24, Westwater 5,9, Tokai 3,54, POSCO FM 3,7; kínai Putailai 0,48, Shanshan 0,28, BTR/Hunan Gold 0. A közvetett (calc4) átlag szinte nem nő (1,39 -> 1,40), lefedettség 26% (befektető-csomópontok miatt)."
+   "cim": "Kínai tulajdonú európai gyárak: a lánc tetején kínai család áll, nem állam és nem B3: CATL (Zeng + Huang + Li Ping 35,40; a Debrecen/Arnstadt gyár 100% CATL), Gotion (Li Zhen blokk 17,85), Sunwoda (alapítók 26,75), Leapmotor (alapítók 15,99), Volvo (Geely 78,87).",
+   "indoklas": "Állami elem csak részleges: CALB (AVIC-eredet, arány n.a.), Chery (állami vállalatok a 22 részvényes között, arány n.a.), Mercedesben BAIC 9,98. A 7 új us->ce_ él mind 0 súlyú; B3 csak partneren át látszik (CSE 2,83, LPMI 3,27, Zaragoza/Villaverde 5,38)."
   },
   {
    "n": 2,
-   "cim": "Az anódlánc kínai oldala három különböző kontrolltípus: állami (Shanshan: Anhui/Wanwei 21,88; Hunan Gold ~32,7 tényleges), családi (Putailai: Liang 45,05), vállalati (BTR: Baoan 65,6, nincs irányító); a B3 egyikben sem számottevő.",
-   "indoklas": "A felső SASAC-élek 0 súlyúak. A nyugati grafit-cégekben az állam (NMG: CGF + IQ 37,46) és stratégiai ipar (Eni, GM, Panasonic, Phillips 66, LGES) a fő tulajdonos, a B3 hiányzik."
+   "cim": "Az európai partnerek többségi vagy egyenlő JV-ket építenek: CSE 50/50, LPMI 51/49 (Stellantis tényleges 60,79), PowerCo Valencia 51/49 (VW tényleges 62,9, javasolt), GIB 80/20 -> 51/49 átalakulás; VW Gotion 24,28, de Li Zhen blokk 17,85 irányít, és az 5,3%-os eladás után 18,98 vs 17,85 majdnem egyenlő.",
+   "indoklas": "A JV-k rombuszok (nem irányított ciklusok); a GIB 49% (javasolt) nem additív: ALT-ként kizárva. Stellantis-Leapmotor és VW-Gotion kölcsönös függés: a nyugati partner egyszerre befektető és JV-társ."
   },
   {
    "n": 3,
-   "cim": "Az USA hitel/DoD/DOE tételek nem tulajdon: DOE (Syrah 102 M$, Novonix 100 M$ + 754,8 M$ feltételes), DFC (Syrah ~93 M$), EXIM (Perpetua 2,9 Mrd$, Westwater 25 M$, GPH 2,07 Mrd$ LOI), DoD/DLA (GPH ~42 M$, Perpetua ~87 M$+, UAMY 245 M$ IDIQ).",
-   "indoklas": "Ezek 9 élként szerepelnek 0 súllyal; a fémeknél a DoD az MP-ben viszont 15% tulajdon. A két típus összekeverése (tulajdon vs finanszírozás) a gráfban ezzel jelölve, de nem ugyanaz a szerepük."
+   "cim": "Magyar vonal: öt kínai gyár (CATL Debrecen, BYD Szeged, Sunwoda Nyíregyháza, EVE Debrecen, Huayou Ács), tervezett beruházás összesen ~EUR 15,1 Mrd (becslés: 7,34 + 4,0 + 1,43 + 1,0 + 1,3; eltérő alapok, nem megvalósult); a magyar állam a gráfban támogató (5 nem-tulajdon él, 0 súly), a hu_ rétegben pedig tulajdonos (MOL 15,24, MVM 100, Richter 10, N7 25).",
+   "indoklas": "A két szerep nincs összekötve tulajdon-éllel; a CATL Debrecen B3-kitettsége 0,28 (csak CATL-en át), BYD Szeged 4,99 feltételes (BYD HK 100% BYD esetén), a többi n.a. CATL támogatás 129 Mrd Ft (+~200 Mrd adókedvezmény; 320 Mrd politikai állítás, nem ellenőrzött)."
   },
   {
    "n": 4,
-   "cim": "Négy ágazat (fegyver, fém, AI, grafit/antimon) közös tulajdonosa csak a Nagy Hármas (25 + 13 + 7 + 8 cég); Capital, Master Trust/Custody Bank, NPS három ágazatban van.",
-   "indoklas": "Capital: fegyver 3, fém 7, grafit 1 (Resonac 13,94); Master Trust + Custody: fegyver, AI, grafit (Resonac, Tokai); NPS: fegyver, AI, grafit (POSCO FM 5,04). Új irányított ciklus nincs (2); új feed-forward: Baoan -> Holdings -> BTR."
+   "cim": "Kínai tulajdon az európai autógyártókban: Volvo 78,87 (Geely), Mercedes 19,67 (BAIC 9,98 + Li Shufu 9,69), Polestar 15,7 alsó, Ebro 40 (Chery), Ford Almussafes 34 (függő); a Stellantisben és VW-ben nincs kínai tulajdonos a gráfban. Az ellátási lánc láncolat hiányzik: gs_/mt_ -> ce_ tulajdon-él nincs.",
+   "indoklas": "Csak szerződés (Glencore -> CATL kobalt 0, Huayou -> EVE katód szerződés szövegben, GM -> Vianode offtake 0) és fordított integráció (GM -> NMG 3,8, Panasonic -> NMG 4, LGES -> Novonix 4,98). B3 a lánc mentén: fémek 12,9 -> grafit/antimon 5,9 (kínai anód 0,28-0,48) -> cella: CATL 0,28, BYD 4,99, ce_ cellagyártók n.a. -> OEM 7,5: a kínai szegmensben a B3 látótér eltűnik."
   },
   {
    "n": 5,
-   "cim": "Adatminőség: hivatalos arány 46,7% (előtte 46,7%); az új grafit/antimon réteg 48% hivatalos, 35% 0 súlyú; a valódi B3-élek hivatalos aránya 30% (előtte 33%); a Glencore-duplikátumok javítva; ismert ütköző él: us->NEC 2,09 vs 8,47.",
-   "indoklas": "B3-él nélküli cég 86/159. Korreláció B3 vs állam: -0,23 (n=73); előtte -0,24 (n=65); az újabb rétegek nélkül -0,34 (n=33)."
+   "cim": "Adatminőség: hivatalos arány 46,4% (előtte 46,7%); az új ce_ réteg 44% hivatalos, 51% 0 súlyú (ebből 15 nem tulajdon), 8 függő/javasolt él; sok csomópont-szöveg vs él eltérés (Huang, Leapmotor-alapítók, EVE); ismert ütköző él: us->NEC 2,09 vs 8,47.",
+   "indoklas": "B3-él nélküli cég 101/174. Korreláció B3 vs állam: -0,23 (n=73), változatlan; Japán nélkül -0,29."
   }
  ]
 }
