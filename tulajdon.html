@@ -48,13 +48,17 @@ function render(){
  $('more').style.display=res.length>shown?'block':'none';
 }
 function px(r,i){const v=r[3][i];if(v==null)return'<td>–</td><td></td>';const p=i>0?r[3][i-1]:null;const c=p?(v/p-1)*100:null;return `<td>${f2(v)}</td><td>${c==null?'':`<span class="${c>0.5?'up':c<-0.5?'dn':''}">${c>0?'+':''}${f1(c)}%</span>`}</td>`}
+let PR=null;
+function pkey(r){const t=String(r[1]||'').split('/')[0];return t.startsWith('BRK')?'BRK-B':t.replace('.','-')}
+function prof(r){const p=PR&&PR[pkey(r)];if(!p)return'';const l=[p.s,p.i,p.c].filter(Boolean).join(' · ');return `<div style="margin:2px 0 8px"><div class="note">${l}</div>${p.d?`<div style="font-size:14px;margin-top:4px">${p.d}</div>${p.h?'':'<div class="note" style="margin-top:2px">Angol leírás kivonata (Yahoo Finance); magyar mondatot az AI-lánc cégeihez írtam.</div>'}`:''}</div>`}
 function detail(r){
- const q=D.q;let h=`<h3>${r[0]}${r[1]?' ('+r[1]+')':''}</h3><table><tr><th>Negyedév</th><th>Vang.</th><th>BlackR.</th><th>St.St.</th><th>Össz.</th><th>Δ</th>${r[3]?'<th>Ár $</th><th>Ár Δ%</th>':''}</tr>`;
+ const q=D.q;let h=`<h3>${r[0]}${r[1]?' ('+r[1]+')':''}</h3>${prof(r)}<table><tr><th>Negyedév</th><th>Vang.</th><th>BlackR.</th><th>St.St.</th><th>Össz.</th><th>Δ</th>${r[3]?'<th>Ár $</th><th>Ár Δ%</th>':''}</tr>`;
  r[2].forEach((p,i)=>{if(!p)return;const s=p[0]+p[1]+p[2];let d='';const pr=i>0?r[2][i-1]:null;if(pr){const ds=s-(pr[0]+pr[1]+pr[2]);d=`<span class="${ds>0.005?'up':ds<-0.005?'dn':''}">${ds>0?'+':''}${f2(ds)}</span>`}
   h+=`<tr><td>${fq(q[i])}</td><td>${f2(p[0])}</td><td>${f2(p[1])}</td><td>${f2(p[2])}</td><td><b>${f2(s)}</b></td><td>${d}</td>${r[3]?px(r,i):''}</tr>`});
  h+='</table><div class="note" style="margin-top:6px">A Δ százalékpontban az előző negyedévhez képest; az ár a negyedév végi záróár (Yahoo Finance). Az index-alapok állománya a részvény-kibocsátással és az index-összetétellel is változik, ezért a mozgás önmagában nem döntés.</div>';
  const el=$('det');el.innerHTML=h;el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'start'});
 }
+fetch('profilok.json').then(r=>r.json()).then(d=>{PR=d}).catch(()=>{});
 fetch('tulajdon.json').then(r=>r.json()).then(d=>{D=d;
  $('tiles').innerHTML=`<div class="tile"><b>${d.n}</b><span>cég</span></div><div class="tile"><b>${f1(d.median)}%</b><span>medián (3 együtt)</span></div><div class="tile"><b>${f1(d.over20)}%</b><span>cégnél 20% felett</span></div>`;
  $('sorts').innerHTML=SORTS.map(s=>`<span class="chip${s[0]===sort?' on':''}" data-s="${s[0]}">${s[1]}</span>`).join('');
