@@ -54,7 +54,7 @@ fetch('tulajdon.json').then(r=>r.json()).then(D=>{
  });
  $('st').innerHTML=html;
  // vonaldiagram
- const W=340,H=170,L=30,R=8,T=8,B=22;
+ const W=340,H=170,L=30,R=22,T=8,B=22;
  const all=series.flatMap(s=>s[1]).filter(x=>x!=null),mn=Math.floor(Math.min(...all)-1),mx=Math.ceil(Math.max(...all)+1);
  const X=i=>L+(W-L-R)*i/(nq-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
  let svg=`<svg viewBox="0 0 ${W} ${H}">`;
