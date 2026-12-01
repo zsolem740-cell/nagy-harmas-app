@@ -18,6 +18,7 @@ canvas{width:100%;display:block;touch-action:none;cursor:grab;max-width:640px;ma
 #info .kp{margin:8px 0;background:#1b2d60;border-radius:10px;padding:2px 10px}#info .kp>summary{cursor:pointer;color:#e9c46a;font-weight:700;padding:8px 0}
 #info .kp details{border-top:1px solid #2b3a6e;padding:4px 0}#info .kp details>summary{cursor:pointer;color:#e8ecf8;font-weight:600;padding:5px 0}
 #info .kr{margin:4px 0 8px;font-size:12.5px;line-height:1.4}#info .kr b{color:#e9c46a}#info .kr sup{color:#9aa7cc}#info .kt{font-size:11px;margin-left:4px;padding:0 5px;border-radius:5px;background:#0e1a3d;color:#9aa7cc}
+#info .hx{float:right;cursor:pointer;color:#9aa7cc;padding:0 8px;font-size:16px}#info .hr{margin:5px 0;font-size:12.5px;line-height:1.4;overflow:hidden}#info .hr a{color:#6fa8ff}#info .hd{color:#9aa7cc;font-size:11px}
 #info .ki{color:#9aa7cc;font-size:12px;margin:6px 0}#info .ks a{color:#6fa8ff}#info .ks div{font-size:12px;margin:3px 0}
 #info .e{margin-top:5px}
 #info .s{font-size:12px;color:#7d8bb3}
@@ -193,10 +194,26 @@ const sd=mk('details');sd.appendChild(mk('summary',null,'Források'));const sw=m
 sd.appendChild(sw);root.appendChild(sd);
 if(k.u)root.appendChild(mk('div','ki','Összegyűjtve: '+k.u));
 box.appendChild(root)}
+let HIR=[];const HALIAS={ev_amazon:'oa_amazon',au_kia:'au_hmc'};
+fetch('hirek.json').then(r=>r.json()).then(x=>{HIR=x.items||[];if(sel)info()}).catch(()=>{});
+function hirX(){try{return JSON.parse(localStorage.getItem('nh_hx')||'[]')}catch(e){return[]}}
+function hirSave(a){try{localStorage.setItem('nh_hx',JSON.stringify(a.slice(-500)))}catch(e){}}
+function hirPanel(box){const id=HALIAS[sel]||sel,x=hirX(),now=Date.now();
+const it=HIR.filter(h=>h.id===id&&x.indexOf(h.l)<0&&now-Date.parse(h.d)<30*864e5&&/^https:\/\//.test(h.l));if(!it.length)return;
+const root=document.createElement('details');root.className='kp';const sm=document.createElement('summary');root.appendChild(sm);
+const cnt=()=>{sm.textContent='Friss hírek ('+root.querySelectorAll('.hr').length+') · automatikus, 30 napig'};
+it.forEach(h=>{const r=document.createElement('div');r.className='hr';
+const b=document.createElement('span');b.className='hx';b.textContent='×';b.title='Törlés';
+b.onclick=()=>{const a=hirX();a.push(h.l);hirSave(a);r.remove();cnt()};r.appendChild(b);
+const d=document.createElement('div');d.className='hd';d.textContent=h.d;r.appendChild(d);
+const a=document.createElement('a');a.textContent=h.t;a.href=h.l;a.target='_blank';a.rel='noopener noreferrer';r.appendChild(a);root.appendChild(r)});
+const all=document.createElement('div');all.className='ki';all.style.cursor='pointer';all.textContent='Mind törlése ezeknél a híreknél';
+all.onclick=()=>{const a=hirX();it.forEach(h=>a.push(h.l));hirSave(a);root.remove()};root.appendChild(all);
+cnt();box.appendChild(root)}
 function info(){
 const n=N[sel],box=document.getElementById('info');box.textContent='';
 const h=document.createElement('div');h.style.fontWeight='600';h.textContent=n.n+' · '+GN[n.g];box.appendChild(h);
-const p=document.createElement('div');p.style.color='#9aa7cc';p.textContent=n.t;box.appendChild(p);kapPanel(box);
+const p=document.createElement('div');p.style.color='#9aa7cc';p.textContent=n.t;box.appendChild(p);kapPanel(box);hirPanel(box);
 E.forEach(e=>{if(e[0]!==sel&&e[1]!==sel)return;
 const d=document.createElement('div');d.className='e';
 const o=e[0]===sel?N[e[1]].n:N[e[0]].n;
