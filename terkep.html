@@ -199,14 +199,15 @@ let HIR=[];const HALIAS={ev_amazon:'oa_amazon',au_kia:'au_hmc'};
 fetch('hirek.json').then(r=>r.json()).then(x=>{HIR=x.items||[];if(sel)info()}).catch(()=>{});
 function hirX(){try{return JSON.parse(localStorage.getItem('nh_hx')||'[]')}catch(e){return[]}}
 function hirSave(a){try{localStorage.setItem('nh_hx',JSON.stringify(a.slice(-500)))}catch(e){}}
+const HAL={p:'pletyka',t:'tárgyalás',b:'bejelentett',l:'lezárt',e:'elhalt'};
 function hirPanel(box){const id=HALIAS[sel]||sel,x=hirX(),now=Date.now();
 const it=HIR.filter(h=>h.id===id&&x.indexOf(h.l)<0&&now-Date.parse(h.d)<30*864e5&&/^https:\/\//.test(h.l));if(!it.length)return;
 const root=document.createElement('details');root.className='kp';const sm=document.createElement('summary');root.appendChild(sm);
-const cnt=()=>{sm.textContent='Friss hírek ('+root.querySelectorAll('.hr').length+') · automatikus, 30 napig'};
-it.forEach(h=>{const r=document.createElement('div');r.className='hr';
+const cnt=()=>{const f=it.filter(h=>(h.a==='p'||h.a==='t')&&root.contains(h._r)).length;sm.textContent='Friss hírek ('+root.querySelectorAll('.hr').length+') · automatikus, 30 napig'+(f?' · korai jel: '+f:'')};
+it.forEach(h=>{const r=document.createElement('div');r.className='hr';h._r=r;
 const b=document.createElement('span');b.className='hx';b.textContent='×';b.title='Törlés';
 b.onclick=()=>{const a=hirX();a.push(h.l);hirSave(a);r.remove();cnt()};r.appendChild(b);
-const d=document.createElement('div');d.className='hd';d.textContent=h.d;r.appendChild(d);
+const d=document.createElement('div');d.className='hd';d.textContent=h.d+(HAL[h.a]?' · '+HAL[h.a]:'');if(h.a==='p'||h.a==='t')d.style.color='#e6b84d';r.appendChild(d);
 const a=document.createElement('a');a.textContent=h.t;a.href=h.l;a.target='_blank';a.rel='noopener noreferrer';r.appendChild(a);root.appendChild(r)});
 const all=document.createElement('div');all.className='ki';all.style.cursor='pointer';all.textContent='Mind törlése ezeknél a híreknél';
 all.onclick=()=>{const a=hirX();it.forEach(h=>a.push(h.l));hirSave(a);root.remove()};root.appendChild(all);
