@@ -2,7 +2,7 @@
  "meta": {
   "csomopont": 508,
   "el": 729,
-  "hivatalos_el": 346,
+  "hivatalos_el": 349,
   "megjegyzes": "B3 = us szuper-csomópont; minimum = hiányzó komponens; nominee = japán trust bankok/custody; vegyes alap: Stellantis/VW szavazat, B3 tőke; számított = a gráfból levezetett",
   "kor": 11,
   "ai_reteg": {
@@ -86,8 +86,8 @@
      "cegek": 33,
      "lefedett": 19,
      "lefedettseg_pct": 58,
-     "kozvetlen_atlag_pct": 2.51,
-     "E_atlag_pct": 2.86,
+     "kozvetlen_atlag_pct": 3.13,
+     "E_atlag_pct": 3.52,
      "kozvetett_tobblet_db": 10
     },
     "OpenAI-Anthropic csomó": {
@@ -95,7 +95,7 @@
      "lefedett": 3,
      "lefedettseg_pct": 50,
      "kozvetlen_atlag_pct": 2.11,
-     "E_atlag_pct": 3.2,
+     "E_atlag_pct": 3.77,
      "kozvetett_tobblet_db": 2
     },
     "fémek": {
@@ -156,6 +156,11 @@
      "E_pct": 7.23
     },
     {
+     "nev": "OpenAI",
+     "kozvetlen_pct": 0,
+     "E_pct": 5.42
+    },
+    {
      "nev": "Stellantis Figueruelas (Zaragoza) - Leapmotor B10",
      "kozvetlen_pct": 0,
      "E_pct": 5.38
@@ -171,29 +176,24 @@
      "E_pct": 4.8
     },
     {
+     "nev": "Anthropic",
+     "kozvetlen_pct": 0,
+     "E_pct": 4.55
+    },
+    {
      "nev": "Rheinmetall Hungary Zrt. (Lynx-gyár)",
      "kozvetlen_pct": 0,
      "E_pct": 4.41
     },
     {
-     "nev": "OpenAI",
-     "kozvetlen_pct": 0,
-     "E_pct": 3.86
-    },
-    {
      "nev": "Leapmotor International (LPMI)",
      "kozvetlen_pct": 0,
      "E_pct": 3.27
-    },
-    {
-     "nev": "Rosneft",
-     "kozvetlen_pct": 0,
-     "E_pct": 2.86
     }
    ],
    "iter": 4,
    "kepletek": "E_j = d_j + Σ_i E_i·w_ij; R_s = ΣE_j/N_s; L_s = (E_j>0 cégek)/N_s",
-   "megj": "Csak cégek, max 6 kör, csak w>0 tulajdoni élek. Új ágazatok: \"fogyasztói lánc\" (fc_, 29 cég, 28 lefedett) és \"egészségügy\" (hc_, 17 cég, 15 lefedett); az alapítványok, családi holdingok, állami/nyugdíjalapok és a duplikált hc_bayer kizárva. A lefedettség itt 97% / 88%, mert szinte minden cégnek van közvetlen B3-éle, a közvetett többlet csak L'Oréal (+2,0), Sanofi (+0,45) és Bunge (+2,08). A korábbi ágazatok megjegyzései érvényesek (befektető-csomópontok, Ford Almussafes függő ügylet). nh-v34 frissítés: az OpenAI-Anthropic csomó közvetlen átlaga 0 -> 2,11 (Amazon 12,67), E 0,35 -> 3,20 (OpenAI 3,86, Anthropic 2,67; lefedett 1 -> 3); az AI ágazat E-átlaga 1,33 -> 2,86, az autóé 2,48 -> 2,73 (GM 20,97, Kia +1,54)."
+   "megj": "Csak cégek, max 6 kör, csak w>0 tulajdoni élek. Új ágazatok: \"fogyasztói lánc\" (fc_, 29 cég, 28 lefedett) és \"egészségügy\" (hc_, 17 cég, 15 lefedett); az alapítványok, családi holdingok, állami/nyugdíjalapok és a duplikált hc_bayer kizárva. A lefedettség itt 97% / 88%, mert szinte minden cégnek van közvetlen B3-éle, a közvetett többlet csak L'Oréal (+2,0), Sanofi (+0,45) és Bunge (+2,08). A korábbi ágazatok megjegyzései érvényesek (befektető-csomópontok, Ford Almussafes függő ügylet). nh-v34 frissítés: az OpenAI-Anthropic csomó közvetlen átlaga 0 -> 2,11 (Amazon 12,67), E 0,35 -> 3,77 (OpenAI 5,43, Anthropic 4,55; lefedett 1 -> 3); az AI ágazat E-átlaga 1,33 -> 3,52, az autóé 2,48 -> 2,73 (GM 20,97, Kia +1,54)."
   },
   "fem_reteg": {
    "csomopont": 62,
@@ -257,7 +257,7 @@
     "arany": "5,2-7,2x (alsó korlát; GW-ban megadott szerződések nincsenek számszerűsítve)"
    },
    "megj": "OpenAI-Anthropic tőkecsomó: 23 oa_ csomópont + meglévő csomópontokra mutató élek",
-   "nh_v34": "us->Microsoft 14,78, Amazon 12,67 (official), Alphabet 6,1 (A-osztály), Nvidia 20,82, Oracle 13,25: az OpenAI/Anthropic B3 look-through 3,86 / 2,67"
+   "nh_v34": "us->Microsoft 21,29, Amazon 12,67, Alphabet 20,16 (A-osztály), Nvidia 20,74 (mind hivatalos 13F-HR/proxy, nh-v38), Oracle 13,25 (hiv. 0): az OpenAI/Anthropic B3 look-through 5,43 / 4,55"
   },
   "fc_reteg": {
    "csomopont": 44,
@@ -281,10 +281,10 @@
    "megj": "az fc_loreal->hc_sanofi kereszt-él az egészségügyi rétegnél számolva; hc_bayer duplikátum (ALT)"
   },
   "nh_v34": {
-   "valtozas": "us->Amazon 12,67 (official), Alphabet 6,1, Oracle 13,25, NVIDIA 20,82, Microsoft 14,78 (előtte 7,48), GM 20,97 official (előtte 13,5), Hyundai->Kia 35,17, NEC 8,47 official (2,09 és duplikátum törölve)",
-   "ai_b3_atlag": "4,4 -> 7,5",
+   "valtozas": "us->Amazon 12,67 (official), Alphabet 20,16 (A-osztály; nh-v34 6,1), Oracle 13,25, NVIDIA 20,74 (nh-v34 20,82), Microsoft 21,29 (nh-v34 14,78; eredetileg 7,48); Nvidia/Microsoft/Alphabet nh-v38-ban hivatalos, GM 20,97 official (előtte 13,5), Hyundai->Kia 35,17, NEC 8,47 official (2,09 és duplikátum törölve)",
+   "ai_b3_atlag": "4,4 -> 9,4",
    "auto_b3_atlag": "7,5 -> 8,2",
-   "hivatalos": "343/723 (47,4%) -> 346/727 (47,6%)"
+   "hivatalos": "343/723 (47,4%) -> 349/727 (48,0%)"
   }
  },
  "top_exposure": [
@@ -550,6 +550,16 @@
   },
   {
    "rank": 27,
+   "id": "ai_me_microsoft",
+   "nev": "Microsoft",
+   "b3_pct": 21.29,
+   "komponensek": "BR 8,18 + VCM 6,55 + VPM 2,25 + SS 4,32 (SEC 13F-HR 2026.09.30; nevező 10-Q)",
+   "tipus": "összeg (B+V+SS), 13F-HR",
+   "hivatalos": true,
+   "megjegyzes": "nh-v38: hivatalos (előtte 14,78 / 7,48). OpenAI 24% tulajdonos: B3 look-through 5,11 pp."
+  },
+  {
+   "rank": 28,
    "id": "au_gm",
    "nev": "General Motors",
    "b3_pct": 20.97,
@@ -559,7 +569,7 @@
    "megjegyzes": "GM 2026 proxy (SEC): a Vanguard-rész most nevesítve (előtte 13,5, Vanguard hiányzott)."
   },
   {
-   "rank": 28,
+   "rank": 29,
    "id": "fc_bunge",
    "nev": "Bunge Global SA",
    "b3_pct": 20.87,
@@ -569,17 +579,17 @@
    "megjegyzes": "Fő más tulajdonos: Glencore plc 17,07; CPP Investments 13,66."
   },
   {
-   "rank": 29,
+   "rank": 30,
    "id": "ai_nvidia",
    "nev": "NVIDIA",
-   "b3_pct": 20.82,
-   "komponensek": "BR 8,05 + VCM 6,39 + VPM 2,13 + SS 4,25 (13F 2026.09.30)",
-   "tipus": "összeg (B+V+SS), 13F",
-   "hivatalos": false,
-   "megjegyzes": "Proxy: BR 7,43 (13G/A 2023) + VCM 7,31; 13F-aggregátor. OpenAI és Anthropic befektető/szállító."
+   "b3_pct": 20.74,
+   "komponensek": "BR 8,02 + VCM 6,37 + VPM 2,12 + SS 4,24 (SEC 13F-HR 2026.09.30; nevező 10-Q)",
+   "tipus": "összeg (B+V+SS), 13F-HR",
+   "hivatalos": true,
+   "megjegyzes": "nh-v38: hivatalos (előtte 20,82 aggregátor, official 0). OpenAI és Anthropic befektető/szállító."
   },
   {
-   "rank": 30,
+   "rank": 31,
    "id": "fc_ko",
    "nev": "Coca-Cola Company",
    "b3_pct": 20.21,
@@ -589,7 +599,17 @@
    "megjegyzes": "Fő más tulajdonos: Berkshire Hathaway 9,29."
   },
   {
-   "rank": 31,
+   "rank": 32,
+   "id": "ai_me_google",
+   "nev": "Alphabet (Google)",
+   "b3_pct": 20.16,
+   "komponensek": "BR 7,82 + VCM 6,56 + VPM 1,65 + SS 4,13 (A-osztály, SEC 13F-HR 2026.09.30; nevező 10-Q)",
+   "tipus": "összeg (B+V+SS), A-osztály-alap, 13F-HR",
+   "hivatalos": true,
+   "megjegyzes": "nh-v38: hivatalos (előtte 6,1, csak BR). A-osztály-alap: az Anthropic-beli 13,4% Class N. Anthropic: B3 look-through 2,70 pp."
+  },
+  {
+   "rank": 33,
    "id": "hc_lly",
    "nev": "Eli Lilly",
    "b3_pct": 20,
@@ -599,7 +619,7 @@
    "megjegyzes": "Fő más tulajdonos: Lilly Endowment 9,8."
   },
   {
-   "rank": 32,
+   "rank": 34,
    "id": "mt_fcx",
    "nev": "Freeport-McMoRan",
    "b3_pct": 19.7,
@@ -609,7 +629,7 @@
    "megjegyzes": "Proxy: BR 6,2; V 13G 7,49."
   },
   {
-   "rank": 33,
+   "rank": 35,
    "id": "cf_xom",
    "nev": "Exxon Mobil (13F)",
    "b3_pct": 19.51,
@@ -619,7 +639,7 @@
    "megjegyzes": "Aggregátor; 3 pp-pal alacsonyabb a \"Exxon · Chevron\" csomópont Exxon-adatánál (22,4)."
   },
   {
-   "rank": 34,
+   "rank": 36,
    "id": "mt_lynas",
    "nev": "Lynas Rare Earths",
    "b3_pct": 19.5,
@@ -629,7 +649,7 @@
    "megjegyzes": "Az SS+BR rész elsődleges (ASX), a V aggregátor."
   },
   {
-   "rank": 35,
+   "rank": 37,
    "id": "fc_khc",
    "nev": "Kraft Heinz",
    "b3_pct": 19.23,
@@ -639,7 +659,7 @@
    "megjegyzes": "Fő más tulajdonos: Berkshire Hathaway 27,45."
   },
   {
-   "rank": 36,
+   "rank": 38,
    "id": "fc_el",
    "nev": "Estée Lauder Companies",
    "b3_pct": 18.17,
@@ -649,7 +669,7 @@
    "megjegyzes": "Fő más tulajdonos: LAL Family Corp. 60,6. Osztály-alap (A)."
   },
   {
-   "rank": 37,
+   "rank": 39,
    "id": "gs_uamy",
    "nev": "United States Antimony Corp",
    "b3_pct": 17.5,
@@ -659,7 +679,7 @@
    "megjegyzes": "13G-k, de Vanguard aggregátor; az USA egyik két antimon-olvasztója (DLA IDIQ max 245 M$ szerződés: nem tulajdon)."
   },
   {
-   "rank": 38,
+   "rank": 40,
    "id": "mt_ef",
    "nev": "Energy Fuels",
    "b3_pct": 16.9,
@@ -669,7 +689,7 @@
    "megjegyzes": "Proxy: csak Global X 5,49 5%+."
   },
   {
-   "rank": 39,
+   "rank": 41,
    "id": "fc_unilever",
    "nev": "Unilever PLC",
    "b3_pct": 16.17,
@@ -679,7 +699,7 @@
    "megjegyzes": "Nincs nevesített irányító blokk."
   },
   {
-   "rank": 40,
+   "rank": 42,
    "id": "mt_rio",
    "nev": "Rio Tinto",
    "b3_pct": 14.8,
@@ -689,17 +709,7 @@
    "megjegyzes": "Elsődleges értesítések plc/Limited alapja eltér (Limited: SS 10,80, BR 7,01, V 6,51). Chinalco 14,02 (állami) külön."
   },
   {
-   "rank": 41,
-   "id": "ai_me_microsoft",
-   "nev": "Microsoft",
-   "b3_pct": 14.78,
-   "komponensek": "VCM 7,48 (13G 2026.04) + BR 7,30 (13G/A 2024.02); SS n.a.",
-   "tipus": "összeg (B+V), SS hiányzik: MINIMUM",
-   "hivatalos": false,
-   "megjegyzes": "Proxy másodlagos idézetből; OpenAI 24% tulajdonos: B3 look-through 3,55 pp."
-  },
-  {
-   "rank": 42,
+   "rank": 43,
    "id": "oil_bp",
    "nev": "BP",
    "b3_pct": 14.46,
@@ -709,7 +719,7 @@
    "megjegyzes": "20-F 2025. A DTR5 szerint BR csak 7,37% (eltérő forrás)."
   },
   {
-   "rank": 43,
+   "rank": 44,
    "id": "oil_shell",
    "nev": "Shell",
    "b3_pct": 14.25,
@@ -719,7 +729,7 @@
    "megjegyzes": "Aggregátor; hivatalos DTR5 bejelentés nem volt."
   },
   {
-   "rank": 44,
+   "rank": 45,
    "id": "bae",
    "nev": "BAE Systems",
    "b3_pct": 14.23,
@@ -729,7 +739,7 @@
    "megjegyzes": "Javítva (korábban ~15): az érték most egyezik a komponensek összegével. Aggregátor."
   },
   {
-   "rank": 45,
+   "rank": 46,
    "id": "ai_oracle",
    "nev": "Oracle",
    "b3_pct": 13.25,
@@ -739,7 +749,7 @@
    "megjegyzes": "Ellison 38,2; proxy: nincs 5% feletti B3. OpenAI-szállító (Stargate)."
   },
   {
-   "rank": 46,
+   "rank": 47,
    "id": "cf_gd",
    "nev": "General Dynamics",
    "b3_pct": 13.2,
@@ -749,7 +759,7 @@
    "megjegyzes": "A \"USA fegyvergyártók\" él forrásszövege GD-re ~20%-ot említ: ha igaz, SS ~6,8 pp (számított, nem adat)."
   },
   {
-   "rank": 47,
+   "rank": 48,
    "id": "oa_amazon",
    "nev": "Amazon",
    "b3_pct": 12.67,
@@ -759,7 +769,7 @@
    "megjegyzes": "Vegyes dátum. OpenAI 50 Mrd USD, Anthropic 14,6%: B3 look-through 1,85 pp az Anthropicban."
   },
   {
-   "rank": 48,
+   "rank": 49,
    "id": "hc_nvs",
    "nev": "Novartis",
    "b3_pct": 12.4,
@@ -769,7 +779,7 @@
    "megjegyzes": "Fő más tulajdonos: UBS Group 7,3; Norges Bank 2,2."
   },
   {
-   "rank": 49,
+   "rank": 50,
    "id": "fc_wmt",
    "nev": "Walmart",
    "b3_pct": 12.3,
@@ -779,7 +789,7 @@
    "megjegyzes": "Fő más tulajdonos: Walton család 44,21."
   },
   {
-   "rank": 50,
+   "rank": 51,
    "id": "oil_glencore",
    "nev": "Glencore",
    "b3_pct": 12.17,
@@ -789,7 +799,7 @@
    "megjegyzes": "Éves jelentés 2025."
   },
   {
-   "rank": 51,
+   "rank": 52,
    "id": "fc_danone",
    "nev": "Danone S.A.",
    "b3_pct": 11.86,
@@ -799,7 +809,7 @@
    "megjegyzes": "Fő más tulajdonos: Capital Group 5,01; Norges Bank 2,69."
   },
   {
-   "rank": 52,
+   "rank": 53,
    "id": "hc_sanofi",
    "nev": "Sanofi",
    "b3_pct": 11.8,
@@ -809,7 +819,7 @@
    "megjegyzes": "Fő más tulajdonos: L'Oréal S.A. 7,27."
   },
   {
-   "rank": 53,
+   "rank": 54,
    "id": "ev_tesla",
    "nev": "Tesla",
    "b3_pct": 10.3,
@@ -819,7 +829,7 @@
    "megjegyzes": "Az él a proxy-értéket mutatja."
   },
   {
-   "rank": 54,
+   "rank": 55,
    "id": "fc_ntr",
    "nev": "Nutrien Ltd.",
    "b3_pct": 10.2,
@@ -829,7 +839,7 @@
    "megjegyzes": "Nincs nevesített irányító blokk."
   },
   {
-   "rank": 55,
+   "rank": 56,
    "id": "fc_nestle",
    "nev": "Nestlé S.A.",
    "b3_pct": 9.94,
@@ -839,7 +849,7 @@
    "megjegyzes": "Fő más tulajdonos: UBS Group 5,547; Norges Bank 3,01."
   },
   {
-   "rank": 56,
+   "rank": 57,
    "id": "oil_total",
    "nev": "TotalEnergies",
    "b3_pct": 9.5,
@@ -849,7 +859,7 @@
    "megjegyzes": "Mindkét komponens megerősítetlen; a térkép két élként rajzolja, összeadva 9,5."
   },
   {
-   "rank": 57,
+   "rank": 58,
    "id": "hc_roche",
    "nev": "Roche Holding",
    "b3_pct": 9.46,
@@ -859,7 +869,7 @@
    "megjegyzes": "Fő más tulajdonos: Hoffmann/Oeri családi szavazati pool 64,97."
   },
   {
-   "rank": 58,
+   "rank": 59,
    "id": "fc_ahold",
    "nev": "Ahold Delhaize",
    "b3_pct": 9.03,
@@ -869,7 +879,7 @@
    "megjegyzes": "Fő más tulajdonos: Norges Bank 3,08."
   },
   {
-   "rank": 59,
+   "rank": 60,
    "id": "jp_nec",
    "nev": "NEC",
    "b3_pct": 8.47,
@@ -879,7 +889,7 @@
    "megjegyzes": "Hivatalos EDINET-forrás; a 2,09-es duplikátum törölve (nh-v34), az ütközés megoldva."
   },
   {
-   "rank": 60,
+   "rank": 61,
    "id": "gs_resonac",
    "nev": "Resonac Holdings",
    "b3_pct": 8.24,
@@ -889,7 +899,7 @@
    "megjegyzes": "Mellette Master Trust 14,78 + Custody Bank 8,79 (nominee) + Capital 13,94 (hiv.)."
   },
   {
-   "rank": 61,
+   "rank": 62,
    "id": "hc_novo",
    "nev": "Novo Nordisk",
    "b3_pct": 7.88,
@@ -899,7 +909,7 @@
    "megjegyzes": "Fő más tulajdonos: Novo Nordisk Alapítvány / Novo Holdings A/S 28,1."
   },
   {
-   "rank": 62,
+   "rank": 63,
    "id": "fc_bayer",
    "nev": "Bayer AG",
    "b3_pct": 7.84,
@@ -909,7 +919,7 @@
    "megjegyzes": "Nincs nevesített irányító blokk."
   },
   {
-   "rank": 63,
+   "rank": 64,
    "id": "mt_iluka",
    "nev": "Iluka",
    "b3_pct": 7.82,
@@ -919,7 +929,7 @@
    "megjegyzes": "BR/V nem lépte át az 5%-ot."
   },
   {
-   "rank": 64,
+   "rank": 65,
    "id": "kr_rotem",
    "nev": "Hyundai Rotem",
    "b3_pct": 7.62,
@@ -929,7 +939,7 @@
    "megjegyzes": "Investing.com."
   },
   {
-   "rank": 65,
+   "rank": 66,
    "id": "gs_ppta",
    "nev": "Perpetua Resources",
    "b3_pct": 7.6,
@@ -939,7 +949,7 @@
    "megjegyzes": "Paulson 26 (proxy). EXIM 2,9 Mrd$ hitel, DoD ~87 M$: nem tulajdon."
   },
   {
-   "rank": 66,
+   "rank": 67,
    "id": "rhm",
    "nev": "Rheinmetall",
    "b3_pct": 7.33,
@@ -949,7 +959,7 @@
    "megjegyzes": "WpHG 2026-03-04; V és SS nincs."
   },
   {
-   "rank": 67,
+   "rank": 68,
    "id": "ai_naver",
    "nev": "Naver (HyperCLOVA X)",
    "b3_pct": 7.31,
@@ -959,7 +969,7 @@
    "megjegyzes": "+ NPS 9,49-9,60 állami; NVIDIA ~4,1 (új tőke 2026.11)."
   },
   {
-   "rank": 68,
+   "rank": 69,
    "id": "mt_anglo",
    "nev": "Anglo American",
    "b3_pct": 7.21,
@@ -969,7 +979,7 @@
    "megjegyzes": "Éves jelentés 2025; V/SS <3%."
   },
   {
-   "rank": 69,
+   "rank": 70,
    "id": "jp_mhi",
    "nev": "Mitsubishi Heavy Industries",
    "b3_pct": 7.06,
@@ -979,7 +989,7 @@
    "megjegyzes": "EDINET változásjelentés 2026.02.27."
   },
   {
-   "rank": 70,
+   "rank": 71,
    "id": "w_saab",
    "nev": "Saab",
    "b3_pct": 7.0,
@@ -989,7 +999,7 @@
    "megjegyzes": "Governance report 2025."
   },
   {
-   "rank": 71,
+   "rank": 72,
    "id": "fc_yara",
    "nev": "Yara International",
    "b3_pct": 6.9,
@@ -999,7 +1009,7 @@
    "megjegyzes": "Fő más tulajdonos: Norvég állam 36,21; Folketrygdfondet 6,1."
   },
   {
-   "rank": 72,
+   "rank": 73,
    "id": "hu_otp",
    "nev": "OTP Bank",
    "b3_pct": 6.66,
@@ -1009,7 +1019,7 @@
    "megjegyzes": "Aggregátor; az OTP IR nem említi."
   },
   {
-   "rank": 73,
+   "rank": 74,
    "id": "fc_coty",
    "nev": "Coty Inc.",
    "b3_pct": 6.4,
@@ -1019,7 +1029,7 @@
    "megjegyzes": "Fő más tulajdonos: JAB Holding 51,3."
   },
   {
-   "rank": 74,
+   "rank": 75,
    "id": "jp_fujitsu",
    "nev": "Fujitsu",
    "b3_pct": 6.32,
@@ -1029,7 +1039,7 @@
    "megjegyzes": "Fujitsu IR 2026.03.31; BR/V 5%-os bejelentés nincs."
   },
   {
-   "rank": 75,
+   "rank": 76,
    "id": "jp_ihi",
    "nev": "IHI",
    "b3_pct": 6.25,
@@ -1039,7 +1049,7 @@
    "megjegyzes": "EDINET 2026.10.15 (közvetítővel)."
   },
   {
-   "rank": 76,
+   "rank": 77,
    "id": "jp_melco",
    "nev": "Mitsubishi Electric",
    "b3_pct": 6.2,
@@ -1049,7 +1059,7 @@
    "megjegyzes": "IR 2026.09.30."
   },
   {
-   "rank": 77,
+   "rank": 78,
    "id": "ev_rivian",
    "nev": "Rivian",
    "b3_pct": 6.2,
@@ -1059,7 +1069,7 @@
    "megjegyzes": "A proxy-tábla 5,4%, a 13G újabb: 6,2."
   },
   {
-   "rank": 78,
+   "rank": 79,
    "id": "mt_almonty",
    "nev": "Almonty",
    "b3_pct": 6.1,
@@ -1067,16 +1077,6 @@
    "tipus": "összeg (B+V+SS)",
    "hivatalos": false,
    "megjegyzes": "13F aggr.; Fidelity 11,1 külön."
-  },
-  {
-   "rank": 79,
-   "id": "ai_me_google",
-   "nev": "Alphabet (Google)",
-   "b3_pct": 6.1,
-   "komponensek": "csak BR 6,1 az A-osztályból (2,5% szavazat)",
-   "tipus": "csak BlackRock, A-osztály: MINIMUM",
-   "hivatalos": false,
-   "megjegyzes": "Proxy másodlagos idézetből; Vanguard-egység nincs listázva. Anthropic 13,4%: B3 look-through 0,82 pp."
   },
   {
    "rank": 80,
@@ -2117,14 +2117,14 @@
    },
    {
     "nev": "Anthropic",
-    "reszletek": "Amazon 14,6 + Google 13,4 = 28,0 nevesített (tőke, szavazat nélküli Class N); Founder LLC 50,1% szavazat (Class F); LTBT 4/7 igazgató; B3 look-through 2,67 (Amazon 12,67 x 0,146 + Alphabet A 6,1 x 0,134)",
+    "reszletek": "Amazon 14,6 + Google 13,4 = 28,0 nevesített (tőke, szavazat nélküli Class N); Founder LLC 50,1% szavazat (Class F); LTBT 4/7 igazgató; B3 look-through 2,67 (Amazon 12,67 x 0,146 + Alphabet A 20,16 x 0,134)",
     "b3_plus_allam_pct": 0.0,
     "statusz": "nevesített stratégiai blokk 28; irányítás szavazati, nem tőke"
    },
    {
     "nev": "Microsoft (OpenAI-tulajdonos)",
-    "reszletek": "B3: VCM 7,48 + BR 7,30 (SS n.a.) = 14,78 minimum; OpenAI-ben 24% -> 3,55 pp B3 look-through",
-    "b3_plus_allam_pct": 14.78,
+    "reszletek": "B3: BR 8,18 + VCM 6,55 + VPM 2,25 + SS 4,32 = 21,29 (13F-HR, hivatalos); OpenAI-ben 24% -> 5,11 pp B3 look-through",
+    "b3_plus_allam_pct": 21.29,
     "statusz": "<30 (csak Vanguard)"
    },
    {
@@ -2279,8 +2279,8 @@
    },
    {
     "nev": "NVIDIA",
-    "reszletek": "B3 20,82 (13F: BR 8,05 + V 8,52 + SS 4,25); nincs irányító blokk; OpenAI 30 Mrd, Anthropic 10-20 Mrd USD befektető",
-    "b3_plus_allam_pct": 20.82,
+    "reszletek": "B3 20,74 (13F-HR: BR 8,02 + V 8,49 + SS 4,24, hivatalos); nincs irányító blokk; OpenAI 30 Mrd, Anthropic 10-20 Mrd USD befektető",
+    "b3_plus_allam_pct": 20.74,
     "statusz": "<30 (csak B3)"
    },
    {
@@ -2403,7 +2403,7 @@
   "orszag": [
    {
     "orszag": "USA",
-    "b3_atlag": 19.5,
+    "b3_atlag": 20.0,
     "allam_atlag": 1.8,
     "csalad_atlag": 5.8,
     "b3_adatos_ceg": 46,
@@ -2739,6 +2739,15 @@
     "db_30_felett": 4
    },
    {
+    "agazat": "AI-labor/infra",
+    "ceg": 30,
+    "b3_adatos": 11,
+    "b3_atlag": 9.4,
+    "allam_atlag": 3.5,
+    "csalad_atlag": 0.0,
+    "db_30_felett": 1
+   },
+   {
     "agazat": "autóipar (OEM)",
     "ceg": 18,
     "b3_adatos": 11,
@@ -2746,15 +2755,6 @@
     "allam_atlag": 12.6,
     "csalad_atlag": 15.8,
     "db_30_felett": 3
-   },
-   {
-    "agazat": "AI-labor/infra",
-    "ceg": 30,
-    "b3_adatos": 11,
-    "b3_atlag": 7.5,
-    "allam_atlag": 3.5,
-    "csalad_atlag": 0.0,
-    "db_30_felett": 1
    },
    {
     "agazat": "fegyveripar",
@@ -3183,14 +3183,14 @@
    },
    {
     "mit": "OpenAI: B3 look-through (E_j = d_j + Σ E_i·w_ij)",
-    "pp": 3.86,
-    "kepletek": "0,24 x 14,78 (Microsoft: VCM 7,48 + BR 7,30) + 0,13 x 2,42 (SoftBank, SSBT letét) + 0,26 x 0 (Foundation); ALSÓ korlát: Microsoft SS, Nvidia/Amazon OpenAI-részesedése (% n.a.) hiányzik",
+    "pp": 5.43,
+    "kepletek": "0,24 x 21,29 (Microsoft: BR 8,18 + VCM 6,55 + VPM 2,25 + SS 4,32; 13F-HR) + 0,13 x 2,42 (SoftBank, SSBT letét) + 0,26 x 0 (Foundation); ALSÓ korlát: Nvidia/Amazon OpenAI-részesedése (% n.a.) hiányzik",
     "szamitott": true
    },
    {
     "mit": "OpenAI: Microsoft-ág",
-    "pp": 3.55,
-    "kepletek": "0,24 x 14,78",
+    "pp": 5.11,
+    "kepletek": "0,24 x 21,29",
     "szamitott": true
    },
    {
@@ -3201,8 +3201,8 @@
    },
    {
     "mit": "Anthropic: B3 look-through",
-    "pp": 2.67,
-    "kepletek": "0,146 x 12,67 (Amazon: BR 5,9 + VCM 6,77) + 0,134 x 6,1 (Alphabet, csak BR az A-osztályból); előtte n.a.; ALSÓ korlát (Amazon/Alphabet SS, Vanguard Group 0% az átszervezés után)",
+    "pp": 4.55,
+    "kepletek": "0,146 x 12,67 (Amazon: BR 5,9 + VCM 6,77) + 0,134 x 20,16 (Alphabet A-osztály: BR 7,82 + VCM 6,56 + VPM 1,65 + SS 4,13; 13F-HR); előtte 2,67 (nh-v34), korábban n.a.; ALSÓ korlát (Amazon SS hiányzik; vegyes alap: 13,4% Class N vs A-osztály nevező)",
     "szamitott": true
    },
    {
@@ -3213,8 +3213,8 @@
    },
    {
     "mit": "Anthropic: Alphabet-ág (A-osztály alap)",
-    "pp": 0.82,
-    "kepletek": "0,134 x 6,1; a 13,4% Class N, a 6,1% az A-osztályra vonatkozik (szavazat 2,5%): vegyes alap",
+    "pp": 2.7,
+    "kepletek": "0,134 x 20,16; a 13,4% Class N, a 20,16% az A-osztályra vonatkozik: vegyes alap",
     "szamitott": true
    },
    {
@@ -3489,7 +3489,7 @@
   {
    "tulajdonos": "Microsoft",
    "szektorok": "AI x2 + fegyver/fém/grafit (B3-n át)",
-   "reszesedesek": "OpenAI 24% (+ Azure 250 Mrd USD szerződés); Anthropic akár 5 Mrd USD (+ Azure 30 Mrd USD); B3 a Microsoftban: VCM 7,48 + BR 7,30 = 14,78 (minimum)."
+   "reszesedesek": "OpenAI 24% (+ Azure 250 Mrd USD szerződés); Anthropic akár 5 Mrd USD (+ Azure 30 Mrd USD); B3 a Microsoftban: BR 8,18 + VCM 6,55 + VPM 2,25 + SS 4,32 = 21,29 (13F-HR, hivatalos)."
   },
   {
    "tulajdonos": "Amazon",
@@ -3499,7 +3499,7 @@
   {
    "tulajdonos": "Nvidia",
    "szektorok": "AI x2 + Öböl + Korea",
-   "reszesedesek": "OpenAI 30 Mrd USD (+ 5 GW), Anthropic akár 10-20 Mrd USD, Naver ~4,1, Sakana, HUMAIN/G42 chipforrás. B3 az Nvidiában 20,82 (13F)."
+   "reszesedesek": "OpenAI 30 Mrd USD (+ 5 GW), Anthropic akár 10-20 Mrd USD, Naver ~4,1, Sakana, HUMAIN/G42 chipforrás. B3 az Nvidiában 20,74 (13F-HR, hivatalos)."
   },
   {
    "tulajdonos": "MGX / Temasek / GIC / QIA (szuverének)",
@@ -3557,9 +3557,9 @@
    "reszesedesek": "hu_allam: MOL 15,24, MVM, N7 + Richter 10; Egis 100% Servier (francia alapítvány, 2013), nincs állami rész."
   },
   {
-   "tulajdonos": "Nagy Hármas az AI-óriásokban (nh-v34)",
+   "tulajdonos": "Nagy Hármas az AI-óriásokban (nh-v38)",
    "szektorok": "AI-infra + OpenAI-Anthropic csomó",
-   "reszesedesek": "Nvidia 20,82, Microsoft 14,78, Oracle 13,25, Amazon 12,67, Alphabet 6,1 (A-osztály): ezek mind OpenAI/Anthropic befektető és szállító; a B3 közvetlen éle a két laborban 0 súlyú."
+   "reszesedesek": "Nvidia 20,74, Microsoft 21,29, Oracle 13,25, Amazon 12,67, Alphabet 20,16 (A-osztály): ezek mind OpenAI/Anthropic befektető és szállító (Nvidia, Microsoft, Alphabet B3-éle hivatalos 13F-HR, az Oracle 0); a B3 közvetlen éle a két laborban 0 súlyú."
   }
  ],
  "cycles": [
@@ -3769,7 +3769,7 @@
   },
   {
    "tipus": "Rombusz (új)",
-   "szereplok": "B3 -> Microsoft 14,78 -> OpenAI 24; B3 -> OpenAI (BlackRock-alapok, 0)",
+   "szereplok": "B3 -> Microsoft 21,29 -> OpenAI 24; B3 -> OpenAI (BlackRock-alapok, 0)",
    "adat": "13G; OpenAI 2026.03.31",
    "megj": "Közvetett és közvetlen B3-út ugyanabban a laborban; a közvetlen % n.a."
   },
@@ -3810,10 +3810,10 @@
    "megj": "Történeti él; irányított ciklus továbbra is 2 (Renault-Nissan, MOL-OTP)."
   },
   {
-   "tipus": "Rombusz (új, nh-v34)",
-   "szereplok": "B3 -> Amazon 12,67 -> Anthropic 14,6; B3 -> Alphabet 6,1 (A) -> Anthropic 13,4; B3 -> Anthropic (BlackRock-alapok, 0)",
+   "tipus": "Rombusz (nh-v38)",
+   "szereplok": "B3 -> Amazon 12,67 -> Anthropic 14,6; B3 -> Alphabet 20,16 (A) -> Anthropic 13,4; B3 -> Anthropic (BlackRock-alapok, 0)",
    "adat": "Amazon/Alphabet 2026 proxy; 424B4",
-   "megj": "Az Anthropic közvetett B3-ja 2,67; nem ciklus."
+   "megj": "Az Anthropic közvetett B3-ja 4,55; nem ciklus."
   },
   {
    "tipus": "ÚJ irányított ciklus (nh-v34)",
@@ -3829,11 +3829,11 @@
   }
  ],
  "gaps": {
-  "hivatalos_el": "346/727",
-  "hivatalos_arany_pct": 47.6,
+  "hivatalos_el": "349/727",
+  "hivatalos_arany_pct": 48.0,
   "elozo_hivatalos": "343/723 (47,4%)",
   "uj_reteg_hivatalos": "29/91 (fogyasztói + egészségügyi lánc)",
-  "b3_valodi_el": "125, ebből 33 hivatalos",
+  "b3_valodi_el": "125, ebből 36 hivatalos",
   "nem_reszesedes_el": 198,
   "utkozo_el": 2,
   "aggregator_el": 136,
@@ -3931,13 +3931,13 @@
    "Egis: Servier 100% 2013-as forrás",
    "J&J, Lilly, Walmart, Costco, P&G: SS becslés, nem megerősített",
    "NEC BR: megoldva (8,47 official, EDINET)",
-   "Microsoft B3 7,48 (csak VCM) -> 14,78 (VCM + BR 13G/A 2024)",
-   "Alphabet B3 csak az A-osztályból (6,1; szavazat 2,5)",
+   "Microsoft B3 7,48 (csak VCM) -> 14,78 (VCM + BR 13G/A) -> 21,29 (13F-HR, hivatalos)",
+   "Alphabet B3 az A-osztályból: 6,1 (csak BR, 13G; szavazat 2,5) -> 20,16 (13F-HR)",
    "Amazon BR 5,9 (13G/A 2023) elavult, VCM 6,77 (2026): vegyes dátum",
    "Vanguard Group 13G/A 0% (2026.01 átszervezés): a Vanguard most VCM + VPM entitásokban jelenik meg"
   ],
   "legnagyobb_bizonytalansag": [
-   "Anthropic/OpenAI közvetett B3: alsó korlát (SS és Vanguard Group hiányzik; Alphabet A-osztály-alap)",
+   "Anthropic/OpenAI közvetett B3: alsó korlát (Amazon SS hiányzik; Alphabet A-osztály-alap vs Class N; SoftBank SSBT letét)",
    "fogyasztói/egészségügyi B3-élek: 43 db, mind aggregátor/13F/proxy, 8 hivatalos; 5 cégnél SS becsült",
    "szavazat vs tőke eltérések (Novo, Tyson, JBS, Estée Lauder, Roche pool, L'Oréal-Sanofi)",
    "Carrefour B3 n.a.; Berkshire-tételek másodkézből",
@@ -4005,30 +4005,30 @@
   ],
   "nh_v34": {
    "uj_b3_elek": [
-    "Nvidia 20,82 (hiv. 0)",
+    "Nvidia 20,74 (hiv. 1, nh-v38)",
     "Oracle 13,25 (hiv. 0)",
-    "Microsoft 14,78 (hiv. 0)",
+    "Microsoft 21,29 (hiv. 1, nh-v38)",
     "Amazon 12,67 (hiv. 1)",
-    "Alphabet 6,1 (hiv. 0)"
+    "Alphabet 20,16 (hiv. 1, nh-v38; A-osztály)"
    ],
    "javitott": [
     "GM 13,5 -> 20,97 (official)",
     "NEC 8,47 official, 2,09 törölve"
    ],
    "uj_el": "Hyundai->Kia 35,17 (hiv. 0, másodlagos idézet)",
-   "b3_hivatalos_arany": "31/121 (26%) -> 33/125 (26%)"
+   "b3_hivatalos_arany": "31/121 (26%) -> 36/125 (29%)"
   }
  },
  "insights": [
   {
    "n": 1,
-   "cim": "AI-ágazat B3-átlag: 4,4 -> 7,5 (adatos cég 8 -> 11) az új Nvidia 20,82, Oracle 13,25, Microsoft 14,78 (előtte 7,48) és Alphabet 6,1 miatt; az AI már a fegyveripar (7,1) fölött van, de a fogyasztói/egészségügyi (16,2) alatt.",
-   "indoklas": "A korábban 0 súlyú B3-élű csomópontok most látszanak; a 13F-alapú Nvidia/Oracle hivatalos értéke 0. A két labor közvetlen B3-éle továbbra is 0 súlyú."
+   "cim": "AI-ágazat B3-átlag: 4,4 -> 7,5 (nh-v34) -> 9,4 (adatos cég 8 -> 11): Nvidia 20,74, Microsoft 21,29, Alphabet 20,16 (A-osztály), Oracle 13,25; az AI most a fegyveripar (7,1) fölött és az olaj/fémek (12,6 / 12,9) közelében, a fogyasztói/egészségügyi (16,2) alatt van.",
+   "indoklas": "Az Nvidia, Microsoft és Alphabet B3-éle nh-v38-ban hivatalos (SEC 13F-HR 2026.09.30 + 10-Q nevező); az Oracle official 0. A két labor közvetlen B3-éle továbbra is 0 súlyú."
   },
   {
    "n": 2,
-   "cim": "Anthropic közvetett B3-kitettsége: n.a. -> 2,67 (0,146 x 12,67 Amazon + 0,134 x 6,1 Alphabet A-osztály); OpenAI 2,11 -> 3,86 (0,24 x 14,78 Microsoft + 0,13 x 2,42 SoftBank).",
-   "indoklas": "Mindkettő alsó korlát (SS, Vanguard Group hiányzik; az Alphabet-érték A-osztály-alapú, a 13,4% Class N). A csomó kozvetett E-átlaga 0,35 -> 3,20, lefedett 1 -> 3 cég."
+   "cim": "Anthropic közvetett B3-kitettsége: n.a. -> 2,67 (nh-v34) -> 4,55 (0,146 x 12,67 Amazon + 0,134 x 20,16 Alphabet A-osztály); OpenAI 2,11 -> 3,86 -> 5,43 (0,24 x 21,29 Microsoft + 0,13 x 2,42 SoftBank).",
+   "indoklas": "Mindkettő alsó korlát (az Amazon SS-része hiányzik; az Alphabet-érték A-osztály-alapú, az Anthropic 13,4% Class N: vegyes alap). A csomó E-átlaga 0,35 -> 3,77, lefedett 1 -> 3 cég; az AI ágazat E-átlaga 1,33 -> 3,52."
   },
   {
    "n": 3,
@@ -4037,8 +4037,8 @@
   },
   {
    "n": 4,
-   "cim": "Hivatalos arány: 47,4% -> 47,6% (346/727); a valódi B3-élek hivatalos aránya 26% -> 26% (33/125); a NEC-ütközés megoldva (8,47 official, 2,09 törölve), kizárt élek 3 -> 2 (PowerCo->GIB, us->hc_bayer); irányított ciklus 2 -> 3 (új: Mobis-HMC-Kia).",
-   "indoklas": "B3-él nélküli cég 105/226. A B3–állam korreláció -0,27 -> -0,28 (n=121)."
+   "cim": "Hivatalos arány: 47,4% -> 47,6% (nh-v34) -> 48,0% (349/727); a valódi B3-élek hivatalos aránya 26% -> 26% (nh-v34) -> 29% (36/125; az Nvidia, Microsoft, Alphabet hivatalos); a NEC-ütközés megoldva (8,47 official, 2,09 törölve), kizárt élek 3 -> 2 (PowerCo->GIB, us->hc_bayer); irányított ciklus 2 -> 3 (új: Mobis-HMC-Kia).",
+   "indoklas": "B3-él nélküli cég 105/226. A B3–állam korreláció -0,27 (10. kör) -> -0,28 (nh-v34) -> -0,28 (n=121)."
   },
   {
    "n": 5,
