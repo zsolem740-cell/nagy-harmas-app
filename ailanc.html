@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagy Hármas – AI-lánc</title>
+<style>
+:root{--bg:#0e1630;--card:#16254f;--ink:#e8ecf8;--mut:#9aa7cc;--gold:#e9c46a;--up:#76c893;--dn:#f28482;--line:#2b3a6e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;padding:10px 10px 40px;max-width:760px;margin:auto}
+h1{font-size:19px;margin:6px 0 2px}h3{margin:0 0 4px;font-size:15px}.sub{color:var(--mut);font-size:13px;margin-bottom:10px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin:10px 0}.note{color:var(--mut);font-size:12.5px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hd b{color:var(--gold);font-size:17px}
+.co{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.co .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.co .nm small{color:var(--mut)}
+.co .v{width:52px;text-align:right;font-weight:600}.co .d{width:58px;text-align:right;font-size:13px}.up{color:var(--up)}.dn{color:var(--dn)}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:6px 0}.lg i{display:inline-block;width:14px;height:3px;margin-right:4px;vertical-align:middle}
+svg{width:100%;height:auto;display:block}
+.none{color:var(--mut);font-size:12.5px;padding-top:6px}
+</style></head><body>
+<h1>AI-lánc</h1>
+<div class="sub">Hogyan változott a Nagy Hármas (Vanguard, BlackRock, State Street) együttes részesedése az AI-lánc rétegeiben, a bentről kifelé sorrendben: chiptervezés → gyártás → memória → hálózat → felhő → szoftver → áram. Forrás: a Tulajdon % fül adata.</div>
+<div class="card"><h3>Rétegek átlaga negyedévenként (%)</h3><div id="chart"></div><div class="lg" id="lg"></div><div class="note">Az átlag a réteg cégeinek egyszerű átlaga, nem tőkesúlyozott.</div></div>
+<div id="st"></div>
+<div class="card note" id="meta"></div>
+<script>
+const COL=['#e9c46a','#76c893','#6fa8ff','#f28482','#c9a6ff','#7fd6d1','#ffb86b'];
+const CHAIN=[
+['Chipterv',['NVDA','AMD','AVGO','QCOM','MRVL','ARM','INTC']],
+['Gyártás és gépek',['TSM','ASML','AMAT','LRCX','KLAC','TER']],
+['Memória és tár',['MU','WDC','STX','SNDK']],
+['Hálózat és szerver',['ANET','CSCO','SMCI','DELL','HPE','COHR','CIEN','APH','GLW']],
+['Felhő és hiperskálázók',['MSFT','AMZN','GOOGL','META','ORCL','CRWV']],
+['Szoftver és platform',['PLTR','SNOW','NOW','CRM','ADBE','DDOG']],
+['Áram és adatközpont',['VRT','ETN','GEV','CEG','VST','NRG','EQIX','DLR','NEE','PWR']]];
+const FOREIGN={TSM:'Taiwani tőzsdén is jegyzett: az ADS-ek a kibocsátás kis része, a %-ot ez torzítja (alsó becslés); az átlagból kihagyva.',ARM:'A SoftBank tartja a részvények ~90%-át, ezért alacsony a Big Three részesedése; az átlagból kihagyva.',ASML:'Holland, nincs SEC-es részvényszám.',STX:'Írországi bejegyzés, nincs adat.',ETN:'Írországi bejegyzés, nincs adat.',CRWV:'Új cég, nincs elég adat.'};
+const NOAVG=['ARM','TSM'];
+const $=id=>document.getElementById(id),f1=x=>x.toFixed(1).replace('.',','),f2=x=>x.toFixed(2).replace('.',',');
+const fq=q=>q.slice(0,4)+' Q'+Math.ceil(+q.slice(5,7)/3);
+const tot=p=>p?p[0]+p[1]+p[2]:null;
+fetch('tulajdon.json').then(r=>r.json()).then(D=>{
+ const by={};D.c.forEach(r=>String(r[1]).split('/').forEach(t=>{if(t&&!by[t])by[t]=r}));
+ const nq=D.q.length,series=[];
+ let html='';
+ CHAIN.forEach(([g,ts],gi)=>{
+  const rows=[],miss=[];
+  ts.forEach(t=>{const r=by[t];if(!r||!r[2][nq-1]){miss.push(t);return}const s=r[2].map(tot);rows.push({t,n:r[0],s})});
+  const avg=D.q.map((_,i)=>{const v=rows.filter(r=>!NOAVG.includes(r.t)).map(r=>r.s[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+  series.push([g,avg]);
+  rows.sort((a,b)=>b.s[nq-1]-a.s[nq-1]);
+  const d0=avg[0],dN=avg[nq-1],dd=d0!=null&&dN!=null?dN-d0:null;
+  html+=`<div class="card"><div class="hd"><h3 style="color:${COL[gi]}">${g}</h3><b>${dN!=null?f1(dN)+'%':''}</b></div>`+
+   `<div class="note">${dd!=null?'Változás '+fq(D.q[0])+' óta: <span class="'+(dd>0.05?'up':dd<-0.05?'dn':'')+'">'+(dd>0?'+':'')+f2(dd)+' pp</span>':''}</div>`+
+   rows.map(r=>{const first=r.s.find(x=>x!=null),d=r.s[nq-1]-first;return `<div class="co"><span class="nm">${r.t} <small>${r.n.replace(/ (INC|CORP|CO|LTD|PLC|HLDGS?|NEW|DEL)\b\.?/gi,'').trim()}</small></span><span class="v">${f1(r.s[nq-1])}%</span><span class="d ${d>0.05?'up':d<-0.05?'dn':''}">${d>0?'+':''}${f2(d)}</span></div>`}).join('')+
+   (miss.length?`<div class="none">Nincs adat: ${miss.map(t=>t+(FOREIGN[t]?' ('+FOREIGN[t]+')':'')).join(' · ')}</div>`:'')+
+   (rows.some(r=>FOREIGN[r.t])?`<div class="none">${rows.filter(r=>FOREIGN[r.t]).map(r=>r.t+': '+FOREIGN[r.t]).join(' ')}</div>`:'')+`</div>`;
+ });
+ $('st').innerHTML=html;
+ // vonaldiagram
+ const W=340,H=170,L=30,R=8,T=8,B=22;
+ const all=series.flatMap(s=>s[1]).filter(x=>x!=null),mn=Math.floor(Math.min(...all)-1),mx=Math.ceil(Math.max(...all)+1);
+ const X=i=>L+(W-L-R)*i/(nq-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+ let svg=`<svg viewBox="0 0 ${W} ${H}">`;
+ for(let v=mn;v<=mx;v+=Math.max(1,Math.round((mx-mn)/4))){svg+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2b3a6e" stroke-width=".6"/><text x="${L-4}" y="${Y(v)+3}" font-size="9" fill="#9aa7cc" text-anchor="end">${v}</text>`}
+ D.q.forEach((q,i)=>svg+=`<text x="${X(i)}" y="${H-6}" font-size="9" fill="#9aa7cc" text-anchor="middle">${fq(q)}</text>`);
+ series.forEach(([g,a],gi)=>{const pts=a.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);svg+=`<polyline fill="none" stroke="${COL[gi]}" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="${COL[gi]}"/>`).join('')});
+ $('chart').innerHTML=svg+'</svg>';
+ $('lg').innerHTML=series.map((s,i)=>`<span><i style="background:${COL[i]}"></i>${s[0]}</span>`).join('');
+ $('meta').innerHTML=`Negyedévek: ${D.q.map(fq).join(', ')}. A cégek mellett a legutóbbi negyedév összesített részesedése és a változás százalékpontban az első negyedévhez képest. Az index-alapok állománya az indexösszetétellel és a kibocsátással együtt mozog, ezért a változás nem jelent döntést. Csak 4 negyedév van, ez rövid idősor.`;
+}).catch(()=>{$('st').textContent='Az adat nem tölthető be.'});
+</script></body></html>
