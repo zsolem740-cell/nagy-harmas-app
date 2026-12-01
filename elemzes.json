@@ -1,10 +1,10 @@
 {
  "meta": {
-  "csomopont": 311,
-  "el": 429,
-  "hivatalos_el": 201,
+  "csomopont": 363,
+  "el": 500,
+  "hivatalos_el": 233,
   "megjegyzes": "B3 = us szuper-csomópont; minimum = hiányzó komponens; nominee = japán trust bankok/custody; vegyes alap: Stellantis/VW szavazat, B3 tőke; számított = a gráfból levezetett",
-  "kor": 6,
+  "kor": 7,
   "ai_reteg": {
    "csomopont": 68,
    "el": 106,
@@ -91,12 +91,20 @@
      "kozvetett_tobblet_db": 8
     },
     "fémek": {
-     "cegek": 37,
+     "cegek": 36,
      "lefedett": 12,
-     "lefedettseg_pct": 32,
-     "kozvetlen_atlag_pct": 4.06,
-     "E_atlag_pct": 4.51,
+     "lefedettseg_pct": 33,
+     "kozvetlen_atlag_pct": 4.17,
+     "E_atlag_pct": 4.64,
      "kozvetett_tobblet_db": 2
+    },
+    "grafit-antimon": {
+     "cegek": 34,
+     "lefedett": 9,
+     "lefedettseg_pct": 26,
+     "kozvetlen_atlag_pct": 1.39,
+     "E_atlag_pct": 1.4,
+     "kozvetett_tobblet_db": 1
     }
    },
    "top": [
@@ -153,7 +161,7 @@
    ],
    "iter": 4,
    "kepletek": "E_j = d_j + Σ_i E_i·w_ij; R_s = ΣE_j/N_s; L_s = (E_j>0 cégek)/N_s",
-   "megj": "Csak cégek (nem-állami, nem alapok szűrő), max 6 kör. A fémek sorban 37 mt_ csomópont van (a szűrő a tőzsdén kívüli tulajdonosokat, pl. UBS, Perpetual, Van Eck, Fisher, Global X, Mirae nem zárja ki), ezért a lefedettség (32%) alulbecsül. A Glencore-B3 él duplikátuma (12,17 és 12,2) kihagyva: az olaj-sor kozvetlen átlaga 10,43 -> 8,40."
+   "megj": "Csak cégek (nem-állami, nem alapok szűrő), max 6 kör. A fémek (36) és grafit-antimon (34) sorokban befektető-csomópontok is vannak (UBS, Paulson, Van Eck, Agnico, Sprott stb.; a szűrő nem zárja ki őket), ezért a lefedettség (33%, 26%) alulbecsül. A Glencore-duplikátum és mt_glasenberg a koordinátor javítása óta nincs a gráfban."
   },
   "fem_reteg": {
    "csomopont": 62,
@@ -166,6 +174,20 @@
    "fem_b3_atlag": 12.9,
    "fem_ceg": 25,
    "megj": "fémek/bányászat: 25 cég (20 mt_ + Cameco, Glencore, Eti Maden, Baogang, Northern Rare Earth)"
+  },
+  "gs_reteg": {
+   "csomopont": 53,
+   "el": 75,
+   "hivatalos_el": 36,
+   "nulla_suly_el": 26,
+   "nem_tulajdon_el": 9,
+   "b3_pozitiv_el": 8,
+   "b3_hivatalos": 0,
+   "b3_nulla_el": 10,
+   "gs_b3_atlag": 5.9,
+   "gs_ceg": 18,
+   "gs_b3_adatos": 8,
+   "megj": "grafit/antimon: 18 tőzsdei/magán cég"
   }
  },
  "top_exposure": [
@@ -271,6 +293,16 @@
   },
   {
    "rank": 11,
+   "id": "gs_uamy",
+   "nev": "United States Antimony Corp",
+   "b3_pct": 17.5,
+   "komponensek": "BR 6,5 (13G) + SS 5,5 (13G) + V ~5,5 (13F aggr.)",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "13G-k, de Vanguard aggregátor; az USA egyik két antimon-olvasztója (DLA IDIQ max 245 M$ szerződés: nem tulajdon)."
+  },
+  {
+   "rank": 12,
    "id": "mt_ef",
    "nev": "Energy Fuels",
    "b3_pct": 16.9,
@@ -280,7 +312,7 @@
    "megjegyzes": "Proxy: csak Global X 5,49 5%+."
   },
   {
-   "rank": 12,
+   "rank": 13,
    "id": "mt_rio",
    "nev": "Rio Tinto",
    "b3_pct": 14.8,
@@ -290,7 +322,7 @@
    "megjegyzes": "Elsődleges értesítések plc/Limited alapja eltér (Limited: SS 10,80, BR 7,01, V 6,51). Chinalco 14,02 (állami) külön."
   },
   {
-   "rank": 13,
+   "rank": 14,
    "id": "oil_bp",
    "nev": "BP",
    "b3_pct": 14.46,
@@ -300,7 +332,7 @@
    "megjegyzes": "20-F 2025. A DTR5 szerint BR csak 7,37% (eltérő forrás)."
   },
   {
-   "rank": 14,
+   "rank": 15,
    "id": "oil_shell",
    "nev": "Shell",
    "b3_pct": 14.25,
@@ -310,7 +342,7 @@
    "megjegyzes": "Aggregátor; hivatalos DTR5 bejelentés nem volt."
   },
   {
-   "rank": 15,
+   "rank": 16,
    "id": "bae",
    "nev": "BAE Systems",
    "b3_pct": 14.23,
@@ -320,7 +352,7 @@
    "megjegyzes": "Javítva (korábban ~15): az érték most egyezik a komponensek összegével. Aggregátor."
   },
   {
-   "rank": 16,
+   "rank": 17,
    "id": "au_gm",
    "nev": "General Motors",
    "b3_pct": 13.5,
@@ -330,7 +362,7 @@
    "megjegyzes": "Proxy 2026; a Vanguard 5% feletti, de a % nincs."
   },
   {
-   "rank": 17,
+   "rank": 18,
    "id": "cf_gd",
    "nev": "General Dynamics",
    "b3_pct": 13.2,
@@ -340,17 +372,17 @@
    "megjegyzes": "A \"USA fegyvergyártók\" él forrásszövege GD-re ~20%-ot említ: ha igaz, SS ~6,8 pp (számított, nem adat)."
   },
   {
-   "rank": 18,
+   "rank": 19,
    "id": "oil_glencore",
    "nev": "Glencore",
    "b3_pct": 12.17,
    "komponensek": "BR 7,29 + V 4,88",
    "tipus": "összeg (B+V), SS nincs",
    "hivatalos": true,
-   "megjegyzes": "Éves jelentés 2025. A gráfban a Glencore-B3 él kétszer szerepel (12,17 és 12,2): egyszer számolva."
+   "megjegyzes": "Éves jelentés 2025."
   },
   {
-   "rank": 19,
+   "rank": 20,
    "id": "ev_tesla",
    "nev": "Tesla",
    "b3_pct": 10.3,
@@ -360,7 +392,7 @@
    "megjegyzes": "Az él a proxy-értéket mutatja."
   },
   {
-   "rank": 20,
+   "rank": 21,
    "id": "oil_total",
    "nev": "TotalEnergies",
    "b3_pct": 9.5,
@@ -370,7 +402,7 @@
    "megjegyzes": "Mindkét komponens megerősítetlen; a térkép két élként rajzolja, összeadva 9,5."
   },
   {
-   "rank": 21,
+   "rank": 22,
    "id": "jp_nec",
    "nev": "NEC",
    "b3_pct": 8.47,
@@ -380,7 +412,17 @@
    "megjegyzes": "Másodlagos forrás (the-shashi), EDINET-ből nem ellenőrzött. Tartomány: 2,09-8,47."
   },
   {
-   "rank": 22,
+   "rank": 23,
+   "id": "gs_resonac",
+   "nev": "Resonac Holdings",
+   "b3_pct": 8.24,
+   "komponensek": "BR Japan (5%-os jelentés, aggr.)",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "Mellette Master Trust 14,78 + Custody Bank 8,79 (nominee) + Capital 13,94 (hiv.)."
+  },
+  {
+   "rank": 24,
    "id": "mt_iluka",
    "nev": "Iluka",
    "b3_pct": 7.82,
@@ -390,7 +432,7 @@
    "megjegyzes": "BR/V nem lépte át az 5%-ot."
   },
   {
-   "rank": 23,
+   "rank": 25,
    "id": "kr_rotem",
    "nev": "Hyundai Rotem",
    "b3_pct": 7.62,
@@ -400,7 +442,17 @@
    "megjegyzes": "Investing.com."
   },
   {
-   "rank": 24,
+   "rank": 26,
+   "id": "gs_ppta",
+   "nev": "Perpetua Resources",
+   "b3_pct": 7.6,
+   "komponensek": "BR 4,30 + V ~1,97 + SS ~1,3 (13F aggr.)",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Paulson 26 (proxy). EXIM 2,9 Mrd$ hitel, DoD ~87 M$: nem tulajdon."
+  },
+  {
+   "rank": 27,
    "id": "rhm",
    "nev": "Rheinmetall",
    "b3_pct": 7.33,
@@ -410,7 +462,7 @@
    "megjegyzes": "WpHG 2026-03-04; V és SS nincs."
   },
   {
-   "rank": 25,
+   "rank": 28,
    "id": "ai_naver",
    "nev": "Naver (HyperCLOVA X)",
    "b3_pct": 7.31,
@@ -420,7 +472,7 @@
    "megjegyzes": "+ NPS 9,49-9,60 állami; NVIDIA ~4,1 (új tőke 2026.11)."
   },
   {
-   "rank": 26,
+   "rank": 29,
    "id": "mt_anglo",
    "nev": "Anglo American",
    "b3_pct": 7.21,
@@ -430,7 +482,7 @@
    "megjegyzes": "Éves jelentés 2025; V/SS <3%."
   },
   {
-   "rank": 27,
+   "rank": 30,
    "id": "jp_mhi",
    "nev": "Mitsubishi Heavy Industries",
    "b3_pct": 7.06,
@@ -440,7 +492,7 @@
    "megjegyzes": "EDINET változásjelentés 2026.02.27."
   },
   {
-   "rank": 28,
+   "rank": 31,
    "id": "w_saab",
    "nev": "Saab",
    "b3_pct": 7.0,
@@ -450,7 +502,7 @@
    "megjegyzes": "Governance report 2025."
   },
   {
-   "rank": 29,
+   "rank": 32,
    "id": "hu_otp",
    "nev": "OTP Bank",
    "b3_pct": 6.66,
@@ -460,7 +512,7 @@
    "megjegyzes": "Aggregátor; az OTP IR nem említi."
   },
   {
-   "rank": 30,
+   "rank": 33,
    "id": "jp_fujitsu",
    "nev": "Fujitsu",
    "b3_pct": 6.32,
@@ -470,7 +522,7 @@
    "megjegyzes": "Fujitsu IR 2026.03.31; BR/V 5%-os bejelentés nincs."
   },
   {
-   "rank": 31,
+   "rank": 34,
    "id": "jp_ihi",
    "nev": "IHI",
    "b3_pct": 6.25,
@@ -480,7 +532,7 @@
    "megjegyzes": "EDINET 2026.10.15 (közvetítővel)."
   },
   {
-   "rank": 32,
+   "rank": 35,
    "id": "jp_melco",
    "nev": "Mitsubishi Electric",
    "b3_pct": 6.2,
@@ -490,7 +542,7 @@
    "megjegyzes": "IR 2026.09.30."
   },
   {
-   "rank": 33,
+   "rank": 36,
    "id": "ev_rivian",
    "nev": "Rivian",
    "b3_pct": 6.2,
@@ -500,7 +552,7 @@
    "megjegyzes": "A proxy-tábla 5,4%, a 13G újabb: 6,2."
   },
   {
-   "rank": 34,
+   "rank": 37,
    "id": "mt_almonty",
    "nev": "Almonty",
    "b3_pct": 6.1,
@@ -510,7 +562,17 @@
    "megjegyzes": "13F aggr.; Fidelity 11,1 külön."
   },
   {
-   "rank": 35,
+   "rank": 38,
+   "id": "gs_wwr",
+   "nev": "Westwater Resources",
+   "b3_pct": 5.9,
+   "komponensek": "V 4,39 + BR 1,21 + SS (13F aggr.)",
+   "tipus": "összeg (B+V+SS)",
+   "hivatalos": false,
+   "megjegyzes": "Ayrton 3,71-6,81. EXIM 25 M$ hitel: nem tulajdon."
+  },
+  {
+   "rank": 39,
    "id": "hu_richter",
    "nev": "Richter",
    "b3_pct": 5.62,
@@ -520,7 +582,7 @@
    "megjegyzes": "Aggregátor, dátum nélkül."
   },
   {
-   "rank": 36,
+   "rank": 40,
    "id": "ai_tencent",
    "nev": "Tencent",
    "b3_pct": 5.57,
@@ -530,7 +592,7 @@
    "megjegyzes": "Prosus 22,66, Ma Huateng 8,82; nagy kínai AI-labor-tulajdonos (Minimax, Zhipu, DeepSeek, Kakao)."
   },
   {
-   "rank": 37,
+   "rank": 41,
    "id": "hu_mol",
    "nev": "MOL",
    "b3_pct": 5.47,
@@ -540,7 +602,7 @@
    "megjegyzes": "Aggregátor 2026-11-30."
   },
   {
-   "rank": 38,
+   "rank": 42,
    "id": "au_stellantis",
    "nev": "Stellantis",
    "b3_pct": 5.38,
@@ -550,7 +612,7 @@
    "megjegyzes": "MarketScreener. A többi Stellantis-él SZAVAZATI arány: vegyes alap."
   },
   {
-   "rank": 39,
+   "rank": 43,
    "id": "jp_khi",
    "nev": "Kawasaki Heavy Industries",
    "b3_pct": 5.29,
@@ -560,7 +622,7 @@
    "megjegyzes": "2025.08.29."
   },
   {
-   "rank": 40,
+   "rank": 44,
    "id": "ai_alibaba",
    "nev": "Alibaba",
    "b3_pct": 5.26,
@@ -570,7 +632,7 @@
    "megjegyzes": "A 20-F nem nevez meg 5% feletti tulajdonost."
   },
   {
-   "rank": 41,
+   "rank": 45,
    "id": "mt_teck",
    "nev": "Teck Resources",
    "b3_pct": 5.2,
@@ -580,7 +642,7 @@
    "megjegyzes": "V ~3 külön nincs az élben."
   },
   {
-   "rank": 42,
+   "rank": 46,
    "id": "w_safran",
    "nev": "Safran",
    "b3_pct": 5.18,
@@ -590,7 +652,7 @@
    "megjegyzes": "MarketScreener."
   },
   {
-   "rank": 43,
+   "rank": 47,
    "id": "w_hanwha",
    "nev": "Hanwha Aerospace",
    "b3_pct": 5.12,
@@ -600,7 +662,7 @@
    "megjegyzes": "Aggregátor, dátum nélkül."
   },
   {
-   "rank": 44,
+   "rank": 48,
    "id": "ev_samsunge",
    "nev": "Samsung Electronics (a Samsung SDI tulajdonosa)",
    "b3_pct": 5.07,
@@ -610,7 +672,7 @@
    "megjegyzes": "NPS 7,84, Samsung Life 8,51. Nem AI-labor, de AI-chip/memória-szereplő."
   },
   {
-   "rank": 45,
+   "rank": 49,
    "id": "w_airbus",
    "nev": "Airbus",
    "b3_pct": 5.06,
@@ -620,7 +682,7 @@
    "megjegyzes": "Board report 2025; V/SS hivatalos adat nincs."
   },
   {
-   "rank": 46,
+   "rank": 50,
    "id": "kr_kai",
    "nev": "Korea Aerospace Industries (KAI)",
    "b3_pct": 5.02,
@@ -630,7 +692,7 @@
    "megjegyzes": "Sajtó a 2026.07-i 5%-os közzétételre hivatkozva."
   },
   {
-   "rank": 47,
+   "rank": 51,
    "id": "ai_kakao",
    "nev": "Kakao",
    "b3_pct": 5.01,
@@ -640,7 +702,7 @@
    "megjegyzes": "Sajtó 2026.10; Kim Beom-su 24,0."
   },
   {
-   "rank": 48,
+   "rank": 52,
    "id": "cam",
    "nev": "Cameco",
    "b3_pct": 5.0,
@@ -650,7 +712,7 @@
    "megjegyzes": "Tartomány: 5,1-5,8."
   },
   {
-   "rank": 49,
+   "rank": 53,
    "id": "ev_byd",
    "nev": "BYD",
    "b3_pct": 4.99,
@@ -660,7 +722,7 @@
    "megjegyzes": "Simply Wall St 2025.10."
   },
   {
-   "rank": 50,
+   "rank": 54,
    "id": "mt_umicore",
    "nev": "Umicore",
    "b3_pct": 4.88,
@@ -670,7 +732,7 @@
    "megjegyzes": "Átláthatósági nyilatkozat 2026.11.19."
   },
   {
-   "rank": 51,
+   "rank": 55,
    "id": "au_toyota",
    "nev": "Toyota",
    "b3_pct": 4.62,
@@ -680,7 +742,7 @@
    "megjegyzes": "Toyota IR 2026.03.31; BlackRock nincs a top 10-ben. A szövegben Master Trust 12,8 + Custody Bank 6,10 is van (nem él)."
   },
   {
-   "rank": 52,
+   "rank": 56,
    "id": "kr_lig",
    "nev": "LIG Nex1",
    "b3_pct": 4.53,
@@ -690,7 +752,7 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 53,
+   "rank": 57,
    "id": "au_hmc",
    "nev": "Hyundai Motor",
    "b3_pct": 4.34,
@@ -700,7 +762,7 @@
    "megjegyzes": "Aggregátor, DART nem ellenőrzött."
   },
   {
-   "rank": 54,
+   "rank": 58,
    "id": "w_renk",
    "nev": "Renk",
    "b3_pct": 4.05,
@@ -710,7 +772,27 @@
    "megjegyzes": "Szavazati jog közlés."
   },
   {
-   "rank": 55,
+   "rank": 59,
+   "id": "gs_poscofm",
+   "nev": "POSCO Future M",
+   "b3_pct": 3.7,
+   "komponensek": "BR 2,24 + V 1,47 (aggr.)",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "POSCO Holdings csoport 58,2-60,55; NPS 5,04."
+  },
+  {
+   "rank": 60,
+   "id": "gs_tokai",
+   "nev": "Tokai Carbon",
+   "b3_pct": 3.54,
+   "komponensek": "csak V (aggr.)",
+   "tipus": "csak Vanguard: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "Master Trust 20,31 + Custody Bank 8,43 (nominee, hiv.); SS Bank 505223 3,33 szövegben."
+  },
+  {
+   "rank": 61,
    "id": "kr_poongsan",
    "nev": "Poongsan",
    "b3_pct": 3.49,
@@ -720,7 +802,7 @@
    "megjegyzes": "Aggregátor 2025."
   },
   {
-   "rank": 56,
+   "rank": 62,
    "id": "w_hensoldt",
    "nev": "Hensoldt",
    "b3_pct": 3.39,
@@ -730,7 +812,7 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 57,
+   "rank": 63,
    "id": "ai_softbank",
    "nev": "SoftBank Group",
    "b3_pct": 2.42,
@@ -740,7 +822,7 @@
    "megjegyzes": "Master Trust 16,29 + Custody Bank 6,31 nominee külön (22,6); Son Masayoshi 32,67."
   },
   {
-   "rank": 58,
+   "rank": 64,
    "id": "au_honda",
    "nev": "Honda",
    "b3_pct": 2.4,
@@ -750,7 +832,7 @@
    "megjegyzes": "IR 2026.09.30; Master Trust 16,7 + Custody Bank 6,8 a szövegben."
   },
   {
-   "rank": 59,
+   "rank": 65,
    "id": "ai_me_reliance",
    "nev": "Reliance Industries (Jio/Reliance Intelligence anyja)",
    "b3_pct": 2.19,
@@ -760,7 +842,7 @@
    "megjegyzes": "Promoter 50,44; LIC 7,11."
   },
   {
-   "rank": 60,
+   "rank": 66,
    "id": "hu_telekom",
    "nev": "Magyar Telekom",
    "b3_pct": 2.14,
@@ -770,7 +852,7 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 61,
+   "rank": 67,
    "id": "au_nissan",
    "nev": "Nissan",
    "b3_pct": 2.12,
@@ -780,7 +862,7 @@
    "megjegyzes": "IR-ből számolt."
   },
   {
-   "rank": 62,
+   "rank": 68,
    "id": "aselsan",
    "nev": "Aselsan",
    "b3_pct": 2.1,
@@ -790,7 +872,7 @@
    "megjegyzes": "SS nincs."
   },
   {
-   "rank": 63,
+   "rank": 69,
    "id": "elbit",
    "nev": "Elbit Systems",
    "b3_pct": 1.9,
@@ -800,7 +882,7 @@
    "megjegyzes": "Becslés (~)."
   },
   {
-   "rank": 64,
+   "rank": 70,
    "id": "jp_subaru",
    "nev": "Subaru",
    "b3_pct": 1.88,
@@ -810,7 +892,7 @@
    "megjegyzes": "IR 2026.03.31."
   },
   {
-   "rank": 65,
+   "rank": 71,
    "id": "kr_hanwha_systems",
    "nev": "Hanwha Systems",
    "b3_pct": 1.73,
@@ -820,7 +902,7 @@
    "megjegyzes": "Aggregátor 2025."
   },
   {
-   "rank": 66,
+   "rank": 72,
    "id": "ev_saic",
    "nev": "SAIC Motor",
    "b3_pct": 0.5,
@@ -830,7 +912,17 @@
    "megjegyzes": "Aggregátor; az állami blokk 73,68."
   },
   {
-   "rank": 67,
+   "rank": 73,
+   "id": "gs_ptl",
+   "nev": "Putailai",
+   "b3_pct": 0.48,
+   "komponensek": "V 0,22 + BR 0,26 (aggr.)",
+   "tipus": "összeg (B+V)",
+   "hivatalos": false,
+   "megjegyzes": "Liang Feng + társak 45,05 (egyetértésben)."
+  },
+  {
+   "rank": 74,
    "id": "ev_catl",
    "nev": "CATL",
    "b3_pct": 0.28,
@@ -840,7 +932,17 @@
    "megjegyzes": "SFO-tábla; csak a H-osztály látszik."
   },
   {
-   "rank": 68,
+   "rank": 75,
+   "id": "gs_shanshan",
+   "nev": "Shanshan",
+   "b3_pct": 0.28,
+   "komponensek": "csak V (aggr.)",
+   "tipus": "csak Vanguard: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "Anhui állam (Wanwei) 13,5 + 8,38 egyetértésben."
+  },
+  {
+   "rank": 76,
    "id": "ai_baidu",
    "nev": "Baidu",
    "b3_pct": 0.2,
@@ -960,6 +1062,20 @@
    "nev": "Kínai A-részvények",
    "b3_pct": null,
    "megjegyzes": "0 súly: a top10-ben nem szerepel"
+  },
+  {
+   "rank": null,
+   "id": "us->gs_syr|nvx|gph|nmg|tlg|ngc|vianode|btr|lrv|hngold",
+   "nev": "10 grafit/antimon cég",
+   "b3_pct": null,
+   "megjegyzes": "0 súly: B3 nem nevesített vagy magán (Syrah, Novonix, Graphite One, NMG, Talga, Northern Graphite, Vianode, BTR, Larvotto, Hunan Gold)"
+  },
+  {
+   "rank": null,
+   "id": "us->jp_nec (2,09 vs 8,47)",
+   "nev": "NEC (ütköző él, jelezve)",
+   "b3_pct": null,
+   "megjegyzes": "mindkét él a gráfban: az összegekben a 8,47 szerepel, a 2,09 kizárva; a tartomány 2,09-8,47"
   }
  ],
  "concentration": {
@@ -1405,6 +1521,48 @@
     "reszletek": "Hunan Nonferrous 31,26 + Zhuzhou Smelter Group 19,78",
     "b3_plus_allam_pct": 51.04,
     "statusz": "többségi állami (Minmetals)"
+   },
+   {
+    "nev": "Hunan Gold",
+    "reszletek": "Hunan Gold Group 35,06 (Hunan SASAC 90% -> Hunan Mineral 70,07 + China National Gold 23,26 -> ~32,7 tényleges állami); B3 nincs",
+    "b3_plus_allam_pct": 35.06,
+    "statusz": "átlépi, állami (38,20 a vásárlás után)"
+   },
+   {
+    "nev": "Nouveau Monde Graphite",
+    "reszletek": "Canada Growth Fund 19,54 + Investissement Québec 17,92 = 37,46 (kanadai állam/tartomány); Eni 11,56, Mitsui 4,12, GM 3,8, Panasonic 4; B3 nincs",
+    "b3_plus_allam_pct": 37.46,
+    "statusz": "átlépi, nyugati állami + stratégiai"
+   },
+   {
+    "nev": "Shanshan",
+    "reszletek": "Wanwei (Anhui SASAC) 13,5 + 8,38 egyetértésben = 21,88 szavazat; B3 0,28",
+    "b3_plus_allam_pct": 13.78,
+    "statusz": "állami irányítás 21,88-cal (csődreorg. után), B3 elhanyagolható"
+   },
+   {
+    "nev": "Putailai",
+    "reszletek": "Liang Feng 24,9 + Shengyue/Kuoneng 20,15 = 45,05 egyetértésben; Chen Wei 8,28; B3 0,48",
+    "b3_plus_allam_pct": 0.48,
+    "statusz": "családi blokk 45,05 (nem állami)"
+   },
+   {
+    "nev": "BTR New Material",
+    "reszletek": "China Baoan 23,45 + Baoan Holdings 42,15 = 65,59 (vállalati, nem állami, nincs tényleges irányító); Huading 6,23; B3 nincs",
+    "b3_plus_allam_pct": 0.0,
+    "statusz": "magán/vállalati blokk 65,59"
+   },
+   {
+    "nev": "POSCO Future M",
+    "reszletek": "POSCO Holdings 58,2 (60,55 kapcsolttal) + NPS 5,04 + B3 3,7",
+    "b3_plus_allam_pct": 8.74,
+    "statusz": "<30 (állami+B3); POSCO csoport 60 (magán)"
+   },
+   {
+    "nev": "Perpetua Resources",
+    "reszletek": "Paulson 26 + Agnico 8,71 + B3 7,6; USA állam csak hitel (EXIM) / támogatás (DoD)",
+    "b3_plus_allam_pct": 7.6,
+    "statusz": "<30 (állami % nincs)"
    }
   ],
   "teljesen_allami": [
@@ -1520,23 +1678,23 @@
   "orszag": [
    {
     "orszag": "USA",
-    "b3_atlag": 18.4,
-    "allam_atlag": 4.1,
-    "csalad_atlag": 3.6,
-    "b3_adatos_ceg": 12,
-    "ceg": 21,
+    "b3_atlag": 16.8,
+    "allam_atlag": 3.3,
+    "csalad_atlag": 3.8,
+    "b3_adatos_ceg": 15,
+    "ceg": 26,
     "db_30_felett": 2,
-    "megj": "+ MP, Albemarle, Freeport, Energy Fuels"
+    "megj": "+ Perpetua, UAMY, Westwater, Novonix, Graphite One"
    },
    {
     "orszag": "Ausztrália",
     "b3_atlag": 13.7,
     "allam_atlag": 0.0,
-    "csalad_atlag": 8.4,
+    "csalad_atlag": 5.0,
     "b3_adatos_ceg": 2,
-    "ceg": 3,
+    "ceg": 5,
     "db_30_felett": 0,
-    "megj": "Lynas 19,5, Iluka 7,82 (B3); Arafura nincs (Hancock 17,48)"
+    "megj": "+ Syrah, Larvotto"
    },
    {
     "orszag": "UK",
@@ -1574,19 +1732,19 @@
     "allam_atlag": 0.0,
     "csalad_atlag": 0.0,
     "b3_adatos_ceg": 1,
-    "ceg": 2,
+    "ceg": 3,
     "db_30_felett": 0,
-    "megj": "Saab, Northvolt"
+    "megj": "Saab, Northvolt, Talga"
    },
    {
     "orszag": "Kanada",
     "b3_atlag": 5.4,
-    "allam_atlag": 1.3,
-    "csalad_atlag": 6.6,
+    "allam_atlag": 8.3,
+    "csalad_atlag": 4.0,
     "b3_adatos_ceg": 3,
-    "ceg": 3,
-    "db_30_felett": 0,
-    "megj": "Cameco, Teck, Almonty"
+    "ceg": 5,
+    "db_30_felett": 1,
+    "megj": "+ NMG, Northern Graphite"
    },
    {
     "orszag": "Hollandia/EU",
@@ -1597,6 +1755,16 @@
     "ceg": 2,
     "db_30_felett": 1,
     "megj": "Airbus, Stellantis"
+   },
+   {
+    "orszag": "Japán",
+    "b3_atlag": 5.0,
+    "allam_atlag": 0.1,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 13,
+    "ceg": 17,
+    "db_30_felett": 0,
+    "megj": "fegyver, autó, SoftBank/Sakana/PFN (nominee ~21,4 átlag)"
    },
    {
     "orszag": "Magyarország",
@@ -1619,16 +1787,6 @@
     "megj": "Umicore"
    },
    {
-    "orszag": "Dél-Korea",
-    "b3_atlag": 4.9,
-    "allam_atlag": 10.7,
-    "csalad_atlag": 0.5,
-    "b3_adatos_ceg": 9,
-    "ceg": 13,
-    "db_30_felett": 1,
-    "megj": "+ Naver, Kakao, LG; Samsung SDI/LGES"
-   },
-   {
     "orszag": "Németország",
     "b3_atlag": 4.9,
     "allam_atlag": 12.9,
@@ -1639,24 +1797,24 @@
     "megj": "Rheinmetall, Hensoldt, Renk + VW, Mercedes, BMW (az autóknál B3 nincs adat)"
    },
    {
-    "orszag": "Japán",
+    "orszag": "Dél-Korea",
     "b3_atlag": 4.8,
-    "allam_atlag": 0.1,
-    "csalad_atlag": 0.0,
-    "b3_adatos_ceg": 11,
-    "ceg": 15,
-    "db_30_felett": 0,
-    "megj": "fegyver, autó, SoftBank/Sakana/PFN (nominee ~21,4 átlag)"
+    "allam_atlag": 10.3,
+    "csalad_atlag": 0.5,
+    "b3_adatos_ceg": 10,
+    "ceg": 14,
+    "db_30_felett": 1,
+    "megj": "+ Naver, Kakao, LG; Samsung SDI/LGES"
    },
    {
     "orszag": "Kína",
-    "b3_atlag": 2.8,
-    "allam_atlag": 28.8,
-    "csalad_atlag": 5.0,
-    "b3_adatos_ceg": 6,
-    "ceg": 23,
-    "db_30_felett": 9,
-    "megj": "+ 5 fém/ritkaföld (állami láncok; B3 egyik sem)"
+    "b3_atlag": 2.2,
+    "allam_atlag": 26.4,
+    "csalad_atlag": 6.3,
+    "b3_adatos_ceg": 8,
+    "ceg": 27,
+    "db_30_felett": 10,
+    "megj": "+ anódlánc (Shanshan, Putailai, BTR) és Hunan Gold: B3 0,28-0,48 vagy nincs"
    },
    {
     "orszag": "India",
@@ -1699,6 +1857,16 @@
     "megj": "SQM: ADR mögött nem azonosítható"
    },
    {
+    "orszag": "Norvégia",
+    "b3_atlag": null,
+    "allam_atlag": 25.0,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 0,
+    "ceg": 2,
+    "db_30_felett": 1,
+    "megj": "Kongsberg, Vianode (magán)"
+   },
+   {
     "orszag": "UAE",
     "b3_atlag": null,
     "allam_atlag": 0,
@@ -1737,16 +1905,6 @@
     "ceg": 2,
     "db_30_felett": 0,
     "megj": "MBDA, ACC"
-   },
-   {
-    "orszag": "Norvégia",
-    "b3_atlag": null,
-    "allam_atlag": 50.0,
-    "csalad_atlag": 0.0,
-    "b3_adatos_ceg": 0,
-    "ceg": 1,
-    "db_30_felett": 1,
-    "megj": "Kongsberg"
    },
    {
     "orszag": "Oroszország",
@@ -1806,6 +1964,15 @@
     "db_30_felett": 0
    },
    {
+    "agazat": "grafit/antimon",
+    "ceg": 18,
+    "b3_adatos": 8,
+    "b3_atlag": 5.9,
+    "allam_atlag": 5.1,
+    "csalad_atlag": 4.3,
+    "db_30_felett": 2
+   },
+   {
     "agazat": "gyógyszer",
     "ceg": 1,
     "b3_adatos": 1,
@@ -1863,14 +2030,14 @@
    }
   ],
   "b3_allam_korrelacio": {
-   "r": -0.24,
-   "n": 65,
-   "r_japan_nelkul": -0.3,
-   "n_japan_nelkul": 54,
-   "r_auto_ai_nelkul": -0.34,
-   "n_auto_ai_fem_nelkul": 33,
-   "elozo_r": -0.27,
-   "elozo_n": 54,
+   "r": -0.23,
+   "n": 73,
+   "r_japan_nelkul": -0.29,
+   "n_japan_nelkul": 60,
+   "r_auto_ai_fem_gs_nelkul": -0.34,
+   "n_auto_ai_fem_gs_nelkul": 33,
+   "elozo_r": -0.24,
+   "elozo_n": 65,
    "szamitott": true
   },
   "b3_capital_fidelity": {
@@ -2060,6 +2227,36 @@
     "pp": 64.35,
     "kepletek": "27,13 + 37,22 (közös fellépés, tájékoztató 2026.11.12)",
     "szamitott": false
+   },
+   {
+    "mit": "BTR: Baoan tényleges (közvetlen + Holdingon át)",
+    "pp": 65.6,
+    "kepletek": "23,45 + 42,15 (a Holding 100%-ban Baoané); hivatalos, nem állami",
+    "szamitott": true
+   },
+   {
+    "mit": "Hunan Gold: állami tényleges a két anyán át",
+    "pp": 32.7,
+    "kepletek": "(0,7007 + 0,2326) x 35,06; mindkét anya állami",
+    "szamitott": true
+   },
+   {
+    "mit": "Shanshan: Anhui állam (Wanwei + egyetértő)",
+    "pp": 21.88,
+    "kepletek": "13,5 + 8,38; szavazati/tőke vegyes; az SASAC 100% a Wanwei fölött nincs forrásolva",
+    "szamitott": false
+   },
+   {
+    "mit": "Putailai: Liang Feng-blokk",
+    "pp": 45.05,
+    "kepletek": "24,9 + 20,15 (egyetértésben)",
+    "szamitott": true
+   },
+   {
+    "mit": "NMG: kanadai állam (CGF + IQ)",
+    "pp": 37.46,
+    "kepletek": "19,54 + 17,92",
+    "szamitott": true
    }
   ]
  },
@@ -2243,6 +2440,46 @@
    "tulajdonos": "Öböl (Ma'aden/PIF, ADQ, Qatar)",
    "szektorok": "fém + AI",
    "reszesedesek": "Manara (Ma'aden+PIF) -> Vale Base Metals 10; ADQ -> Orion CMC 33,3; Qatar -> Glencore 8,92; PIF -> HUMAIN/SpaceX/Jio; ADQ/Mubadala az MGX-ben alapító."
+  },
+  {
+   "tulajdonos": "Nagy Hármas (grafit/antimon bevonva)",
+   "szektorok": "fegyver 25 + fém 13 + AI 7 + grafit/antimon 8",
+   "reszesedesek": "Az egyetlen tulajdonos mind a négy ágazatban pozitív %-kal. Grafit/antimon: UAMY 17,5, Resonac 8,24, Perpetua 7,6, Westwater 5,9, POSCO FM 3,7, Tokai 3,54, Putailai 0,48, Shanshan 0,28; 10 cégben nincs/0 (Syrah, Novonix, GPH, NMG, Talga, NGC, Vianode, BTR, Larvotto, Hunan Gold); hivatalos 0."
+  },
+  {
+   "tulajdonos": "Capital Group",
+   "szektorok": "fegyver 3 + fém 7 + grafit 1",
+   "reszesedesek": "Resonac 13,94 (hivatalos, volt 15,44) | + fegyver/fém lásd fent. AI-ben nincs él."
+  },
+  {
+   "tulajdonos": "Master Trust + Custody Bank of Japan (nominee)",
+   "szektorok": "fegyver 7 + AI 1 + grafit 2",
+   "reszesedesek": "Resonac 14,78 + 8,79; Tokai Carbon 20,31 + 8,43; fémben nincs él."
+  },
+  {
+   "tulajdonos": "NPS",
+   "szektorok": "fegyver 7 + AI 3 + grafit 1",
+   "reszesedesek": "POSCO Future M 5,04; fémben nincs él."
+  },
+  {
+   "tulajdonos": "Van Eck / AustralianSuper",
+   "szektorok": "fém + grafit/antimon",
+   "reszesedesek": "Van Eck: Iluka 6,24, Energy Fuels 7,08, Almonty 3,31, UAMY 5,8. AustralianSuper: Lynas 9,37, Syrah 49,5 (ASX 604, aggr., nagy érték)."
+  },
+  {
+   "tulajdonos": "GM, Panasonic, LGES (autó/akkumulátor) a grafitban",
+   "szektorok": "autó/akku + grafit",
+   "reszesedesek": "GM: NMG 3,8 + Vianode offtake (0, nem tulajdon); Panasonic: NMG ~4; LGES: Novonix 4,98 (elavult)."
+  },
+  {
+   "tulajdonos": "Kínai állam (Anhui, Hunan SASAC, China National Gold)",
+   "szektorok": "fegyver + fém + AI + grafit/antimon",
+   "reszesedesek": "Shanshan 21,88 (Wanwei), Hunan Gold 35,06 (~32,7 tényleges); felső szintek 0 súly."
+  },
+  {
+   "tulajdonos": "USA állam (DOE, DFC, EXIM, DoD/DLA)",
+   "szektorok": "grafit/antimon + fém",
+   "reszesedesek": "NEM tulajdon: DOE Syrah 102 M$ + Novonix 100 M$ + 754,8 M$ feltételes; DFC Syrah ~93 M$; EXIM Perpetua 2,9 Mrd$, Westwater 25 M$, GPH LOI 2,07 Mrd$; DoD/DLA GPH ~42 M$, Perpetua ~87 M$+, UAMY IDIQ 245 M$. (MP-ben DoD 15% viszont tulajdon.)"
   }
  ],
  "cycles": [
@@ -2383,19 +2620,43 @@
    "szereplok": "SASAC -> Chinalco/Minmetals/CRG/CIC (0); Orion CMC (DFC/ADQ/Orion 33,3) -> Glencore Kongó 40% (0); Ma'aden -> Manara <- PIF (0)",
    "adat": "arány nem forrásolt",
    "megj": "A kínai állami és a Gulf-állami fémláncok felső szintjén az arány hiányzik. Új irányított ciklus nincs (2 marad)."
+  },
+  {
+   "tipus": "Feed-forward (új)",
+   "szereplok": "China Baoan -> Baoan Holdings (100) -> BTR 42,15; China Baoan -> BTR 23,45",
+   "adat": "BTR féléves jelentés (hivatalos)",
+   "megj": "Baoan tényleges 65,6 pp; vállalati, nem állami, nincs tényleges irányító."
+  },
+  {
+   "tipus": "Állami lánc (új)",
+   "szereplok": "Anhui SASAC (0) -> Wanwei -> Shanshan 13,5 (+8,38 egyetértő); Conch 60% a Wanwein; Hunan SASAC 90 -> Hunan Mineral 70,07 + CNG 23,26 -> Hunan Gold Group -> Hunan Gold 35,06",
+   "adat": "cégközlemények; SASAC-élek 0 súly",
+   "megj": "Az anódlánc (Shanshan) csődreorganizáció után állami irányítású; Putailai családi (Liang 45,05), BTR vállalati."
+  },
+  {
+   "tipus": "Közös tulajdonos-háló (új)",
+   "szereplok": "NMG: CGF + IQ (állam) + Eni + Mitsui + GM + Panasonic; Novonix: Phillips 66 + LGES; Vianode: Hydro (kilépett) + Altor + GM offtake",
+   "adat": "cégközlemények/aggr.",
+   "megj": "Nyugati anódláncban az állam és a stratégiai ipar (autó/olaj) a B3 helyett; a B3 itt nincs."
+  },
+  {
+   "tipus": "Nem tulajdon-élek (új)",
+   "szereplok": "DOE, DFC, EXIM, DoD/DLA -> Syrah, Novonix, Westwater, GPH, Perpetua, UAMY",
+   "adat": "0 súly, hitel/támogatás/szerződés",
+   "megj": "9 él: kihagyva a tulajdonosi összegekből. Új irányított ciklus nincs (2)."
   }
  ],
  "gaps": {
-  "hivatalos_el": "198/424 (duplikátumok nélkül; nyers 201/429)",
+  "hivatalos_el": "233/499",
   "hivatalos_arany_pct": 46.7,
-  "elozo_hivatalos": "158/340 (46,5%)",
-  "uj_reteg_hivatalos": "41/87 (fémek)",
-  "b3_valodi_el": "69, ebből 23 hivatalos",
+  "elozo_hivatalos": "198/424 (46,7%)",
+  "uj_reteg_hivatalos": "36/75 (grafit/antimon)",
+  "b3_valodi_el": "77, ebből 23 hivatalos",
   "nem_reszesedes_el": 59,
   "utkozo_el": 1,
   "aggregator_el": 136,
   "regi_adat_el": 5,
-  "b3_nelkuli_ceg": "76/141",
+  "b3_nelkuli_ceg": "86/159",
   "atfedo_csomopontok": [
    "usdef~cf_noc/gd/rtx",
    "oil~cf_xom",
@@ -2453,20 +2714,28 @@
    "Teck: V 2,7-3,5 források eltérnek",
    "Shenghe MP: ~8% (Reuters) vs 3,11 (aggr.)",
    "Rio Chinalco 14,02 csak plc-ben",
-   "Eramet: jegybővítés 2026Q4 átrendez (APE <=49%)"
+   "Eramet: jegybővítés 2026Q4 átrendez (APE <=49%)",
+   "NEC BR 2,09 vs 8,47 (ismert, nem törölve)",
+   "Syrah AustralianSuper 49,5 (ASX 604, 31,2 számított)",
+   "Resonac: Custody 8,79 (2025.12.31) vs aggr.",
+   "Putailai Liang 24,79 vs 24,90 (zálogközlemény)",
+   "POSCO Holdings 58,2 vs 60,55 (kapcsolt)",
+   "NMG: IQ 17,9 (aggr.) vs 24,1 (13D/A, warrant); CGF 19,54 vs 24,11 hígítva",
+   "Novonix: P66 13,74/15,99 vs 11; LGES 4,98 elavult",
+   "Vianode: Hydro kilépés nem megerősített",
+   "Talga: csak letétkezelők mutatva"
   ],
   "legnagyobb_bizonytalansag": [
+   "grafit/antimon: B3 8/18 pozitív, mind aggr.; 10 cégben ismeretlen",
+   "kínai anódlánc tetején SASAC-élek 0 súly; BTR irányítója nincs",
+   "Syrah AustralianSuper 49,5 (túl nagy, ellenőrizendő)",
+   "USA DOE/EXIM/DoD tételek nem tulajdon, de a gráfban élként szerepelnek",
    "kínai fémláncok: SASAC/Chinalco/Minmetals/CIC aránya 0 súly",
    "Gulf-fém (Manara, ADQ, Orion): arány nincs",
    "B3 fémekben aggr. 13F (10 a 13-ból)",
    "Hancock közös tulajdon, B3-é nem",
    "Rio/Anglo/Teck egyesülés dátumok",
-   "magántulajdonú AI-laborok: OpenAI, Anthropic, xAI, Moonshot, DeepSeek, Sakana, PFN, G42, Sarvam",
-   "Gulf-szereplők (MGX, G42, Mubadala, ADIA, QIA, PIF): fő AI-körökben % nincs",
-   "B3 szerepe Anthropicban/AIP-ben/NVIDIA-ban % nélkül",
-   "SoftBank, Naver, Kakao nominee/aggregátor",
-   "vegyes alap (szavazat vs tőke) az autóiparban",
-   "VW családi lánc (Piëch/Porsche 100 placeholder)"
+   "magántulajdonú AI-laborok: OpenAI, Anthropic, xAI, Moonshot, DeepSeek, Sakana, PFN, G42, Sarvam"
   ],
   "ai_nulla_suly_el": "44/106 (42%)",
   "ai_b3_elek": "8 db (Naver 7,31, Tencent 5,57, Alibaba 5,26, Kakao 5,01, Samsung El. 5,07, SoftBank 2,42, Reliance 2,19, Baidu 0,2); hivatalos 2 (SoftBank SS letét, Alibaba HK)",
@@ -2483,37 +2752,40 @@
   "fem_b3_elek": "13 cég (Albemarle, MP, Freeport, Lynas, Energy Fuels, Rio, Glencore, Cameco, Iluka, Anglo, Almonty, Teck, Umicore); hivatalos 3 (Anglo, Umicore, Glencore); a többi 13F/aggregátor",
   "fem_nulla_b3": "Arcadium (felvásárolva), Eramet (<1%), SQM (ADR mögött), Arafura (nominee), 5 kínai A-részvény (a top10-ben nem szerepel), Zhuzhou stb.",
   "duplikalt_elek_a_grafban": [
-   "us->oil_glencore 12,17 és 12,2",
-   "qa->oil_glencore 8,92 kétszer",
-   "cf_cap->oil_glencore 5,31 kétszer (off 0 és 1)",
-   "oil_glasenberg és mt_glasenberg: ugyanaz a személy (10,39), két csomópont"
-  ]
+   "us->oil_total 6,5 + 3 (komponens, összeg)",
+   "sa->oil_aramco 81,48 + 16 (komponens)",
+   "us->jp_nec 2,09 vs 8,47 (ÜTKÖZŐ, jelezve; 8,47 számolva, 2,09 kizárva)",
+   "a Glencore-duplikátumok és mt_glasenberg a koordinátor által javítva"
+  ],
+  "gs_nulla_suly_el": "26/75 (35%)",
+  "gs_nem_tulajdon_el": 9,
+  "gs_b3_elek": "8 pozitív (UAMY 17,5, Resonac 8,24, Perpetua 7,6, Westwater 5,9, POSCO FM 3,7, Tokai 3,54, Putailai 0,48, Shanshan 0,28), mind 13F/aggregátor (hivatalos 0); 10 további 0 súlyú"
  },
  "insights": [
   {
    "n": 1,
-   "cim": "Kritikus fémek: a B3-kitettség itt a legmagasabb ágazati átlag (12,9, 13 adatos cég a 25-ből), magasabb mint az olajé (12,6), de 10/13 él aggregátor (13F), csak 3 hivatalos.",
-   "indoklas": "Albemarle 26,7, MP 21,3, Freeport 19,7, Lynas 19,5, Energy Fuels 16,9, Rio 14,8. A proxy-elsődleges értékek több helyen alacsonyabbak (MP 14,4+SS, Albemarle 20,1+SS). Kínai, SQM, Eramet, Arafura, Arcadium: B3 nincs/nem azonosítható. Közvetett (calc3): fémek E-átlag 4,51 vs közvetlen 4,06 (+0,45 pp), de lefedettség csak 32% a nem szűrt csomópontok miatt."
+   "cim": "Grafit/antimon: a B3 látható kitettsége alacsony (átlag 5,9, 8 adatos cég a 18-ból) és teljesen aggregátor-alapú (0 hivatalos B3-él); az anód-szektor kínai cégeiben a B3 <0,5%.",
+   "indoklas": "Antimon-oldal: UAMY 17,5, Perpetua 7,6; grafit-oldal: Resonac 8,24, Westwater 5,9, Tokai 3,54, POSCO FM 3,7; kínai Putailai 0,48, Shanshan 0,28, BTR/Hunan Gold 0. A közvetett (calc4) átlag szinte nem nő (1,39 -> 1,40), lefedettség 26% (befektető-csomópontok miatt)."
   },
   {
    "n": 2,
-   "cim": "Az állam a fémekben két típus: kínai állami láncok (51-100%, B3 ~0) és nyugati stratégiai állam (DoD az MP-ben 15, DFC/ADQ Orion, Francia állam Eramet 27,13, Ma'aden/PIF Manara).",
-   "indoklas": "A kínai láncok felső szintje (SASAC -> Chinalco/Minmetals/CRG/CIC) 0 súlyú. A nyugati ritkaföld-cégekben az állam gyakran a B3 mellett kisebbségi (MP: B3 21,3 + DoD 15 = 36,3; Rio: B3 14,8 + Chinalco 14,02). Chinalco tényleges ~26,9 pp Chihongban (számított)."
+   "cim": "Az anódlánc kínai oldala három különböző kontrolltípus: állami (Shanshan: Anhui/Wanwei 21,88; Hunan Gold ~32,7 tényleges), családi (Putailai: Liang 45,05), vállalati (BTR: Baoan 65,6, nincs irányító); a B3 egyikben sem számottevő.",
+   "indoklas": "A felső SASAC-élek 0 súlyúak. A nyugati grafit-cégekben az állam (NMG: CGF + IQ 37,46) és stratégiai ipar (Eni, GM, Panasonic, Phillips 66, LGES) a fő tulajdonos, a B3 hiányzik."
   },
   {
    "n": 3,
-   "cim": "Egy tulajdonos van mindhárom ágazatban (fegyver, AI, fém) pozitív %-kal: a Nagy Hármas (25 + 7 + 13 cég); Capital és Fidelity fegyver + fém, de AI nélkül; a nyugdíj/nominee szereplők fegyver + AI, fém nélkül.",
-   "indoklas": "Capital 3 fegyver + 7 fém; Fidelity 3 + 3; Norges AI 1 + fém 2; Qatar AI + fém; NPS/Master Trust/LIC fegyver + AI. A \"fém-AI-fegyver\" metszet tehát gyakorlatilag csak a B3, a kínai állam metszete 0 %-os élekből áll."
+   "cim": "Az USA hitel/DoD/DOE tételek nem tulajdon: DOE (Syrah 102 M$, Novonix 100 M$ + 754,8 M$ feltételes), DFC (Syrah ~93 M$), EXIM (Perpetua 2,9 Mrd$, Westwater 25 M$, GPH 2,07 Mrd$ LOI), DoD/DLA (GPH ~42 M$, Perpetua ~87 M$+, UAMY 245 M$ IDIQ).",
+   "indoklas": "Ezek 9 élként szerepelnek 0 súllyal; a fémeknél a DoD az MP-ben viszont 15% tulajdon. A két típus összekeverése (tulajdon vs finanszírozás) a gráfban ezzel jelölve, de nem ugyanaz a szerepük."
   },
   {
    "n": 4,
-   "cim": "Új struktúrák: Hancock négy fémcégben (Arafura 17,48, MP 7,8, Lynas 7,63, Teck 2,1), Rio-Arcadium (lítium egy B3+Chinalco+Capital körbe), Chinalco feed-forward (Chihong), Anglo-Teck dupla B3-tulajdon; irányított ciklus nincs új.",
-   "indoklas": "A hálózati ciklusszám 2 (Renault-Nissan, MOL-OTP). Feed-forward: Chinalco->China Copper->Chihong, Dongxing->Feixiang->YG, B3->Teck->Anglo."
+   "cim": "Négy ágazat (fegyver, fém, AI, grafit/antimon) közös tulajdonosa csak a Nagy Hármas (25 + 13 + 7 + 8 cég); Capital, Master Trust/Custody Bank, NPS három ágazatban van.",
+   "indoklas": "Capital: fegyver 3, fém 7, grafit 1 (Resonac 13,94); Master Trust + Custody: fegyver, AI, grafit (Resonac, Tokai); NPS: fegyver, AI, grafit (POSCO FM 5,04). Új irányított ciklus nincs (2); új feed-forward: Baoan -> Holdings -> BTR."
   },
   {
    "n": 5,
-   "cim": "Adatminőség: hivatalos arány 46,7% (előtte 46,5%); a fém-réteg 47% hivatalos, 23% 0 súlyú; a B3-élek hivatalos aránya 33% (előtte 36%); a gráfban 4-5 duplikált él van (Glencore).",
-   "indoklas": "Duplikátumok: us->Glencore 12,17/12,2; qa->Glencore; cf_cap->Glencore; Glasenberg 2 csomópont. Korreláció B3 vs állam: -0,24 (n=65); előtte -0,27 (n=54); a fém-réteg nélkül/AI/autó nélkül -0,34 (n=33)."
+   "cim": "Adatminőség: hivatalos arány 46,7% (előtte 46,7%); az új grafit/antimon réteg 48% hivatalos, 35% 0 súlyú; a valódi B3-élek hivatalos aránya 30% (előtte 33%); a Glencore-duplikátumok javítva; ismert ütköző él: us->NEC 2,09 vs 8,47.",
+   "indoklas": "B3-él nélküli cég 86/159. Korreláció B3 vs állam: -0,23 (n=73); előtte -0,24 (n=65); az újabb rétegek nélkül -0,34 (n=33)."
   }
  ]
 }
