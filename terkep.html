@@ -13,6 +13,10 @@ select{border-radius:8px}
 #ctl select{flex:1;min-width:0}
 canvas{width:100%;display:block;touch-action:none;cursor:grab;max-width:640px;margin:0 auto}
 #info{font-size:13px;margin-top:8px;min-height:90px}
+#info .kp{margin:8px 0;background:#1b2d60;border-radius:10px;padding:2px 10px}#info .kp>summary{cursor:pointer;color:#e9c46a;font-weight:700;padding:8px 0}
+#info .kp details{border-top:1px solid #2b3a6e;padding:4px 0}#info .kp details>summary{cursor:pointer;color:#e8ecf8;font-weight:600;padding:5px 0}
+#info .kr{margin:4px 0 8px;font-size:12.5px;line-height:1.4}#info .kr b{color:#e9c46a}#info .kr sup{color:#9aa7cc}#info .kt{font-size:11px;margin-left:4px;padding:0 5px;border-radius:5px;background:#0e1a3d;color:#9aa7cc}
+#info .ki{color:#9aa7cc;font-size:12px;margin:6px 0}#info .ks a{color:#6fa8ff}#info .ks div{font-size:12px;margin:3px 0}
 #info .e{margin-top:5px}
 #info .s{font-size:12px;color:#7d8bb3}
 #lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mt);margin-top:8px}
@@ -160,10 +164,26 @@ function frame(ts){
 if(tgt){let dl=tgt[0]-rot[0];dl=((dl+540)%360)-180;rot[0]+=dl*.12;rot[1]+=(tgt[1]-rot[1])*.12;if(Math.abs(dl)<.05&&Math.abs(tgt[1]-rot[1])<.05)tgt=null}
 else if(spin&&!drag)rot[0]+=.12;
 draw(ts);requestAnimationFrame(frame)}
+let KAP={};fetch('kapcsolatok.json').then(r=>r.json()).then(x=>{KAP=x;if(sel)info()}).catch(()=>{});
+function kapPanel(box){const k=KAP[sel];if(!k)return;
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const refs=(a)=>{const s=mk('sup',null,' ['+a.join(', ')+']');return s};
+const tag=c=>mk('span','kt',c==='h'?'hivatalos':'aggregátor');
+const root=mk('details','kp');root.appendChild(mk('summary',null,'Kapcsolatok és beszállítók'));
+if(k.intro)root.appendChild(mk('div','ki',k.intro));
+k.sec.forEach(sc=>{const d=mk('details');d.appendChild(mk('summary',null,sc.h));
+if(sc.rows)sc.rows.forEach(r=>{const p=mk('div','kr');p.appendChild(mk('b',null,r.k+': '));p.appendChild(document.createTextNode(r.t));if(r.s)p.appendChild(refs(r.s));if(r.c)p.appendChild(tag(r.c));d.appendChild(p)});
+if(sc.txt){const p=mk('div','kr');p.appendChild(document.createTextNode(sc.txt));if(sc.s)p.appendChild(refs(sc.s));if(sc.c)p.appendChild(tag(sc.c));d.appendChild(p)}
+root.appendChild(d)});
+const sd=mk('details');sd.appendChild(mk('summary',null,'Források'));const sw=mk('div','ks');
+(k.src||[]).forEach((x,i)=>{const row=mk('div');row.appendChild(document.createTextNode('['+(i+1)+'] '));if(/^https:\/\//.test(x.u)){const a=mk('a',null,x.n);a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';row.appendChild(a)}else row.appendChild(document.createTextNode(x.n));sw.appendChild(row)});
+sd.appendChild(sw);root.appendChild(sd);
+if(k.u)root.appendChild(mk('div','ki','Összegyűjtve: '+k.u));
+box.appendChild(root)}
 function info(){
 const n=N[sel],box=document.getElementById('info');box.textContent='';
 const h=document.createElement('div');h.style.fontWeight='600';h.textContent=n.n+' · '+GN[n.g];box.appendChild(h);
-const p=document.createElement('div');p.style.color='#9aa7cc';p.textContent=n.t;box.appendChild(p);
+const p=document.createElement('div');p.style.color='#9aa7cc';p.textContent=n.t;box.appendChild(p);kapPanel(box);
 E.forEach(e=>{if(e[0]!==sel&&e[1]!==sel)return;
 const d=document.createElement('div');d.className='e';
 const o=e[0]===sel?N[e[1]].n:N[e[0]].n;
