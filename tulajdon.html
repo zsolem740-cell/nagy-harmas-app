@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagy Hármas – Tulajdon (%)</title>
+<style>
+:root{--bg:#0e1630;--card:#16254f;--ink:#e8ecf8;--mut:#9aa7cc;--gold:#e9c46a;--up:#76c893;--dn:#f28482;--line:#2b3a6e;--v:#e9c46a;--b:#76c893;--s:#6fa8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;padding:10px 10px 40px;max-width:760px;margin:auto}
+h1{font-size:19px;margin:6px 0 2px}h3{margin:0 0 6px;font-size:15px}.sub{color:var(--mut);font-size:13px;margin-bottom:10px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:#1c2e63;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--gold);color:#1b1b1b;border-color:var(--gold);font-weight:600}
+.note{color:var(--mut);font-size:12.5px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap}.tile{flex:1;min-width:90px;background:#1c2e63;border-radius:10px;padding:8px 10px}
+.tile b{display:block;font-size:20px;color:var(--gold)}.tile span{font-size:12px;color:var(--mut)}
+input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0e1a3d;color:var(--ink);font-size:15px}
+.it{padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.it .top{display:flex;justify-content:space-between;gap:8px;font-size:14px}.it .top b{color:var(--gold);white-space:nowrap}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#0e1a3d;margin-top:4px}
+.bar i{display:block;height:100%}.bv{background:var(--v)}.bb{background:var(--b)}.bs{background:var(--s)}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin:4px 0}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.up{color:var(--up)}.dn{color:var(--dn)}
+button.more{width:100%;margin-top:8px;padding:9px;border-radius:10px;border:1px solid var(--line);background:#1c2e63;color:var(--ink);font-size:14px}
+</style></head><body>
+<h1>Tulajdon (%)</h1>
+<div class="sub">Mennyit tart a Nagy Hármas (Vanguard, BlackRock, State Street) együtt egy cég kibocsátott részvényeiből. Forrás: SEC 13F-HR és SEC XBRL.</div>
+<div class="card"><div class="tiles" id="tiles"></div></div>
+<div class="card">
+ <input type="search" id="q" placeholder="Keresés: cégnév vagy ticker" autocomplete="off">
+ <div class="row" id="sorts"></div>
+ <div class="lg"><span><i class="bv"></i>Vanguard</span><span><i class="bb"></i>BlackRock</span><span><i class="bs"></i>State Street</span></div>
+ <div id="list"></div><button class="more" id="more" style="display:none">Továbbiak</button>
+</div>
+<div class="card" id="det" style="display:none"></div>
+<div class="card note" id="meta"></div>
+<script>
+const SORTS=[['t','Összesen'],['0','Vanguard'],['1','BlackRock'],['2','State Street'],['n','Név']];
+let D=null,sort='t',shown=40,res=[];
+const $=id=>document.getElementById(id),last=r=>r[2][r[2].length-1],tot=r=>last(r).reduce((a,b)=>a+b,0);
+const fq=q=>q.slice(0,4)+' Q'+Math.ceil(+q.slice(5,7)/3),f1=x=>x.toFixed(1).replace('.',','),f2=x=>x.toFixed(2).replace('.',',');
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function render(){
+ const t=norm($('q').value.trim());
+ res=D.c.filter(r=>!t||norm(r[0]).includes(t)||norm(r[1]).includes(t));
+ res.sort((a,b)=>sort==='n'?a[0].localeCompare(b[0]):sort==='t'?tot(b)-tot(a):last(b)[+sort]-last(a)[+sort]);
+ $('list').innerHTML=res.slice(0,shown).map((r,i)=>{const l=last(r),s=tot(r);return `<div class="it" data-i="${i}"><div class="top"><span>${r[0]}${r[1]?' <span class="note">'+r[1]+'</span>':''}</span><b>${f1(s)}%</b></div><div class="bar" style="width:${Math.min(100,s/45*100)}%"><i class="bv" style="width:${l[0]/s*100}%"></i><i class="bb" style="width:${l[1]/s*100}%"></i><i class="bs" style="width:${l[2]/s*100}%"></i></div></div>`}).join('')||'<div class="note">Nincs találat.</div>';
+ $('more').style.display=res.length>shown?'block':'none';
+}
+function detail(r){
+ const q=D.q;let h=`<h3>${r[0]}${r[1]?' ('+r[1]+')':''}</h3><table><tr><th>Negyedév</th><th>Vang.</th><th>BlackR.</th><th>St.St.</th><th>Össz.</th><th>Δ</th></tr>`;
+ r[2].forEach((p,i)=>{if(!p)return;const s=p[0]+p[1]+p[2];let d='';const pr=i>0?r[2][i-1]:null;if(pr){const ds=s-(pr[0]+pr[1]+pr[2]);d=`<span class="${ds>0.005?'up':ds<-0.005?'dn':''}">${ds>0?'+':''}${f2(ds)}</span>`}
+  h+=`<tr><td>${fq(q[i])}</td><td>${f2(p[0])}</td><td>${f2(p[1])}</td><td>${f2(p[2])}</td><td><b>${f2(s)}</b></td><td>${d}</td></tr>`});
+ h+='</table><div class="note" style="margin-top:6px">A Δ százalékpontban az előző negyedévhez képest. Az index-alapok állománya a részvény-kibocsátással és az index-összetétellel is változik, ezért a mozgás önmagában nem döntés.</div>';
+ const el=$('det');el.innerHTML=h;el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+fetch('tulajdon.json').then(r=>r.json()).then(d=>{D=d;
+ $('tiles').innerHTML=`<div class="tile"><b>${d.n}</b><span>cég</span></div><div class="tile"><b>${f1(d.median)}%</b><span>medián (3 együtt)</span></div><div class="tile"><b>${f1(d.over20)}%</b><span>cégnél 20% felett</span></div>`;
+ $('sorts').innerHTML=SORTS.map(s=>`<span class="chip${s[0]===sort?' on':''}" data-s="${s[0]}">${s[1]}</span>`).join('');
+ $('meta').innerHTML=`Adatnegyedévek: ${d.q.map(fq).join(', ')}. A kibocsátott részvényszám (nevező) az SEC XBRL cover-page vagy mérleg adata, a negyedév végéhez legközelebbi dátummal. Vanguard 2026: 9 al-entitás összege (~97% lefedettség). Meta és Alphabet nevezője közelítés. Többosztályú cégek (Visa, Mastercard, Berkshire), külföldi és ír/brit cégek hiányoznak.`;
+ render()}).catch(()=>{$('list').textContent='Az adat nem tölthető be.'});
+$('q').addEventListener('input',()=>{shown=40;render()});
+$('more').onclick=()=>{shown+=60;render()};
+$('sorts').addEventListener('click',e=>{const s=e.target.dataset.s;if(!s)return;sort=s;shown=40;document.querySelectorAll('#sorts .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===s));render()});
+$('list').addEventListener('click',e=>{const it=e.target.closest('.it');if(it)detail(res[+it.dataset.i])});
+</script></body></html>
