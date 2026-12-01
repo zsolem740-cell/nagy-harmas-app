@@ -207,7 +207,7 @@ const cnt=()=>{const f=it.filter(h=>(h.a==='p'||h.a==='t')&&root.contains(h._r))
 it.forEach(h=>{const r=document.createElement('div');r.className='hr';h._r=r;
 const b=document.createElement('span');b.className='hx';b.textContent='×';b.title='Törlés';
 b.onclick=()=>{const a=hirX();a.push(h.l);hirSave(a);r.remove();cnt()};r.appendChild(b);
-const d=document.createElement('div');d.className='hd';d.textContent=h.d+(HAL[h.a]?' · '+HAL[h.a]:'');if(h.a==='p'||h.a==='t')d.style.color='#e6b84d';r.appendChild(d);
+const d=document.createElement('div');d.className='hd';d.textContent=h.d+(HAL[h.a]?' · '+HAL[h.a]:'')+(h.k?' · '+String(h.k).slice(0,40):'')+(h.n2?' · névtelen forrás':'');if(h.a==='p'||h.a==='t')d.style.color='#e6b84d';r.appendChild(d);
 const a=document.createElement('a');a.textContent=h.t;a.href=h.l;a.target='_blank';a.rel='noopener noreferrer';r.appendChild(a);root.appendChild(r)});
 const all=document.createElement('div');all.className='ki';all.style.cursor='pointer';all.textContent='Mind törlése ezeknél a híreknél';
 all.onclick=()=>{const a=hirX();it.forEach(h=>a.push(h.l));hirSave(a);root.remove()};root.appendChild(all);
