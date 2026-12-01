@@ -293,6 +293,388 @@
    "hivatalos_arany": "47,6% -> 48,0% -> 51,2% (374/730)",
    "b3_hivatalos": "33/125 -> 36/125 -> 60/127",
    "b3_allam_korr": "-0,277 -> -0,282 -> -0,28"
+  },
+  "csalad_vs_szorvany": {
+   "blokk_szabaly": "blokk = van egy nem-B3 tulajdonos-él (nem nominee, nem tőkealap-kezelő) >=20% tőkével vagy >=30% szavazattal (a gráf élsúlya vagy a címkében megadott szavazat%); szétszórt = nincs ilyen él (megjegyzés: a hiányzó tulajdonos-él nem bizonyíték a szórtságra, csak adathiány lehet)",
+   "hatokor": "fogyasztói + egészségügyi réteg (fc_/hc_), csak a pozitív B3-éllel rendelkező cégek; B3 % = az us->cég élek összege (proxy-alapú alsó korlátok); official = minden us-komponens official 1",
+   "kizart_b3_nelkul": {
+    "blokk": [
+     "Novonesis (ex-Novozymes)",
+     "Egis Gyógyszergyár"
+    ],
+    "szetszort": [
+     "Carrefour S.A."
+    ]
+   },
+   "blokkal_iranyitott": {
+    "osszes": {
+     "n": 12,
+     "atlag": 9.26,
+     "median": 7.39
+    },
+    "csak_hivatalos": {
+     "n": 6,
+     "atlag": 9.2,
+     "median": 6.65
+    },
+    "cegek": [
+     {
+      "nev": "Tyson Foods",
+      "b3_pct": 21.41,
+      "hivatalos": true,
+      "blokk": [
+       {
+        "tulajdonos": "Tyson Limited Partnership (Tyson család)",
+        "pct": 72.4,
+        "alap": "szavazat"
+       }
+      ]
+     },
+     {
+      "nev": "Estée Lauder Companies",
+      "b3_pct": 18.17,
+      "hivatalos": false,
+      "blokk": [
+       {
+        "tulajdonos": "LAL Family Corp. (Lauder-család)",
+        "pct": 60.6,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "Kraft Heinz",
+      "b3_pct": 14.47,
+      "hivatalos": true,
+      "blokk": [
+       {
+        "tulajdonos": "Berkshire Hathaway (BYD-ből kiszállt)",
+        "pct": 27.45,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "Walmart",
+      "b3_pct": 12.3,
+      "hivatalos": false,
+      "blokk": [
+       {
+        "tulajdonos": "Walton család (Walton Enterprises)",
+        "pct": 44.21,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "Roche Holding",
+      "b3_pct": 9.46,
+      "hivatalos": false,
+      "blokk": [
+       {
+        "tulajdonos": "Hoffmann/Oeri családi szavazati pool",
+        "pct": 64.97,
+        "alap": "szavazat"
+       }
+      ]
+     },
+     {
+      "nev": "Novo Nordisk",
+      "b3_pct": 7.88,
+      "hivatalos": false,
+      "blokk": [
+       {
+        "tulajdonos": "Novo Nordisk Alapítvány / Novo Holdings A/S",
+        "pct": 28.1,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "Yara International",
+      "b3_pct": 6.9,
+      "hivatalos": true,
+      "blokk": [
+       {
+        "tulajdonos": "Norvég állam",
+        "pct": 36.21,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "Coty Inc.",
+      "b3_pct": 6.4,
+      "hivatalos": true,
+      "blokk": [
+       {
+        "tulajdonos": "JAB Holding (JAB Beauty B.V.)",
+        "pct": 51.3,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "L'Oréal S.A.",
+      "b3_pct": 4.2,
+      "hivatalos": false,
+      "blokk": [
+       {
+        "tulajdonos": "Bettencourt Meyers család (Téthys SAS)",
+        "pct": 34.79,
+        "alap": "tőke"
+       },
+       {
+        "tulajdonos": "Nestlé S.A.",
+        "pct": 20.16,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "JBS N.V.",
+      "b3_pct": 3.96,
+      "hivatalos": false,
+      "blokk": [
+       {
+        "tulajdonos": "J&F (Batista fivérek, LuxCo)",
+        "pct": 50.15,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "Henkel AG & Co. KGaA",
+      "b3_pct": 3.03,
+      "hivatalos": true,
+      "blokk": [
+       {
+        "tulajdonos": "Henkel-család (share-pooling megállapodás)",
+        "pct": 61.85,
+        "alap": "tőke"
+       }
+      ]
+     },
+     {
+      "nev": "Beiersdorf AG",
+      "b3_pct": 2.96,
+      "hivatalos": true,
+      "blokk": [
+       {
+        "tulajdonos": "maxingvest (Herz-család)",
+        "pct": 54.4,
+        "alap": "tőke"
+       }
+      ]
+     }
+    ]
+   },
+   "szetszort": {
+    "osszes": {
+     "n": 31,
+     "atlag": 16.66,
+     "median": 17.1
+    },
+    "csak_hivatalos": {
+     "n": 19,
+     "atlag": 18.0,
+     "median": 17.8
+    },
+    "cegek": [
+     {
+      "nev": "Archer-Daniels-Midland",
+      "b3_pct": 29.14,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Mosaic Company",
+      "b3_pct": 26.09,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Corteva",
+      "b3_pct": 25.3,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Kimberly-Clark",
+      "b3_pct": 25.2,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Colgate-Palmolive",
+      "b3_pct": 24.39,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Merck & Co",
+      "b3_pct": 23.43,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Pfizer",
+      "b3_pct": 21.77,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Bunge Global SA",
+      "b3_pct": 20.87,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "PepsiCo",
+      "b3_pct": 18.3,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Mondelez International",
+      "b3_pct": 18.1,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "UnitedHealth Group",
+      "b3_pct": 18.1,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "AbbVie",
+      "b3_pct": 18.09,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Johnson & Johnson",
+      "b3_pct": 17.8,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Costco Wholesale",
+      "b3_pct": 17.62,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "CVS Health",
+      "b3_pct": 17.44,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Home Depot",
+      "b3_pct": 17.1,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Thermo Fisher Scientific",
+      "b3_pct": 16.49,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Unilever PLC",
+      "b3_pct": 16.17,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Coca-Cola Company",
+      "b3_pct": 15.89,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "McKesson",
+      "b3_pct": 15.7,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Eli Lilly",
+      "b3_pct": 15.4,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Procter & Gamble",
+      "b3_pct": 14.22,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "Novartis",
+      "b3_pct": 12.4,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Danone S.A.",
+      "b3_pct": 11.86,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Sanofi",
+      "b3_pct": 11.8,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Nutrien Ltd.",
+      "b3_pct": 10.2,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Nestlé S.A.",
+      "b3_pct": 9.94,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Ahold Delhaize",
+      "b3_pct": 9.03,
+      "hivatalos": false,
+      "blokk": []
+     },
+     {
+      "nev": "Bayer AG",
+      "b3_pct": 7.84,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "GSK",
+      "b3_pct": 5.69,
+      "hivatalos": true,
+      "blokk": []
+     },
+     {
+      "nev": "AstraZeneca",
+      "b3_pct": 5.05,
+      "hivatalos": false,
+      "blokk": []
+     }
+    ]
+   },
+   "regi_szamok_magyarazata": {
+    "regi": "8,8 (13 blokkos cég) / 18,7 (34 szétszórt)",
+    "szetszort_18_7": "közelítőleg reprodukálható: a mostani szétszórt csoport az nh-v38 gráf-értékekkel 19,1 (n=31) a régi 18,7-hez (n=34) képest; a 3 cég eltérését a hc_bayer duplikátum és a B3-adat nélküli cégek okozhatják",
+    "blokk_8_8": "nem reprodukálható pontosan: a régi 13-as lista Eli Lilly, Kraft Heinz és Coca-Cola cégeket is blokkosnak vette (Endowment 9,8, Berkshire 27,45/9,29), ezekkel 11,5 (nh-v38 értékekkel); a 10 családi/állami blokkos cég átlaga 9,0 (nh-v38 és nh-v45 értékekkel is), ez áll legközelebb a 8,8-hoz; az új szabály szerinti 12 cég átlaga nh-v38 értékekkel 9.7",
+    "nh_v45_hatas": "a szétszórt csoport átlaga az új proxy-alsó korlátokkal 19,1 -> 16,66; a blokkosé 9,7 -> 9,26 (a KHC és KO esik)"
+   }
   }
  },
  "top_exposure": [
