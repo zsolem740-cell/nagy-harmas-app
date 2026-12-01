@@ -9,13 +9,13 @@ h1{font-size:19px;margin:6px 0 2px}h3{margin:0 0 4px;font-size:15px}.sub{color:v
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hd b{color:var(--gold);font-size:17px}
 .co{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .co .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.co .nm small{color:var(--mut)}
-.co .v{width:52px;text-align:right;font-weight:600}.co .d{width:58px;text-align:right;font-size:13px}.up{color:var(--up)}.dn{color:var(--dn)}
+.co .v{width:52px;text-align:right;font-weight:600}.co .d{width:50px;text-align:right;font-size:13px}.up{color:var(--up)}.dn{color:var(--dn)}
 .lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:6px 0}.lg i{display:inline-block;width:14px;height:3px;margin-right:4px;vertical-align:middle}
 svg{width:100%;height:auto;display:block}
 .none{color:var(--mut);font-size:12.5px;padding-top:6px}
 </style></head><body>
 <h1>AI-lánc</h1>
-<div class="sub">Hogyan változott a Nagy Hármas (Vanguard, BlackRock, State Street) együttes részesedése az AI-lánc rétegeiben, a bentről kifelé sorrendben: chiptervezés → gyártás → memória → hálózat → felhő → szoftver → áram. Forrás: a Tulajdon % fül adata.</div>
+<div class="sub">Jobb oldalt két oszlop: a Big Three részesedés változása (pp) és az árfolyam változása (%) ugyanazon időszakban. Hogyan változott a Nagy Hármas (Vanguard, BlackRock, State Street) együttes részesedése az AI-lánc rétegeiben, a bentről kifelé sorrendben: chiptervezés → gyártás → memória → hálózat → felhő → szoftver → áram. Forrás: a Tulajdon % fül adata.</div>
 <div class="card"><h3>Rétegek átlaga negyedévenként (%)</h3><div id="chart"></div><div class="lg" id="lg"></div><div class="note">Az átlag a réteg cégeinek egyszerű átlaga, nem tőkesúlyozott.</div></div>
 <div id="st"></div>
 <div class="card note" id="meta"></div>
@@ -33,6 +33,7 @@ const FOREIGN={TSM:'Taiwani tőzsdén is jegyzett: az ADS-ek a kibocsátás kis 
 const NOAVG=['ARM','TSM'];
 const $=id=>document.getElementById(id),f1=x=>x.toFixed(1).replace('.',','),f2=x=>x.toFixed(2).replace('.',',');
 const fq=q=>q.slice(0,4)+' Q'+Math.ceil(+q.slice(5,7)/3);
+const pc=r=>{if(!r.p)return null;const a=r.p.find(x=>x!=null),b=r.p[r.p.length-1];return a&&b?(b/a-1)*100:null};
 const tot=p=>p?p[0]+p[1]+p[2]:null;
 fetch('tulajdon.json').then(r=>r.json()).then(D=>{
  const by={};D.c.forEach(r=>String(r[1]).split('/').forEach(t=>{if(t&&!by[t])by[t]=r}));
@@ -40,14 +41,14 @@ fetch('tulajdon.json').then(r=>r.json()).then(D=>{
  let html='';
  CHAIN.forEach(([g,ts],gi)=>{
   const rows=[],miss=[];
-  ts.forEach(t=>{const r=by[t];if(!r||!r[2][nq-1]){miss.push(t);return}const s=r[2].map(tot);rows.push({t,n:r[0],s})});
+  ts.forEach(t=>{const r=by[t];if(!r||!r[2][nq-1]){miss.push(t);return}const s=r[2].map(tot);rows.push({t,n:r[0],s,p:r[3]||null})});
   const avg=D.q.map((_,i)=>{const v=rows.filter(r=>!NOAVG.includes(r.t)).map(r=>r.s[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
   series.push([g,avg]);
   rows.sort((a,b)=>b.s[nq-1]-a.s[nq-1]);
   const d0=avg[0],dN=avg[nq-1],dd=d0!=null&&dN!=null?dN-d0:null;
   html+=`<div class="card"><div class="hd"><h3 style="color:${COL[gi]}">${g}</h3><b>${dN!=null?f1(dN)+'%':''}</b></div>`+
    `<div class="note">${dd!=null?'Változás '+fq(D.q[0])+' óta: <span class="'+(dd>0.05?'up':dd<-0.05?'dn':'')+'">'+(dd>0?'+':'')+f2(dd)+' pp</span>':''}</div>`+
-   rows.map(r=>{const first=r.s.find(x=>x!=null),d=r.s[nq-1]-first;return `<div class="co"><span class="nm">${r.t} <small>${r.n.replace(/ (INC|CORP|CO|LTD|PLC|HLDGS?|NEW|DEL)\b\.?/gi,'').trim()}</small></span><span class="v">${f1(r.s[nq-1])}%</span><span class="d ${d>0.05?'up':d<-0.05?'dn':''}">${d>0?'+':''}${f2(d)}</span></div>`}).join('')+
+   rows.map(r=>{const first=r.s.find(x=>x!=null),d=r.s[nq-1]-first;return `<div class="co"><span class="nm">${r.t} <small>${r.n.replace(/ (INC|CORP|CO|LTD|PLC|HLDGS?|NEW|DEL)\b\.?/gi,'').trim()}</small></span><span class="v">${f1(r.s[nq-1])}%</span><span class="d ${d>0.05?'up':d<-0.05?'dn':''}">${d>0?'+':''}${f2(d)}</span><span class="d ${pc(r)>0.5?'up':pc(r)<-0.5?'dn':''}">${pc(r)==null?'–':(pc(r)>0?'+':'')+Math.round(pc(r))+'%'}</span></div>`}).join('')+
    (miss.length?`<div class="none">Nincs adat: ${miss.map(t=>t+(FOREIGN[t]?' ('+FOREIGN[t]+')':'')).join(' · ')}</div>`:'')+
    (rows.some(r=>FOREIGN[r.t])?`<div class="none">${rows.filter(r=>FOREIGN[r.t]).map(r=>r.t+': '+FOREIGN[r.t]).join(' ')}</div>`:'')+`</div>`;
  });
