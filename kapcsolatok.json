@@ -2688,5 +2688,215 @@
     "u": "https://www.digitimes.com/news/a20260116PD236.html"
    }
   ]
+ },
+ "hu_telekom": {
+  "u": "2026-12-01",
+  "intro": "Nyilvános forrásokból (sajtó, vállalati közlemények) összegyűjtött fő kapcsolatok, nem a teljes beszállítói lánc. A bejelentett, de le nem zárt ügyletek nem végleges megállapodások.",
+  "sec": [
+   {
+    "h": "Tulajdonosok (5% felett)",
+    "rows": [
+     {
+      "k": "Deutsche Telekom Europe B.V.",
+      "t": "69,02% (617 436 759 db), a szabad forgalom 30,98% (BÉT, 2026. augusztus 31.).",
+      "s": [
+       1
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Láncolat a Deutsche Telekom AG-ig",
+      "t": "A Deutsche Telekom Europe B.V. 100%-ban a Deutsche Telekom Europe Holding B.V. tulajdona, ennek tulajdonosa a Deutsche Telekom Europe Holding GmbH, amely 100%-ban a Deutsche Telekom AG-é. A cég saját IR-oldala 2025. végén 65,78% közvetett részesedést mutat a Deutsche Telekom AG-nak. A két szám eltér; a különbség magyarázatát (például saját részvények, tőkeleszállítás) nem találtam meg.",
+      "s": [
+       2
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Saját részvény",
+      "t": "A társaság saját részvényállománya a tőkeleszállítás miatt 2026. június 1-jén 5% alá csökkent.",
+      "s": [
+       3
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Nagy Hármas",
+      "t": "Az 5% feletti listán nincs jelen. A kisebb részesedésük becslése (kb. 2%) a térképen aggregátor-adat, nem hivatalos.",
+      "s": [
+       1
+      ],
+      "c": "a"
+     }
+    ]
+   }
+  ],
+  "src": [
+   {
+    "n": "BÉT: Magyar Telekom, 5% feletti tulajdonosok (hivatalos, 2026.08.31.)",
+    "u": "https://bse.hu/pages/company_profile/$security/MTELEKOM"
+   },
+   {
+    "n": "Magyar Telekom IR: tulajdonosi szerkezet, 2025.12.31. (hivatalos)",
+    "u": "https://www.telekom.hu/about_us/investor_relations/at-a-glance"
+   },
+   {
+    "n": "Magyar Telekom: saját részvény 5% alá csökkenése, 2026.06.02. (BÉT, hivatalos)",
+    "u": "https://betb3.bet.hu/newkibdata/129474853/MagyarTelekom_kozlemeny_2June2026_3.pdf"
+   }
+  ]
+ },
+ "hu_4ig": {
+  "u": "2026-12-01",
+  "intro": "Nyilvános forrásokból (sajtó, vállalati közlemények) összegyűjtött fő kapcsolatok, nem a teljes beszállítói lánc. A bejelentett, de le nem zárt ügyletek nem végleges megállapodások.",
+  "sec": [
+   {
+    "h": "Tulajdonosok (5% felett, 2026. augusztus 31.)",
+    "rows": [
+     {
+      "k": "iG COM Magántőkealap, KZF Vagyonkezelő és iG TECH Invest (együtt)",
+      "t": "52,76% (157 787 385 db); külön-külön 38,93%, 12,12% és 1,71%. A sajtó szerint Jászai Gellért érdekeltségei, aki a cég elnök-vezérigazgatója.",
+      "s": [
+       1,
+       2
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Rheinmetall AG",
+      "t": "25,12% (75 125 069 db).",
+      "s": [
+       1
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Bartolomeu ICT Kft.",
+      "t": "5,72% (17 104 822 db).",
+      "s": [
+       1
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Szabad forgalom",
+      "t": "16,4%. Az 5% feletti listán a Nagy Hármas egyike sem szerepel.",
+      "s": [
+       1
+      ],
+      "c": "h"
+     }
+    ]
+   }
+  ],
+  "src": [
+   {
+    "n": "BÉT: 4iG, 5% feletti tulajdonosok (hivatalos, 2026.08.31.)",
+    "u": "https://bse.hu/pages/company_profile/$issuer/2937"
+   },
+   {
+    "n": "Privátbankár: Jászai Gellért a 4iG főrészvényese (sajtó)",
+    "u": "https://privatbankar.hu/reszveny/jaszai-gellert-lett-a-4ig-foreszvenyese-mire-keszulnek-meszaros-lorincek-326719"
+   }
+  ]
+ },
+ "hc_egis": {
+  "u": "2026-12-01",
+  "intro": "Nyilvános forrásokból (sajtó, vállalati közlemények) összegyűjtött fő kapcsolatok, nem a teljes beszállítói lánc. A bejelentett, de le nem zárt ügyletek nem végleges megállapodások.",
+  "sec": [
+   {
+    "h": "Tulajdonos",
+    "rows": [
+     {
+      "k": "Servier csoport",
+      "t": "2013 novemberében a Servier csoport 96,43%-ra növelte részesedését az Egisben, és élt a kényszerkivásárlási (squeeze-out) jogával; ezt követte a tőzsdei kivezetés. A cég ma a Servier csoport tagja. Nem tőzsdén jegyzett, ezért a Nagy Hármas 13F-adata nincs.",
+      "s": [
+       1
+      ],
+      "c": "a"
+     },
+     {
+      "k": "Servier csoport irányítása",
+      "t": "A saját cégprofil szerint a Servier csoportot francia székhelyű non-profit alapítvány irányítja.",
+      "s": [
+       2
+      ],
+      "c": "h"
+     }
+    ]
+   }
+  ],
+  "src": [
+   {
+    "n": "Portfolio: Servier kényszerkivásárlási joga az Egisben (2013)",
+    "u": "https://www.portfolio.hu/en/equity/20131115/servier-calls-squeeze-out-right-for-shares-of-hungarys-egis-delisting-to-ensue-376926"
+   },
+   {
+    "n": "Egis: cégprofil (hivatalos)",
+    "u": "https://ge.egis.health/company-profile"
+   }
+  ]
+ },
+ "hu_opus": {
+  "u": "2026-12-01",
+  "intro": "Nyilvános forrásokból (sajtó, vállalati közlemények) összegyűjtött fő kapcsolatok, nem a teljes beszállítói lánc. A bejelentett, de le nem zárt ügyletek nem végleges megállapodások.",
+  "sec": [
+   {
+    "h": "Tulajdonosok (5% felett)",
+    "rows": [
+     {
+      "k": "Mészáros Lőrinc",
+      "t": "25,71% (179 580 457 db), ebből 2,56% az Addition OPUS Zrt.-n keresztül.",
+      "s": [
+       1
+      ],
+      "c": "h"
+     },
+     {
+      "k": "OPUS GLOBAL Nyrt. (saját, leányvállalatokon át)",
+      "t": "21,62% (150 990 405 db).",
+      "s": [
+       1
+      ],
+      "c": "h"
+     },
+     {
+      "k": "DANUBE Magántőkealap",
+      "t": "6,11% (42 642 994 db).",
+      "s": [
+       1
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Talentis Management Kft. és Talentis Group Zrt.",
+      "t": "5,15% és 5,06% (35 976 482 és 35 305 404 db).",
+      "s": [
+       1
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Szabad forgalom",
+      "t": "36,35%. A Nagy Hármas egyike sem szerepel az 5% feletti listán. A sajtó szerint a cég Mészáros Lőrinc érdekeltségébe tartozik több formában (leányvállalatokon, közvetlenül, magántőkealapon át).",
+      "s": [
+       1,
+       2
+      ],
+      "c": "h"
+     }
+    ]
+   }
+  ],
+  "src": [
+   {
+    "n": "BÉT: OPUS GLOBAL, 5% feletti tulajdonosok (hivatalos, frissítve 2026.11.03.)",
+    "u": "https://bse.hu/pages/company_profile/$issuer/1612"
+   },
+   {
+    "n": "444: Opus Global, Mészáros Lőrinc érdekeltségei (sajtó, 2026.03.31.)",
+    "u": "https://444.hu/2026/03/31/rendkivuli-tajekoztatast-adott-ki-az-opus-atrendezi-a-cegben-a-sorokat-meszaros-lorinc"
+   }
+  ]
  }
 }
