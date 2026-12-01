@@ -1,10 +1,21 @@
 {
  "meta": {
-  "csomopont": 187,
-  "el": 234,
-  "hivatalos_el": 114,
+  "csomopont": 249,
+  "el": 340,
+  "hivatalos_el": 158,
   "megjegyzes": "B3 = us szuper-csomópont; minimum = hiányzó komponens; nominee = japán trust bankok/custody; vegyes alap: Stellantis/VW szavazat, B3 tőke; számított = a gráfból levezetett",
-  "kor": 4
+  "kor": 5,
+  "ai_reteg": {
+   "csomopont": 68,
+   "el": 106,
+   "hivatalos_el": 44,
+   "nulla_suly_el": 44,
+   "b3_elek": 8,
+   "b3_atlag_ai": 4.0,
+   "b3_adatos_ai_ceg": 7,
+   "ai_ceg": 31,
+   "megj": "AI-ágazat: B3 átlag 4,0 (7 adatos cég) vs olaj 12,6, fegyver 7,1, autó 7,5; a hivatalos B3-élek: SoftBank (SS letét), Alibaba (HK-részvény)."
+  }
  },
  "top_exposure": [
   {
@@ -179,6 +190,16 @@
   },
   {
    "rank": 18,
+   "id": "ai_naver",
+   "nev": "Naver (HyperCLOVA X)",
+   "b3_pct": 7.31,
+   "komponensek": "BR-csoport 7,31 (DART 5%-os bejelentés, sajtón/aggregátoron át)",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "+ NPS 9,49-9,60 állami; NVIDIA ~4,1 (új tőke 2026.11)."
+  },
+  {
+   "rank": 19,
    "id": "jp_mhi",
    "nev": "Mitsubishi Heavy Industries",
    "b3_pct": 7.06,
@@ -188,7 +209,7 @@
    "megjegyzes": "EDINET változásjelentés 2026.02.27."
   },
   {
-   "rank": 19,
+   "rank": 20,
    "id": "w_saab",
    "nev": "Saab",
    "b3_pct": 7.0,
@@ -198,7 +219,7 @@
    "megjegyzes": "Governance report 2025."
   },
   {
-   "rank": 20,
+   "rank": 21,
    "id": "hu_otp",
    "nev": "OTP Bank",
    "b3_pct": 6.66,
@@ -208,7 +229,7 @@
    "megjegyzes": "Aggregátor; az OTP IR nem említi."
   },
   {
-   "rank": 21,
+   "rank": 22,
    "id": "jp_fujitsu",
    "nev": "Fujitsu",
    "b3_pct": 6.32,
@@ -218,7 +239,7 @@
    "megjegyzes": "Fujitsu IR 2026.03.31; BR/V 5%-os bejelentés nincs."
   },
   {
-   "rank": 22,
+   "rank": 23,
    "id": "jp_ihi",
    "nev": "IHI",
    "b3_pct": 6.25,
@@ -228,7 +249,7 @@
    "megjegyzes": "EDINET 2026.10.15 (közvetítővel)."
   },
   {
-   "rank": 23,
+   "rank": 24,
    "id": "jp_melco",
    "nev": "Mitsubishi Electric",
    "b3_pct": 6.2,
@@ -238,7 +259,7 @@
    "megjegyzes": "IR 2026.09.30."
   },
   {
-   "rank": 24,
+   "rank": 25,
    "id": "ev_rivian",
    "nev": "Rivian",
    "b3_pct": 6.2,
@@ -248,7 +269,7 @@
    "megjegyzes": "A proxy-tábla 5,4%, a 13G újabb: 6,2."
   },
   {
-   "rank": 25,
+   "rank": 26,
    "id": "hu_richter",
    "nev": "Richter",
    "b3_pct": 5.62,
@@ -258,7 +279,17 @@
    "megjegyzes": "Aggregátor, dátum nélkül."
   },
   {
-   "rank": 26,
+   "rank": 27,
+   "id": "ai_tencent",
+   "nev": "Tencent",
+   "b3_pct": 5.57,
+   "komponensek": "V 2,97 + BR 2,60",
+   "tipus": "összeg (B+V), aggregátor",
+   "hivatalos": false,
+   "megjegyzes": "Prosus 22,66, Ma Huateng 8,82; nagy kínai AI-labor-tulajdonos (Minimax, Zhipu, DeepSeek, Kakao)."
+  },
+  {
+   "rank": 28,
    "id": "hu_mol",
    "nev": "MOL",
    "b3_pct": 5.47,
@@ -268,7 +299,7 @@
    "megjegyzes": "Aggregátor 2026-11-30."
   },
   {
-   "rank": 27,
+   "rank": 29,
    "id": "au_stellantis",
    "nev": "Stellantis",
    "b3_pct": 5.38,
@@ -278,7 +309,7 @@
    "megjegyzes": "MarketScreener. A többi Stellantis-él SZAVAZATI arány: vegyes alap."
   },
   {
-   "rank": 28,
+   "rank": 30,
    "id": "jp_khi",
    "nev": "Kawasaki Heavy Industries",
    "b3_pct": 5.29,
@@ -288,7 +319,17 @@
    "megjegyzes": "2025.08.29."
   },
   {
-   "rank": 29,
+   "rank": 31,
+   "id": "ai_alibaba",
+   "nev": "Alibaba",
+   "b3_pct": 5.26,
+   "komponensek": "BR 5,26 (HK-részvény, HKEX DI-értesítés)",
+   "tipus": "csak BlackRock: MINIMUM, csak HK-részvény",
+   "hivatalos": true,
+   "megjegyzes": "A 20-F nem nevez meg 5% feletti tulajdonost."
+  },
+  {
+   "rank": 32,
    "id": "w_safran",
    "nev": "Safran",
    "b3_pct": 5.18,
@@ -298,7 +339,7 @@
    "megjegyzes": "MarketScreener."
   },
   {
-   "rank": 30,
+   "rank": 33,
    "id": "w_hanwha",
    "nev": "Hanwha Aerospace",
    "b3_pct": 5.12,
@@ -308,7 +349,17 @@
    "megjegyzes": "Aggregátor, dátum nélkül."
   },
   {
-   "rank": 31,
+   "rank": 34,
+   "id": "ev_samsunge",
+   "nev": "Samsung Electronics (a Samsung SDI tulajdonosa)",
+   "b3_pct": 5.07,
+   "komponensek": "BR ~5,07 (FSS-bejelentés 2025.09)",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "NPS 7,84, Samsung Life 8,51. Nem AI-labor, de AI-chip/memória-szereplő."
+  },
+  {
+   "rank": 35,
    "id": "w_airbus",
    "nev": "Airbus",
    "b3_pct": 5.06,
@@ -318,7 +369,7 @@
    "megjegyzes": "Board report 2025; V/SS hivatalos adat nincs."
   },
   {
-   "rank": 32,
+   "rank": 36,
    "id": "kr_kai",
    "nev": "Korea Aerospace Industries (KAI)",
    "b3_pct": 5.02,
@@ -328,7 +379,17 @@
    "megjegyzes": "Sajtó a 2026.07-i 5%-os közzétételre hivatkozva."
   },
   {
-   "rank": 33,
+   "rank": 37,
+   "id": "ai_kakao",
+   "nev": "Kakao",
+   "b3_pct": 5.01,
+   "komponensek": "BR-csoport 5,01",
+   "tipus": "csak BlackRock: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "Sajtó 2026.10; Kim Beom-su 24,0."
+  },
+  {
+   "rank": 38,
    "id": "cam",
    "nev": "Cameco",
    "b3_pct": 5.0,
@@ -338,7 +399,7 @@
    "megjegyzes": "Tartomány: 5,1-5,8."
   },
   {
-   "rank": 34,
+   "rank": 39,
    "id": "ev_byd",
    "nev": "BYD",
    "b3_pct": 4.99,
@@ -348,7 +409,7 @@
    "megjegyzes": "Simply Wall St 2025.10."
   },
   {
-   "rank": 35,
+   "rank": 40,
    "id": "au_toyota",
    "nev": "Toyota",
    "b3_pct": 4.62,
@@ -358,7 +419,7 @@
    "megjegyzes": "Toyota IR 2026.03.31; BlackRock nincs a top 10-ben. A szövegben Master Trust 12,8 + Custody Bank 6,10 is van (nem él)."
   },
   {
-   "rank": 36,
+   "rank": 41,
    "id": "kr_lig",
    "nev": "LIG Nex1",
    "b3_pct": 4.53,
@@ -368,7 +429,7 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 37,
+   "rank": 42,
    "id": "au_hmc",
    "nev": "Hyundai Motor",
    "b3_pct": 4.34,
@@ -378,7 +439,7 @@
    "megjegyzes": "Aggregátor, DART nem ellenőrzött."
   },
   {
-   "rank": 38,
+   "rank": 43,
    "id": "w_renk",
    "nev": "Renk",
    "b3_pct": 4.05,
@@ -388,7 +449,7 @@
    "megjegyzes": "Szavazati jog közlés."
   },
   {
-   "rank": 39,
+   "rank": 44,
    "id": "kr_poongsan",
    "nev": "Poongsan",
    "b3_pct": 3.49,
@@ -398,7 +459,7 @@
    "megjegyzes": "Aggregátor 2025."
   },
   {
-   "rank": 40,
+   "rank": 45,
    "id": "w_hensoldt",
    "nev": "Hensoldt",
    "b3_pct": 3.39,
@@ -408,7 +469,17 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 41,
+   "rank": 46,
+   "id": "ai_softbank",
+   "nev": "SoftBank Group",
+   "b3_pct": 2.42,
+   "komponensek": "State Street Bank 505001 letéti számla",
+   "tipus": "csak SS custody (nominee)",
+   "hivatalos": true,
+   "megjegyzes": "Master Trust 16,29 + Custody Bank 6,31 nominee külön (22,6); Son Masayoshi 32,67."
+  },
+  {
+   "rank": 47,
    "id": "au_honda",
    "nev": "Honda",
    "b3_pct": 2.4,
@@ -418,7 +489,17 @@
    "megjegyzes": "IR 2026.09.30; Master Trust 16,7 + Custody Bank 6,8 a szövegben."
   },
   {
-   "rank": 42,
+   "rank": 48,
+   "id": "ai_me_reliance",
+   "nev": "Reliance Industries (Jio/Reliance Intelligence anyja)",
+   "b3_pct": 2.19,
+   "komponensek": "csak Vanguard Capital Mgmt",
+   "tipus": "csak Vanguard: MINIMUM",
+   "hivatalos": false,
+   "megjegyzes": "Promoter 50,44; LIC 7,11."
+  },
+  {
+   "rank": 49,
    "id": "hu_telekom",
    "nev": "Magyar Telekom",
    "b3_pct": 2.14,
@@ -428,7 +509,7 @@
    "megjegyzes": "Aggregátor."
   },
   {
-   "rank": 43,
+   "rank": 50,
    "id": "au_nissan",
    "nev": "Nissan",
    "b3_pct": 2.12,
@@ -438,7 +519,7 @@
    "megjegyzes": "IR-ből számolt."
   },
   {
-   "rank": 44,
+   "rank": 51,
    "id": "aselsan",
    "nev": "Aselsan",
    "b3_pct": 2.1,
@@ -448,7 +529,7 @@
    "megjegyzes": "SS nincs."
   },
   {
-   "rank": 45,
+   "rank": 52,
    "id": "elbit",
    "nev": "Elbit Systems",
    "b3_pct": 1.9,
@@ -458,7 +539,7 @@
    "megjegyzes": "Becslés (~)."
   },
   {
-   "rank": 46,
+   "rank": 53,
    "id": "jp_subaru",
    "nev": "Subaru",
    "b3_pct": 1.88,
@@ -468,7 +549,7 @@
    "megjegyzes": "IR 2026.03.31."
   },
   {
-   "rank": 47,
+   "rank": 54,
    "id": "kr_hanwha_systems",
    "nev": "Hanwha Systems",
    "b3_pct": 1.73,
@@ -478,7 +559,7 @@
    "megjegyzes": "Aggregátor 2025."
   },
   {
-   "rank": 48,
+   "rank": 55,
    "id": "ev_saic",
    "nev": "SAIC Motor",
    "b3_pct": 0.5,
@@ -488,7 +569,7 @@
    "megjegyzes": "Aggregátor; az állami blokk 73,68."
   },
   {
-   "rank": 49,
+   "rank": 56,
    "id": "ev_catl",
    "nev": "CATL",
    "b3_pct": 0.28,
@@ -496,6 +577,16 @@
    "tipus": "csak BlackRock: MINIMUM",
    "hivatalos": true,
    "megjegyzes": "SFO-tábla; csak a H-osztály látszik."
+  },
+  {
+   "rank": 57,
+   "id": "ai_baidu",
+   "nev": "Baidu",
+   "b3_pct": 0.2,
+   "komponensek": "BR 521 e + SS 82 e ADS (13F)",
+   "tipus": "becslés 13F darabszámból",
+   "hivatalos": false,
+   "megjegyzes": "Robin Li 18,6 (60,2% szavazat)."
   },
   {
    "rank": null,
@@ -552,6 +643,27 @@
    "nev": "Li Shufu a Geely Holdingban",
    "b3_pct": null,
    "megjegyzes": "nincs % adat"
+  },
+  {
+   "rank": null,
+   "id": "us->ai_nvidia",
+   "nev": "NVIDIA (13F)",
+   "b3_pct": null,
+   "megjegyzes": "0 súly; a 13F érték BR 444 + V 352 + SS 234 Mrd USD, nem %"
+  },
+  {
+   "rank": null,
+   "id": "us->ai_me_anthropic",
+   "nev": "Anthropic",
+   "b3_pct": null,
+   "megjegyzes": "0 súly: BlackRock-leányalapok a G-körben, % nincs"
+  },
+  {
+   "rank": null,
+   "id": "us->ai_me_aip",
+   "nev": "AI Infrastructure Partnership",
+   "b3_pct": null,
+   "megjegyzes": "0 súly: BlackRock+GIP alapító, % nincs"
   }
  ],
  "concentration": {
@@ -907,6 +1019,42 @@
     "szuveren": 0.0,
     "egyeb": 100.0,
     "tipus": "autóipari blokk-bontás"
+   },
+   {
+    "nev": "HUMAIN (Szaúd)",
+    "reszletek": "PIF 51 + Aramco 49 (Aramco 81,48-ban állami); B3 nincs adat",
+    "b3_plus_allam_pct": 51.0,
+    "statusz": "többségi szuverén, 100% állami kötődés"
+   },
+   {
+    "nev": "Naver",
+    "reszletek": "NPS 9,49 + B3 (BR) 7,31",
+    "b3_plus_allam_pct": 16.8,
+    "statusz": "<30"
+   },
+   {
+    "nev": "TikTok USDS JV",
+    "reszletek": "MGX 15 (szuverén-kötődés, Mubadala/G42 alapító) + Oracle 15 + Silver Lake 15 + ByteDance 19,9; B3 nincs",
+    "b3_plus_allam_pct": 15.0,
+    "statusz": "<30 (MGX állami minősítése nem ellenőrzött)"
+   },
+   {
+    "nev": "ByteDance",
+    "reszletek": "kínai állam 1 (aranyrészvény); Zhang Yiming ~20 gazdasági + >50 szavazat (becslés); SIG ~15, HSG ~11; B3 nincs",
+    "b3_plus_allam_pct": 1.0,
+    "statusz": "magán; adathiány"
+   },
+   {
+    "nev": "DeepSeek",
+    "reszletek": "Liang Wenfeng 25,6 + Ningbo Chengen 49,7 = 75,3; állam: Nemzeti MI-alap 0,39 (+China Mobile-kötődés ~1,3 számolt)",
+    "b3_plus_allam_pct": 0.39,
+    "statusz": "magán, alapító-irányított"
+   },
+   {
+    "nev": "SoftBank (látható B3 + nominee)",
+    "reszletek": "látható B3 2,42 (SS letét) + trust bankok 22,6 nominee; Son 32,67",
+    "b3_plus_nominee_felso_korlat_pct": 25.02,
+    "statusz": "felső korlát, túlbecsül"
    }
   ],
   "teljesen_allami": [
@@ -1007,12 +1155,12 @@
    {
     "orszag": "USA",
     "b3_atlag": 17.1,
-    "allam_atlag": 6.3,
-    "csalad_atlag": 6.6,
+    "allam_atlag": 4.2,
+    "csalad_atlag": 3.5,
     "b3_adatos_ceg": 8,
-    "ceg": 9,
+    "ceg": 17,
     "db_30_felett": 1,
-    "megj": "Northrop, GD, RTX, Exxon + Ford, GM, Tesla, Rivian, Lucid"
+    "megj": "+ OpenAI, Anthropic, SpaceX/xAI, NVIDIA, AIP (B3 % nincs egyiknél)"
    },
    {
     "orszag": "UK",
@@ -1065,16 +1213,6 @@
     "megj": "Airbus, Stellantis"
    },
    {
-    "orszag": "Japán",
-    "b3_atlag": 5.1,
-    "allam_atlag": 0.0,
-    "csalad_atlag": 0.0,
-    "b3_adatos_ceg": 10,
-    "ceg": 12,
-    "db_30_felett": 0,
-    "megj": "fegyver 7 + Toyota/Honda/Nissan (SS custody) + Panasonic; Toshiba magán; a nominee ~21,4% átlag"
-   },
-   {
     "orszag": "Magyarország",
     "b3_atlag": 5.0,
     "allam_atlag": 18.8,
@@ -1095,6 +1233,16 @@
     "megj": "Cameco"
    },
    {
+    "orszag": "Dél-Korea",
+    "b3_atlag": 4.9,
+    "allam_atlag": 10.7,
+    "csalad_atlag": 0.5,
+    "b3_adatos_ceg": 9,
+    "ceg": 13,
+    "db_30_felett": 1,
+    "megj": "+ Naver, Kakao, LG; Samsung SDI/LGES"
+   },
+   {
     "orszag": "Németország",
     "b3_atlag": 4.9,
     "allam_atlag": 12.9,
@@ -1105,14 +1253,34 @@
     "megj": "Rheinmetall, Hensoldt, Renk + VW, Mercedes, BMW (az autóknál B3 nincs adat)"
    },
    {
-    "orszag": "Dél-Korea",
-    "b3_atlag": 4.5,
-    "allam_atlag": 11.8,
-    "csalad_atlag": 0.6,
-    "b3_adatos_ceg": 7,
-    "ceg": 10,
-    "db_30_felett": 1,
-    "megj": "6 fegyver + HMC (B3); LGES, SDI, KIA nincs"
+    "orszag": "Japán",
+    "b3_atlag": 4.8,
+    "allam_atlag": 0.1,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 11,
+    "ceg": 15,
+    "db_30_felett": 0,
+    "megj": "fegyver, autó, SoftBank/Sakana/PFN (nominee ~21,4 átlag)"
+   },
+   {
+    "orszag": "Kína",
+    "b3_atlag": 2.8,
+    "allam_atlag": 27.5,
+    "csalad_atlag": 5.3,
+    "b3_adatos_ceg": 6,
+    "ceg": 18,
+    "db_30_felett": 5,
+    "megj": "AI: ByteDance, Tencent, Alibaba, Baidu, Moonshot, Zhipu, MiniMax, DeepSeek (B3: Tencent 5,57, Alibaba 5,26, Baidu 0,2); EV/akkumulátor, fegyver"
+   },
+   {
+    "orszag": "India",
+    "b3_atlag": 2.2,
+    "allam_atlag": 25.1,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 1,
+    "ceg": 12,
+    "db_30_felett": 4,
+    "megj": "+ Reliance/Jio/Sarvam/Krutrim: egyetlen B3-él (Reliance V 2,19)"
    },
    {
     "orszag": "Törökország",
@@ -1135,14 +1303,24 @@
     "megj": "Elbit (2 cégből)"
    },
    {
-    "orszag": "Kína",
-    "b3_atlag": 1.9,
-    "allam_atlag": 49.1,
-    "csalad_atlag": 9.6,
-    "b3_adatos_ceg": 3,
-    "ceg": 10,
-    "db_30_felett": 5,
-    "megj": "CATL, BYD, SAIC (B3 0,3-5), a többi állami/családi; AVIC, NIO, Geely: nincs B3"
+    "orszag": "UAE",
+    "b3_atlag": null,
+    "allam_atlag": 0,
+    "csalad_atlag": 0,
+    "b3_adatos_ceg": 0,
+    "ceg": 2,
+    "db_30_felett": 0,
+    "megj": "G42, Core42: tulajdonosi % nincs"
+   },
+   {
+    "orszag": "Szaúd-Arábia",
+    "b3_atlag": null,
+    "allam_atlag": 74.2,
+    "csalad_atlag": 0.0,
+    "b3_adatos_ceg": 0,
+    "ceg": 2,
+    "db_30_felett": 2,
+    "megj": "Aramco, HUMAIN"
    },
    {
     "orszag": "Olaszország",
@@ -1183,26 +1361,6 @@
     "ceg": 4,
     "db_30_felett": 4,
     "megj": "4 cég"
-   },
-   {
-    "orszag": "India",
-    "b3_atlag": null,
-    "allam_atlag": 48.3,
-    "csalad_atlag": 0.0,
-    "b3_adatos_ceg": 0,
-    "ceg": 6,
-    "db_30_felett": 4,
-    "megj": "6 cég: 4 állami PSU + 2 magán; B3-él nincs"
-   },
-   {
-    "orszag": "Szaúd-Arábia",
-    "b3_atlag": null,
-    "allam_atlag": 97.5,
-    "csalad_atlag": 0.0,
-    "b3_adatos_ceg": 0,
-    "ceg": 1,
-    "db_30_felett": 1,
-    "megj": "Aramco"
    }
   ],
   "agazat": [
@@ -1261,6 +1419,15 @@
     "db_30_felett": 0
    },
    {
+    "agazat": "AI-labor/infra",
+    "ceg": 31,
+    "b3_adatos": 7,
+    "b3_atlag": 4.0,
+    "allam_atlag": 3.4,
+    "csalad_atlag": 0.0,
+    "db_30_felett": 1
+   },
+   {
     "agazat": "telekom",
     "ceg": 1,
     "b3_adatos": 1,
@@ -1300,14 +1467,14 @@
    }
   ],
   "b3_allam_korrelacio": {
-   "r": -0.3,
-   "n": 47,
-   "r_japan_nelkul": -0.37,
-   "n_japan_nelkul": 37,
-   "r_auto_nelkul": -0.32,
-   "n_auto_nelkul": 35,
-   "elozo_r": -0.32,
-   "elozo_n": 35,
+   "r": -0.27,
+   "n": 54,
+   "r_japan_nelkul": -0.33,
+   "n_japan_nelkul": 43,
+   "r_auto_ai_nelkul": -0.32,
+   "n_auto_ai_nelkul": 35,
+   "elozo_r": -0.3,
+   "elozo_n": 47,
    "szamitott": true
   },
   "b3_capital_fidelity": {
@@ -1437,6 +1604,36 @@
     "pp": 2.56,
     "kepletek": "0,15x0,1705 (a Natixis/fiducie ~18,66 nincs benne)",
     "szamitott": true
+   },
+   {
+    "mit": "TikTok JV: MGX (Mubadala/G42 alapító) közvetlen",
+    "pp": 15.0,
+    "kepletek": "15 (Silver Lake-közlemény); a Mubadala/G42 tényleges hányada MGX-ben nincs %",
+    "szamitott": false
+   },
+   {
+    "mit": "Jio Platforms: Gulf-állami összesen (PIF 2,25 + Mubadala 1,8)",
+    "pp": 4.05,
+    "kepletek": "2,25 + 1,8 (aggregátor, IPO utáni)",
+    "szamitott": true
+   },
+   {
+    "mit": "Jio: Reliance tényleges B3-sávja (Vanguard 2,19% x 64,48)",
+    "pp": 1.41,
+    "kepletek": "0,0219 x 64,48; csak V; ALSÓ korlát",
+    "szamitott": true
+   },
+   {
+    "mit": "HUMAIN: PIF közvetlen, Aramco-n át további állam",
+    "pp": 51.0,
+    "kepletek": "51 PIF + 49 x 0,9748 (Aramco állam+PIF-kötődő) = ~98,8 összesen szuverén",
+    "szamitott": true
+   },
+   {
+    "mit": "Naver: NVIDIA új részvény (saját számítás ~4,1)",
+    "pp": 4.1,
+    "kepletek": "1 Mrd USD / 6 558 435 db; Naver DART-bejelentés alapján",
+    "szamitott": true
    }
   ]
  },
@@ -1515,6 +1712,51 @@
    "tulajdonos": "Stellantis + Mercedes + TotalEnergies",
    "szektorok": "ACC (JV)",
    "reszesedesek": "45 + 30 + 25 (TotalEnergies-oldal, hivatalos)."
+  },
+  {
+   "tulajdonos": "Nagy Hármas (BR) az AI-rétegben",
+   "szektorok": "AI-labor/infra + fegyver/autó/olaj",
+   "reszesedesek": "Naver 7,31; Tencent 5,57; Alibaba 5,26; Kakao 5,01; Samsung El. 5,07; SoftBank 2,42 (SS letét); Reliance 2,19 (V); Baidu 0,2; % nélkül: Anthropic (leányalapok), AIP (alapító), NVIDIA (13F 444+352+234 Mrd USD érték)."
+  },
+  {
+   "tulajdonos": "NPS (koreai nyugdíjalap)",
+   "szektorok": "fegyver + akkumulátor + AI",
+   "reszesedesek": "Naver 9,49; Kakao 5,4; LG ~6,4; Samsung Electronics 7,84 (+ az előző 9 gyártó). Az egyetlen állami szereplő, amely fegyver, akkumulátor és AI-ban egyszerre >5%."
+  },
+  {
+   "tulajdonos": "Silver Lake",
+   "szektorok": "AI + telekom/infra",
+   "reszesedesek": "TikTok JV 15; Jio 1,83; G42 (befektető, % nincs)."
+  },
+  {
+   "tulajdonos": "MGX (Abu-dzabi)",
+   "szektorok": "AI-labor",
+   "reszesedesek": "TikTok JV 15; OpenAI, Anthropic, SpaceX/xAI, AIP: co-lead/alapító, % nincs; a Mubadala és a G42 alapító (% nincs)."
+  },
+  {
+   "tulajdonos": "PIF / Aramco",
+   "szektorok": "olaj + autó + AI",
+   "reszesedesek": "HUMAIN 51/49; Lucid 56,85; Jio 2,25; SpaceX ~26,3 Mrd USD (% nincs)."
+  },
+  {
+   "tulajdonos": "QIA",
+   "szektorok": "AI + autó + bányászat",
+   "reszesedesek": "Anthropic (3 kör, % nincs), VW 17 szavazat, Glencore 8,92, Rosneft 18,46."
+  },
+  {
+   "tulajdonos": "Tencent",
+   "szektorok": "AI (kínai/koreai)",
+   "reszesedesek": "MiniMax 2,58; Zhipu 1,7; DeepSeek ~1,65 (közvetett); Kakao 5,74; Moonshot % nincs."
+  },
+  {
+   "tulajdonos": "Alibaba",
+   "szektorok": "AI (kínai)",
+   "reszesedesek": "MiniMax ~13,7 (aggreg.); Ant 33 (2022); Moonshot % nincs; Ant -> Zhipu 3,61."
+  },
+  {
+   "tulajdonos": "Microsoft / NVIDIA",
+   "szektorok": "AI-infra",
+   "reszesedesek": "Microsoft: G42 1,5 Mrd USD, AIP alapító. NVIDIA: Sakana, Naver 4,1, Reliance Intelligence, HUMAIN chip; a B3 a NVIDIA 13F-tulajdonosa."
   }
  ],
  "cycles": [
@@ -1595,33 +1837,55 @@
    "szereplok": "Johnson család -> FMR (49% szavazat) = Fidelity",
    "adat": "SEC 13G/A",
    "megj": ""
+  },
+  {
+   "tipus": "Zárt Gulf-háromszög (0 súlyú, kihagyva a hálóból)",
+   "szereplok": "Mubadala -> G42 -> MGX <- Mubadala; Tahnoon -> G42, Tahnoon -> MGX",
+   "adat": "%: nincs (Mubadala/G42/MGX arányai nem nyilvánosak)",
+   "megj": "Ha a % ismert lenne, ez feed-forward/kereszttulajdon lenne (G42 és Mubadala is MGX alapítók, Tahnoon mindkettő elnöke). A networkx-ciklusszám nem változott: 2."
+  },
+  {
+   "tipus": "Lánc (új)",
+   "szereplok": "Reliance -> Jio (64,48) <- Meta 9,69, Google 7,5, PIF 2,25, Mubadala 1,8, Silver Lake 1,83; Reliance -> Reliance-Meta JV 70 (Meta 30)",
+   "adat": "aggregátor, IPO utáni",
+   "megj": "Meta kétszeresen jelen (Jio és a JV); Silver Lake a TikTok-JV, Jio és G42 közös befektetője."
+  },
+  {
+   "tipus": "Kereszttulajdon-hálózat (új)",
+   "szereplok": "Tencent -> MiniMax/Zhipu/DeepSeek/Kakao/Moonshot; Alibaba -> MiniMax/Ant/Moonshot; Ant -> Zhipu; Meituan -> Zhipu, Moonshot",
+   "adat": "nagyrészt aggregátor, 0 súlyú élek nagy része",
+   "megj": "A kínai AI-labor tulajdonosi köre átfedő: két platform (Tencent, Alibaba) a labor-körök közös vezetője."
+  },
+  {
+   "tipus": "Feed-forward (új)",
+   "szereplok": "NVIDIA -> Naver (4,1) -> HyperCLOVA; NVIDIA <- B3 (13F)",
+   "adat": "sajtó/13F",
+   "megj": "A B3 NVIDIA-tulajdon (13F érték, % nincs) és az NVIDIA labor-részesedései visszacsatolnak."
+  },
+  {
+   "tipus": "Nominee-lánc (új)",
+   "szereplok": "Master Trust + Custody Bank -> SoftBank (22,6) -> {ByteDance, Alibaba (kiszállt), OpenAI co-lead (text)}",
+   "adat": "SBG IR 2026.09.30",
+   "megj": "A SoftBank mögött 22,6% nominee + 2,42 SS letét: a B3 hányad ismeretlen."
   }
  ],
  "gaps": {
-  "hivatalos_el": "114/234",
-  "hivatalos_arany_pct": 48.7,
-  "elozo_hivatalos": "77/173 (44,5%)",
-  "uj_reteg_hivatalos": "37/61",
-  "b3_valodi_el": "50, ebből 19 hivatalos",
-  "nem_reszesedes_el": 15,
+  "hivatalos_el": "158/340",
+  "hivatalos_arany_pct": 46.5,
+  "elozo_hivatalos": "114/234 (48,7%)",
+  "uj_reteg_hivatalos": "44/106",
+  "b3_valodi_el": "58, ebből 21 hivatalos",
+  "nem_reszesedes_el": 59,
   "utkozo_el": 1,
-  "aggregator_el": 76,
+  "aggregator_el": 136,
   "regi_adat_el": 5,
-  "b3_nelkuli_ceg": "43/90",
+  "b3_nelkuli_ceg": "67/121",
   "atfedo_csomopontok": [
    "usdef~cf_noc/gd/rtx",
    "oil~cf_xom",
    "ev_geely~ev_lishufu (Geely átfedés)"
   ],
-  "uj_duplikatumok": [
-   "ev_stellantis=au_stellantis",
-   "ev_mercedes=au_mb",
-   "ev_vw=au_vw",
-   "ev_total=oil_total",
-   "ev_nps=w_kr_nps",
-   "ev_kia(KIA alap)=kw",
-   "ev_lishufu=au_lishufu"
-  ],
+  "uj_duplikatumok": [],
   "javitva": [
    "jp_mtbj/jp_cbj csoport s-re (nominee)",
    "4 duplikált csomópont (korábbi kör)",
@@ -1654,46 +1918,65 @@
    "BP BR 7,37 vs 9,11",
    "Glencore-Capital 5,31 vs ~6,29",
    "Hensoldt-Leonardo 22,8 vs 25,1",
-   "MOL Maecenas 10,0 vs 12,83"
+   "MOL Maecenas 10,0 vs 12,83",
+   "Tencent: Prosus 22,80 vs 22,66",
+   "Alibaba: Ant 33 (2022-es)",
+   "MiniMax: Alibaba 13,66 vs 15,04; Yan Junjie 25,36 (szöveg) vs 22,65 (él)",
+   "Baidu Robin Li 19,2 vs 18,6",
+   "Kakao NPS 5,21 vs 5,4",
+   "LG Koo 15,96 vs 16,27",
+   "Sarvam/HCLTech 10,46 számolt",
+   "Jio PIF 2,25 vs DRHP 2,31",
+   "Samsung El. BR 5,07 bizonytalan",
+   "SoftBank: SSBT letét 2,42 nem biztos SSGA"
   ],
   "legnagyobb_bizonytalansag": [
+   "magántulajdonú AI-laborok: OpenAI, Anthropic, xAI, Moonshot, DeepSeek, Sakana, PFN, G42, Sarvam",
+   "Gulf-szereplők (MGX, G42, Mubadala, ADIA, QIA, PIF): fő AI-körökben % nincs",
+   "B3 szerepe Anthropicban/AIP-ben/NVIDIA-ban % nélkül",
+   "SoftBank, Naver, Kakao nominee/aggregátor",
    "vegyes alap (szavazat vs tőke) az autóiparban",
    "VW családi lánc (Piëch/Porsche 100 placeholder)",
    "Stellantis tőke-blokk",
-   "Rivian/Tesla/Geely számok",
-   "Capital/Fidelity autóban nincs él",
-   "japán nominee (trust bank 19-23%/cég, autóban text)",
-   "India: B3 nincs él",
-   "Hyundai Mobis/Kia kör",
-   "Leonardo/Thales/Dassault/Kongsberg B3 nincs",
-   "N7/RhH/4iG lezárás"
+   "Rivian/Tesla/Geely számok"
+  ],
+  "ai_nulla_suly_el": "44/106 (42%)",
+  "ai_b3_elek": "8 db (Naver 7,31, Tencent 5,57, Alibaba 5,26, Kakao 5,01, Samsung El. 5,07, SoftBank 2,42, Reliance 2,19, Baidu 0,2); hivatalos 2 (SoftBank SS letét, Alibaba HK)",
+  "ai_magan_labor_adathiany": [
+   "OpenAI, Anthropic, SpaceX/xAI, Moonshot, Sakana, PFN, G42, Core42, Sarvam, Krutrim, DeepSeek (részben): a % nem nyilvános; csak befektetők és körök",
+   "ByteDance: ~20/15/11 becslések (aggregátor/Reuters-forrás)",
+   "a B3 szerepe: Anthropic és AIP % nélkül, NVIDIA 13F értékben"
+  ],
+  "golf_szuveren_0_szazalek_el": "17/22 új Öböl-érintett él 0 súlyú",
+  "javitva_utolso_kor": [
+   "6 duplikált csomópont összevonva (ev_vw, ev_nps, ev_stellantis, ev_kia, ev_total, ev_mercedes)"
   ]
  },
  "insights": [
   {
    "n": 1,
-   "cim": "Az autóipar tulajdonosi szerkezete család-vezérelt, nem B3- és nem olaj/fegyver-típusú: a B3 átlag 7,5 (olaj 12,6, fegyver 7,1), a családi blokk átlaga 17,9 (máshol ~0).",
-   "indoklas": "Hagyományos OEM B3 átlag 8,7 (Ford nélkül 5,4; a Ford 28,45 törzsosztályi, szavazatban ~17,1), EV-natív/kínai 5,5, akkumulátor 0,28 (1 adat). A kontrollt blokkok adják: VW 53,3 Porsche SE + 20 Alsó-Szászország + 17 Qatar; BMW Quandt 45,7; Stellantis Exor+Peugeot 35,7 (szavazat) + Bpifrance 10,2; Ford 40 szavazat; SAIC 73,7 állami; Lucid 56,85 PIF. A B3 tehát a USA-ban (Ford, GM, Tesla) relatív többségű, Európában és Ázsiában kisebbségi."
+   "cim": "AI-labor réteg: a B3 látható kitettsége alacsony (átlag 4,0%, 7 cég), mert a laborok többsége magántulajdonú, és a kitettség a tőkeárfolyamon és NVIDIA-n át közvetett.",
+   "indoklas": "Mérhető B3-él: Naver 7,31, Tencent 5,57, Alibaba 5,26, Kakao 5,01, Samsung El. 5,07, SoftBank 2,42 (SS letét), Reliance 2,19, Baidu 0,2. Anthropic, AIP, NVIDIA: B3-él van, de 0 % (kör-/13F-adat). Az AI-élek 42%-a (44/106) 0 súlyú: tulajdonos ismert, aránya nem."
   },
   {
    "n": 2,
-   "cim": "A szavazati és a tőkearány eltérése a gráfban nem összeadható adat: a Stellantis-blokk 45,95 szavazat ~30,6 tőke (1,5-szeres), a VW szavazat-only, a Ford-család 40 szavazat.",
-   "indoklas": "Ha a B3-élt (tőke) szavazatra váltjuk, kisebb: Ford 28,45 -> ~17,1. A \"B3 + család + állam\" összegek ezért csak ábrázolásra jók. A Stellantis B3 5,38 tőkearánya a szavazatban kevesebb lehet."
+   "cim": "Az Öböl-államok (MGX, PIF, QIA, ADIA, Mubadala) az AI-körökben a B3 mellett a legfontosabb kapuőrök, de arányuk szinte sehol sem látszik.",
+   "indoklas": "MGX: TikTok-JV 15 (hivatalos), OpenAI/Anthropic/SpaceX/AIP co-lead, % nincs. PIF: HUMAIN 51, Jio 2,25, SpaceX ~26,3 Mrd USD. QIA: Anthropic 3 kör. ADIA: MiniMax cornerstone ~10,5 az ajánlatból. Mubadala+G42 alapítók MGX-ben. A \"szuverén kapu\" tehát a gráfban 0 %-os élek formájában él."
   },
   {
    "n": 3,
-   "cim": "Kereszttulajdon: a Renault<->Nissan a második irányított ciklus; az ACC (Stellantis 45, Mercedes 30, TotalEnergies 25) és a VW-lánc a Hármas és az állam közös átlátási pontja; a Toyota-kör feloldódott.",
-   "indoklas": "ACC: B3 >=4,8 és állam ~9,2 pp (BAIC, Kuwait, Bpifrance a Mercedes/Stellantis mögött). VW -> Rivian/Northvolt: Qatar ~2,7-3,4 pp (szavazati/tőke vegyes). Toyota Industries 9,15 -> 0,01. A Hyundai-kör (Mobis/Kia) bezáró éle hiányzik."
+   "cim": "A hivatalos arány az AI-rétegben (42%) elmarad az autóipari 61%-tól; a B3 valódi élei 36% hivatalosak.",
+   "indoklas": "Összes hivatalos él: 158/340 (46,5%), előtte 48,7%. B3 valódi élek: 58, hivatalos 21. B3-él nélküli cég 67/121."
   },
   {
    "n": 4,
-   "cim": "Autóipar és fegyveripar közös tulajdonosa csak a B3, a francia állam, az NPS (akkumulátor) és a japán trust bankok; a PIF, Qatar, Kuvait és Norges autóban/olajban van, fegyveriparban a gráf szerint nincs.",
-   "indoklas": "B3: 25 fegyver + 12 autó/EV él (3 custody). Francia állam: Thales, Safran, Airbus + Renault 15,01 + Stellantis (Bpifrance) 10,22. NPS: 7 fegyver + LGES + SDI. Capital és Fidelity autóban adathiány."
+   "cim": "A kínai és koreai AI-laborok tulajdonosi köre átfedő (Tencent, Alibaba, Meituan, NPS), a B3 ott csak 5-7% körüli tőzsdei tulajdonos.",
+   "indoklas": "Tencent -> MiniMax, Zhipu, DeepSeek, Kakao; Alibaba -> MiniMax, Ant, Moonshot; NPS -> Naver, Kakao, LG, Samsung El. + 7 fegyvergyártó + akkumulátor. A korreláció B3 vs állam: -0,27 (n=54); előtte -0,30 (n=47)."
   },
   {
    "n": 5,
-   "cim": "A hivatalos arány nőtt (44,5% -> 48,7%), de az új réteg erőssége (61% hiv.) mögött vegyes alap, 7 duplikált csomópontpár és a japán/koreai nominee-probléma van; a B3-élek hivatalos aránya 38%.",
-   "indoklas": "B3-él nélküli cég 43/90 (új: VW, Mercedes, BMW, Renault, NIO, Lucid, Geely Auto, LGES, SDI). Az országátlagok: USA 17,1 (autóval), UK 14,3, Svájc 12,2, Franciaország 7,3, Svédország 7,0, Hollandia/EU 5,2, Japán 5,1, Magyarország 5,0, Németország 4,9, Korea 4,5, Kína 1,9. A korreláció -0,30 (n=47)."
+   "cim": "Két új strukturális pont: a G42/MGX/Mubadala zárt háromszög (0 %) és a nominee-lánc (SoftBank 22,6% trust bank), amelyek mögött a tényleges tulajdonos ismeretlen.",
+   "indoklas": "A networkx-ciklusszám 2 maradt (Renault<->Nissan, MOL<->OTP). A Jio/Reliance, a TikTok-JV és az AIP (BlackRock+GIP+Microsoft+MGX) a B3 és Gulf-tőke közös alapítvány-szerkezete."
   }
  ]
 }
