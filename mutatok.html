@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nagy Hármas – Mutatók</title>
+<style>
+:root{--bg:#0e1630;--card:#16254f;--ink:#e8ecf8;--mut:#9aa7cc;--gold:#e9c46a;--up:#76c893;--dn:#f28482;--line:#2b3a6e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;padding:10px 10px 70px;max-width:760px;margin:auto}
+h1{font-size:19px;margin:6px 0 2px}h2{font-size:16px;color:var(--gold);margin:18px 0 6px}.sub{color:var(--mut);font-size:13px;margin-bottom:10px}
+.card{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}.note{color:var(--mut);font-size:12.5px}
+.row{display:flex;align-items:center;gap:8px;cursor:pointer}.row .nm{flex:1;min-width:0}.row .nm b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm small{color:var(--mut);font-size:12px}.row .vl{text-align:right;font-weight:600;font-size:15px;min-width:64px}
+.sp{width:70px;height:26px;flex:none}.ch{display:flex;gap:6px;margin-top:4px;font-size:12px;flex-wrap:wrap}
+.ch span{background:#0e1a3d;border-radius:6px;padding:1px 6px}.up{color:var(--up)}.dn{color:var(--dn)}
+.ex{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px}.ex p{margin:4px 0}.ex b{color:var(--gold)}
+.card.open .ex{display:block}
+.pr{font-size:11.5px;color:var(--mut)}.hot{color:var(--gold)}
+.big{font-size:20px;font-weight:700}
+.warn{background:#241a3a;border:1px solid #4a3a7a;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#c9bff0;margin:8px 0}
+</style></head><body>
+<h1>Mutatók</h1>
+<div class="sub">Nyersanyagok, fémek, dollár, kamat, műtrágya és ipari ciklus-jelzők egy helyen. Koppints egy sorra: megmagyarázza, mit mér és miért számít. A mutató-réteg külön áll, nem keveredik a tulajdonosi adatokkal.</div>
+<div class="warn">Figyelő, nem jóslat: a mutatók mozgása jelzi, hogy mi változik, de az okot és az irányt nem bizonyítja. A közelítések és a késések (pl. a műtrágya a gázárat követi) hipotézisek, nem ellenőrzött szabályok.</div>
+<div id="hot"></div><div id="rt"></div><div id="gr"></div>
+<div class="card note" id="meta"></div>
+<script>
+const f1=x=>x==null?'–':(x>0?'+':'')+String(x).replace('.',',')+'%';
+const cl=x=>x==null?'':x>0?'up':'dn';
+const fm=(x,u)=>{if(x==null)return'–';let d=Math.abs(x)>=1000?0:Math.abs(x)>=100?1:2;return x.toLocaleString('hu-HU',{maximumFractionDigits:d})};
+function spark(a){if(!a||a.length<3)return'';const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;const p=a.map((v,i)=>(i/(a.length-1)*70).toFixed(1)+','+(24-(v-mn)/r*22).toFixed(1)).join(' ');const up=a[a.length-1]>=a[0];return `<svg class="sp" viewBox="0 0 70 26" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${up?'#76c893':'#f28482'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
+function ch(it,lab){return `<div class="ch"><span class="${cl(it.c1)}">${lab[0]} ${f1(it.c1)}</span><span class="${cl(it.c3)}">${lab[1]} ${f1(it.c3)}</span><span class="${cl(it.c12)}">${lab[2]} ${f1(it.c12)}</span></div>`}
+function prtxt(p){if(p==null)return'';if(p>=90)return `<span class="hot">3 éves csúcsközelben (${p}. percentilis)</span>`;if(p<=10)return `<span class="hot">3 éves mélypont közelében (${p}. percentilis)</span>`;return `3 éves sávban: ${p}. percentilis`}
+function card(it,u){const lab=it.w?['4 hét','3 hó','1 év']:['1 hó','3 hó','1 év'];
+return `<div class="card" onclick="this.classList.toggle('open')"><div class="row"><div class="nm"><b>${it.n}</b><small>${fm(it.last)} ${u||''} · ${it.date}</small></div>${spark(it.sp)}<div class="vl ${cl(it.c3)}">${f1(it.c3)}<div class="pr">3 hó</div></div></div>${ch(it,lab)}
+<div class="ex"><p><b>Mit mér:</b> ${it.what||''}</p><p><b>Miért számít:</b> ${it.why}</p><p class="pr">${prtxt(it.pr)}</p></div></div>`}
+fetch('mutatok.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
+ const hot=D.items.concat(D.ratios).filter(i=>i.pr!=null&&(i.pr>=95||i.pr<=5||Math.abs(i.c3||0)>=20)).sort((a,b)=>Math.abs(b.c3||0)-Math.abs(a.c3||0)).slice(0,6);
+ document.getElementById('hot').innerHTML=hot.length?`<h2>Most mozgásban</h2>`+hot.map(i=>card(i,i.u)).join(''):'';
+ let h='';
+ if(D.ratios.length){h+=`<h2>Arányok</h2>`+D.ratios.map(i=>card(i,'')).join('');}
+ if(D.gold_dxy_corr!=null){h+=`<div class="card" onclick="this.classList.toggle('open')"><div class="row"><div class="nm"><b>Arany és dollár együttmozgása</b><small>heti hozamok korrelációja, utolsó 52 hét</small></div><div class="vl big ${D.gold_dxy_corr<0?'up':'dn'}">${String(D.gold_dxy_corr).replace('.',',')}</div></div><div class="ex"><p><b>Mit mér:</b> -1 és +1 között. A negatív érték azt jelenti, hogy az arany jellemzően a dollár ellentétes irányában mozog.</p><p><b>Miért számít:</b> a megszokott negatív kapcsolat gyengülése vagy megfordulása (mindkettő együtt emelkedik) jelezheti, hogy a piac nem a dollár gyengülése, hanem bizalomvesztés miatt vesz aranyat.</p></div></div>`}
+ for(const g of D.g){const its=D.items.filter(i=>i.g===g);if(!its.length)continue;h+=`<h2>${g}</h2>`+its.map(i=>card(i,i.u)).join('')}
+ document.getElementById('gr').innerHTML=h;
+ document.getElementById('meta').innerHTML=`Adatok frissítve: ${D.updated}. Forrás: Yahoo Finance (heti záróárak), FRED/Világbank (havi sorozatok). Az árak kisebb késéssel érkezhetnek.`+(D.missing&&D.missing.length?`<br>Most nem érhető el: ${D.missing.join(', ')}.`:'');
+}).catch(e=>{document.getElementById('gr').innerHTML='<div class="card note">A mutatók még nincsenek feltöltve. A "Mutatók frissítése" futtatás után jelennek meg.</div>'});
+</script></body></html>
