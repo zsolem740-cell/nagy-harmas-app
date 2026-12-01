@@ -199,9 +199,9 @@ fetch('hirek.json').then(r=>r.json()).then(x=>{HIR=x.items||[];if(sel)info()}).c
 function hirX(){try{return JSON.parse(localStorage.getItem('nh_hx')||'[]')}catch(e){return[]}}
 function hirSave(a){try{localStorage.setItem('nh_hx',JSON.stringify(a.slice(-500)))}catch(e){}}
 function hirPanel(box){const id=HALIAS[sel]||sel,x=hirX(),now=Date.now();
-const it=HIR.filter(h=>h.id===id&&x.indexOf(h.l)<0&&now-Date.parse(h.d)<7*864e5&&/^https:\/\//.test(h.l));if(!it.length)return;
+const it=HIR.filter(h=>h.id===id&&x.indexOf(h.l)<0&&now-Date.parse(h.d)<30*864e5&&/^https:\/\//.test(h.l));if(!it.length)return;
 const root=document.createElement('details');root.className='kp';const sm=document.createElement('summary');root.appendChild(sm);
-const cnt=()=>{sm.textContent='Friss hírek ('+root.querySelectorAll('.hr').length+') · automatikus, 7 napig'};
+const cnt=()=>{sm.textContent='Friss hírek ('+root.querySelectorAll('.hr').length+') · automatikus, 30 napig'};
 it.forEach(h=>{const r=document.createElement('div');r.className='hr';
 const b=document.createElement('span');b.className='hx';b.textContent='×';b.title='Törlés';
 b.onclick=()=>{const a=hirX();a.push(h.l);hirSave(a);r.remove();cnt()};r.appendChild(b);
