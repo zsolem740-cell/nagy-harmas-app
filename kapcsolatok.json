@@ -2063,6 +2063,14 @@
        6
       ],
       "c": "h"
+     },
+     {
+      "k": "Nagy Hármas (alsó becslés)",
+      "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 1,69%, BlackRock 0,71%, State Street 0,14%; együtt ≈ 2,54%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
+      "s": [
+       7
+      ],
+      "c": "h"
      }
     ]
    },
@@ -2135,6 +2143,10 @@
    {
     "n": "BÉT: MOL, 5% feletti tulajdonosok (hivatalos, frissítve 2026.09.02.)",
     "u": "https://www.bse.hu/pages/company_profile/$security/MOL"
+   },
+   {
+    "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
+    "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
    }
   ]
  },
@@ -2179,10 +2191,10 @@
       "c": "h"
      },
      {
-      "k": "Nagy Hármas",
-      "t": "A közölt 5% feletti listán nincs jelen, kisebb részesedésük nem látszik.",
+      "k": "Nagy Hármas (alsó becslés)",
+      "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 2,53%, BlackRock 1,23%, State Street 0,13%; együtt ≈ 3,89%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
       "s": [
-       8
+       10
       ],
       "c": "h"
      }
@@ -2266,6 +2278,10 @@
    {
     "n": "OTP Bank: saját részvény 5% feletti bejelentés, 2026.06.17. (BÉT, hivatalos)",
     "u": "https://bse.hu/newkibdata/129485199/260617_tulajdoni_hanyad_150_e.pdf"
+   },
+   {
+    "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
+    "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
    }
   ]
  },
@@ -2297,6 +2313,14 @@
       "t": "2019 augusztusában a Richter közölte, hogy a BlackRock szavazati joga 5% alá csökkent. Azóta nincs ilyen bejelentés a keresésben, a mai részesedés nem látszik.",
       "s": [
        8
+      ],
+      "c": "h"
+     },
+     {
+      "k": "Nagy Hármas (alsó becslés)",
+      "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 2,25%, BlackRock 1,11%, State Street 0,13%; együtt ≈ 3,49%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
+      "s": [
+       9
       ],
       "c": "h"
      }
@@ -2380,6 +2404,10 @@
    {
     "n": "Portfolio: BlackRock Richter-részesedése 5% alá (2019)",
     "u": "https://www.portfolio.hu/en/equity/20190704/blackrock-voting-right-in-hungarys-richter-under-50-389941"
+   },
+   {
+    "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
+    "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
    }
   ]
  },
@@ -2721,12 +2749,12 @@
       "c": "h"
      },
      {
-      "k": "Nagy Hármas",
-      "t": "Az 5% feletti listán nincs jelen. A kisebb részesedésük becslése (kb. 2%) a térképen aggregátor-adat, nem hivatalos.",
+      "k": "Nagy Hármas (alsó becslés)",
+      "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 0,93%, BlackRock 0,49%; együtt ≈ 1,42%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
       "s": [
-       1
+       4
       ],
-      "c": "a"
+      "c": "h"
      }
     ]
    }
@@ -2743,6 +2771,10 @@
    {
     "n": "Magyar Telekom: saját részvény 5% alá csökkenése, 2026.06.02. (BÉT, hivatalos)",
     "u": "https://betb3.bet.hu/newkibdata/129474853/MagyarTelekom_kozlemeny_2June2026_3.pdf"
+   },
+   {
+    "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
+    "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
    }
   ]
  },
@@ -2785,6 +2817,14 @@
        1
       ],
       "c": "h"
+     },
+     {
+      "k": "Nagy Hármas (alsó becslés)",
+      "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 0,41%; együtt ≈ 0,41%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
+      "s": [
+       3
+      ],
+      "c": "h"
      }
     ]
    }
@@ -2797,6 +2837,10 @@
    {
     "n": "Privátbankár: Jászai Gellért a 4iG főrészvényese (sajtó)",
     "u": "https://privatbankar.hu/reszveny/jaszai-gellert-lett-a-4ig-foreszvenyese-mire-keszulnek-meszaros-lorincek-326719"
+   },
+   {
+    "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
+    "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
    }
   ]
  },
@@ -2884,6 +2928,14 @@
        2
       ],
       "c": "h"
+     },
+     {
+      "k": "Nagy Hármas (alsó becslés)",
+      "t": "Nyolc nagy amerikai alap (N-PORT) alapján: Vanguard 1,73%; együtt ≈ 1,73%. Csak ez a nyolc alap szerepel, a többi (intézményi, ír és luxemburgi alapok) hiányzik, így a valós érték ennél nagyobb. A nevező a BÉT 5% feletti sorokból számolt részvényszám.",
+      "s": [
+       3
+      ],
+      "c": "h"
      }
     ]
    }
@@ -2896,6 +2948,10 @@
    {
     "n": "444: Opus Global, Mészáros Lőrinc érdekeltségei (sajtó, 2026.03.31.)",
     "u": "https://444.hu/2026/03/31/rendkivuli-tajekoztatast-adott-ki-az-opus-atrendezi-a-cegben-a-sorokat-meszaros-lorinc"
+   },
+   {
+    "n": "SEC N-PORT-P: VWO, VXUS, VEU, IEMG, EEM, IXUS, ACWX, SPEM (hivatalos, 2026 júl.–szept.)",
+    "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S000005786&type=NPORT-P"
    }
   ]
  }
