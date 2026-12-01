@@ -29,7 +29,7 @@ const CHAIN=[
 ['Felhő és hiperskálázók',['MSFT','AMZN','GOOGL','META','ORCL','CRWV']],
 ['Szoftver és platform',['PLTR','SNOW','NOW','CRM','ADBE','DDOG']],
 ['Áram és adatközpont',['VRT','ETN','GEV','CEG','VST','NRG','EQIX','DLR','NEE','PWR']]];
-const FOREIGN={TSM:'Taiwani tőzsdén is jegyzett: az ADS-ek a kibocsátás kis része, a %-ot ez torzítja (alsó becslés); az átlagból kihagyva.',ARM:'A SoftBank tartja a részvények ~90%-át, ezért alacsony a Big Three részesedése; az átlagból kihagyva.',ASML:'Holland, nincs SEC-es részvényszám.',STX:'Írországi bejegyzés, nincs adat.',ETN:'Írországi bejegyzés, nincs adat.',CRWV:'Új cég, nincs elég adat.'};
+const FOREIGN={DELL:'Az összes részvényre vetítve (A+B+C osztály); a Michael Dell-féle A osztály miatt a szabadon forgó C osztályra vetítve kb. 22%.',MRVL:'A 2026 Q2-es ugrás valós: a Marvell 2026. június 22-én bekerült az S&P 500-ba, az indexalapok vásároltak.',TSM:'Taiwani tőzsdén is jegyzett: az ADS-ek a kibocsátás kis része, a %-ot ez torzítja (alsó becslés); az átlagból kihagyva.',ARM:'A SoftBank tartja a részvények ~90%-át, ezért alacsony a Big Three részesedése; az átlagból kihagyva.',ASML:'Holland, nincs SEC-es részvényszám.',STX:'Írországi bejegyzés, nincs adat.',ETN:'Írországi bejegyzés, nincs adat.',CRWV:'Új cég, nincs elég adat.'};
 const NOAVG=['ARM','TSM'];
 const $=id=>document.getElementById(id),f1=x=>x.toFixed(1).replace('.',','),f2=x=>x.toFixed(2).replace('.',',');
 const fq=q=>q.slice(0,4)+' Q'+Math.ceil(+q.slice(5,7)/3);
