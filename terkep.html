@@ -212,12 +212,17 @@ const a=document.createElement('a');a.textContent=h.t;a.href=h.l;a.target='_blan
 const all=document.createElement('div');all.className='ki';all.style.cursor='pointer';all.textContent='Mind törlése ezeknél a híreknél';
 all.onclick=()=>{const a=hirX();it.forEach(h=>a.push(h.l));hirSave(a);root.remove()};root.appendChild(all);
 cnt();box.appendChild(root)}
+let LEIR={};fetch('leiras.json').then(r=>r.json()).then(x=>{LEIR=x;if(sel)info()}).catch(()=>{});
+function leirPanel(box){const t=(LEIR.d||{})[sel];if(!t)return;const d=document.createElement('div');d.style.margin='4px 0';d.textContent=t;d.title=LEIR.f||'';box.appendChild(d)}
+function allapotPanel(box){const my=E.filter(e=>e[0]===sel||e[1]===sel);if(!my.length)return;const today=new Date().toISOString().slice(0,10);
+let off=0,dat=0,exp=0,last='';my.forEach(e=>{if(e[4])off++;const m=e[7]&&typeof e[7]==='object'?e[7]:null;if(m&&m.d){dat++;if(m.d>last)last=m.d;if(m.l&&m.l<today.slice(0,m.l.length))exp++}});
+const d=document.createElement('div');d.className='ki';d.textContent='Adatállapot: '+my.length+' kapcsolat · '+off+' hivatalos · '+dat+' dátumozott'+(exp?' · '+exp+' lejárt':'')+(last?' · legfrissebb: '+last:'');box.appendChild(d)}
 function info(){
 const box=document.getElementById('info');box.textContent='';
 if(!sel){const h=document.createElement('div');h.style.color='#9aa7cc';h.textContent='A térkép üres: keress rá egy cégre, vagy válassz a listából. Csak azt és a közvetlen kapcsolatait mutatja. Egy kapcsolatra kattintva tovább lehet lépni.';box.appendChild(h);return}
 const n=N[sel];
 const h=document.createElement('div');h.style.fontWeight='600';h.textContent=n.n+' · '+GN[n.g];box.appendChild(h);
-const p=document.createElement('div');p.style.color='#9aa7cc';p.textContent=n.t;box.appendChild(p);kapPanel(box);hirPanel(box);
+const p=document.createElement('div');p.style.color='#9aa7cc';leirPanel(box);p.textContent=n.t;box.appendChild(p);allapotPanel(box);kapPanel(box);hirPanel(box);
 E.forEach(e=>{if(e[0]!==sel&&e[1]!==sel)return;
 const d=document.createElement('div');d.className='e';
 const o=e[0]===sel?N[e[1]].n:N[e[0]].n;
