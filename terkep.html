@@ -10,7 +10,7 @@ h1{margin:0 0 6px;font-size:17px;color:var(--gold)}
 button,select{background:var(--pn);color:var(--tx);border:1px solid #2b407f;border-radius:16px;padding:6px 12px;font-size:13px}
 select{border-radius:8px}
 #bar,#ctl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-#ctl select{flex:1;min-width:0}
+#ctl select{flex:1 1 100%;min-width:0}
 #sw{position:relative;margin-bottom:8px}#q{width:100%;box-sizing:border-box;background:var(--pn);color:var(--tx);border:1px solid #2b407f;border-radius:8px;padding:9px 12px;font-size:15px}
 #qr{display:none;position:absolute;left:0;right:0;top:100%;z-index:9;max-height:260px;overflow:auto;background:#142350;border:1px solid #2b407f;border-radius:8px}#qr div{padding:9px 12px;border-bottom:1px solid #22336b;font-size:14px}#qr small{color:#9aa7cc;margin-left:6px}
 canvas{width:100%;display:block;touch-action:none;cursor:grab;max-width:640px;margin:0 auto}
@@ -269,6 +269,6 @@ fetch('extra.json').then(r=>r.json()).then(x=>{Object.assign(N,x.nodes);E=E.conc
 for(const k in x.nodes_new){if(!N[k]&&x.nodes_new[k].c)N[k]=x.nodes_new[k]}
 const TL={szerz:'szerződés',kv:'közös vállalat',rsz:'közös fejlesztés'};
 x.edges.forEach(e=>{const f=e[0],t=e[1],m=e[5]||{};if(!N[f]||!N[t])return;
-if(e[2]==='tul'){const g=f==='us'?'b':(N[f].g==='a'?'a':'w');E.push([f,t,m.k||3,g,e[3],e[4],(m.k?String(m.k).replace('.',',')+'%':'tulajdon')+(m.d?' · '+m.d:''),m])}
-else E.push([f,t,4,'e',e[3],e[4],TL[e[2]]+(m.d?' · '+m.d:''),m])})}).catch(()=>{})).then(start);
+if(e[2]==='tul'){const g=f==='us'?'b':(N[f].g==='a'?'a':'w');E.push([f,t,m.k||3,g,e[3],e[4],(m.k?String(m.k).replace('.',',')+'%':'tulajdon'),m])}
+else E.push([f,t,4,'e',e[3],e[4],TL[e[2]],m])})}).catch(()=>{})).then(start);
 </script></body></html>
